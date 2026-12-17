@@ -1,0 +1,45 @@
+# Current Issues in the Electricity Sector {#sec-electricity}
+
+Find the slides [here](../2_electricity/1_electricity_slides.pdf).
+
+## Contents
+
+- **The electricity sector:** generation, transmission, distribution and retail; regulation and deregulation.
+- **Generation:** technologies and externalities, day-ahead and real-time markets, capacity auctions, and emission trading schemes.
+- **Renewables:** non-dispatchability, revenue, and power purchase agreements.
+- **Transmission:** congestion, market integration, and investment in renewables.
+- **Retail and local impacts:** retail deregulation and the local effects of renewable plants.
+
+## Papers
+
+Papers in **bold** are presented by students.
+
+Electricity sector regulation:
+
+- **Cicala (2022), [Imperfect Markets versus Imperfect Regulation in US Electricity Generation](https://www.stevecicala.com/papers/elec_gov_v_mkt/elec_gov_v_mkt_draft_2.pdf)**
+- Fabra (2023), [Reforming European Electricity Markets: Lessons from the Energy Crisis](https://www.sciencedirect.com/science/article/pii/S0140988323004619)
+- Fabra and Reguant (2014), [Pass-Through of Emissions Costs in Electricity Markets](https://doi.org/10.1257/aer.104.9.2872)
+
+Local impacts of renewable expansion:
+
+- Germeshausen, Heim and Wagner (2025), [Support for Renewable Energy: The Case of Wind Power](https://www.sciencedirect.com/science/article/pii/S0047272725001665)
+- Fabra, Gutiérrez, Lacuesta and Ramos (2024), [Do Renewable Energy Investments Create Local Jobs?](https://www.sciencedirect.com/science/article/pii/S0047272724001488)
+- Quentel (2025), Gone with the Wind: Renewable Energy Infrastructure, Welfare, and Redistribution
+- Serra-Sala (2024), Harnessing the Wind: The Impact of Wind Farm Development on Municipal Finances
+
+Real-time pricing:
+
+- Reguant, Fabra and Wang (2025), [The Distributional Impacts of Time-Varying Electricity Pricing: A Novel Approach to Estimating Household Income](https://mreguant.github.io/papers/Distributional_Impacts_of_Real_Time_Pricing.pdf)
+
+Storage technologies:
+
+- **Butters, Dorsey and Gowrisankaran (2025), [Soaking Up the Sun: Battery Investment, Renewable Energy, and Market Equilibrium](https://onlinelibrary.wiley.com/doi/abs/10.3982/ECTA20411)**
+
+Transmission constraints:
+
+- **Gonzales, Ito and Reguant (2023), [The Investment Effects of Market Integration: Evidence From Renewable Energy Expansion in Chile](https://onlinelibrary.wiley.com/doi/abs/10.3982/ECTA20769)**
+
+Blackout prevention:
+
+- **Elliott (2024), [Investment, Emissions, and Reliability in Electricity Markets](https://www.jonathantelliott.com/files/electricity_investment.pdf)**
+- Reguant and Wagner (2025), [Smart Power Limits: Designing Shortage Mechanisms for Extreme Events](https://mreguant.github.io/papers/Rationing_Submission.pdf)

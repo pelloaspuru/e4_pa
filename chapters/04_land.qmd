@@ -1,0 +1,35 @@
+# Geography, Land Use and Local Impacts {#sec-land}
+
+Find the slides [here](../4_land/1_land_slides.pdf).
+
+## Contents
+
+- **Deforestation:** emissions from food production and the drivers of forest loss.
+- **Demand for agricultural products:** the Almost Ideal Demand System (AIDS) and its estimation.
+- **Carbon leakage:** the Carbon Border Adjustment Mechanism (CBAM).
+- **Adaptation:** sea level rise and quantitative spatial models.
+- **Critical minerals** and the energy transition.
+
+## Papers
+
+Papers in **bold** are presented by students.
+
+Deforestation:
+
+- **Hsiao (2026), [Coordination and Commitment in International Climate Action: Evidence from Palm Oil](https://doi.org/10.3982/ECTA20608)**
+- Domínguez-Iino (2021), Efficiency and Redistribution in Environmental Policy: An Equilibrium Analysis of Agricultural Supply Chains
+
+Flood risk:
+
+- **Balboni (2025), [In Harm's Way? Infrastructure Investments and the Persistence of Coastal Cities](https://www.aeaweb.org/articles?id=10.1257/aer.20191943)**
+- Castro-Vincenzi (2022), Climate Hazards and Resilience in the Global Car Industry
+
+Water use:
+
+- Burlig, Preonas and Woerman (2026), Groundwater and Crop Choice in the Short and Long Run
+- Rafey (2023), [Droughts, Deluges, and (River) Diversions: Valuing Market-Based Water Reallocation](https://www.aeaweb.org/articles?id=10.1257/aer.20201434)
+
+Carbon offsets:
+
+- **Chen, Ryan and Xu (2025), [Firm Selection and Growth in Carbon Offset Markets: Evidence from the Clean Development Mechanism](https://www.nber.org/papers/w33636)**
+- Aspelund and Russo (2023), [Additionality and Asymmetric Information in Environmental Markets: Evidence from Conservation Auctions](https://annarusso.github.io/papers/aspelund_russo_crp.pdf)

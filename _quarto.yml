@@ -1,0 +1,45 @@
+project:
+  type: book
+  output-dir: docs
+  execute-dir: project
+  resources:
+    - ".nojekyll"
+    - "00_syllabus/syllabus.pdf"
+    - "0_introduction/topic_0_intro_slides.pdf"
+    - "1_fossil_fuels/11_fossil_fuel_slides.pdf"
+    - "1_fossil_fuels/12_fossil_fuel_slides.pdf"
+    - "2_electricity/1_electricity_slides.pdf"
+    - "3_transportation/1_transport_slides.pdf"
+    - "4_land/1_land_slides.pdf"
+
+book:
+  title: "Empirical Energy and Environmental Economics"
+  subtitle: "University of Vienna"
+  author: "Pello Aspuru"
+  repo-url: https://github.com/pelloaspuru/e4_pa
+  search: true
+  chapters:
+    - index.qmd
+    - chapters/00_introduction.qmd
+    - chapters/01_fossil_fuels.qmd
+    - chapters/02_electricity.qmd
+    - chapters/03_transportation.qmd
+    - chapters/04_land.qmd
+  page-footer:
+    left: "Empirical Energy and Environmental Economics, University of Vienna"
+    right: "Built with [Quarto](https://quarto.org/)"
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-location: left
+    include-after-body: toc-in-sidebar.html
+    code-overflow: wrap
+    fig-width: 7
+    fig-height: 4.5
+
+execute:
+  freeze: auto
+  message: false

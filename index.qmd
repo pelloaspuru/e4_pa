@@ -1,0 +1,76 @@
+# Course description {.unnumbered}
+
+This is the website of the course **Empirical Energy and Environmental Economics** (040376-1, 8 ECTS) at the University of Vienna.
+
+This graduate course reviews the state-of-the-art empirical literature on energy and environmental economics. The aim is to familiarize students with the latest papers in the field, as well as with the empirical methods used in these studies. The course focuses on policy-relevant papers that use both reduced-form and structural industrial organization (IO) methods.
+
+After an [introductory lecture](chapters/00_introduction.qmd) on market failures and environmental policy, the course covers four topics:
+
+1. [Fossil Fuel Extraction](chapters/01_fossil_fuels.qmd)
+2. [Current Issues in the Electricity Sector](chapters/02_electricity.qmd)
+3. [The Transportation Sector](chapters/03_transportation.qmd)
+4. [Geography, Land Use and Local Impacts](chapters/04_land.qmd)
+
+# Objectives
+
+- Review foundational economic theory relevant to energy and environmental economics.
+- Review the main facts about energy and environmental economics.
+- Review the frontier research in empirical energy and environmental economics.
+- Develop a critical perspective to shape your own research agenda:
+    - What are the key limitations of the existing literature?
+    - Which policy-relevant questions remain unanswered?
+    - What data and methods can be used to answer these questions?
+
+# Prerequisites
+
+Compulsory:
+
+- An undergraduate-level course in econometrics, covering causal inference methods such as difference-in-differences, instrumental variables, regression discontinuity, and panel data methods.
+- An undergraduate-level course in microeconomics, covering consumer and producer theory, market equilibrium, monopoly, and oligopoly.
+
+Recommended:
+
+- A graduate-level course in empirical industrial organization, covering methods such as demand estimation, production function estimation, and dynamic discrete choice.
+
+# Assessment
+
+| Item                | Grade Weight |
+|---------------------|-------------:|
+| Class participation | 10%          |
+| Quiz 1              | 20%          |
+| Quiz 2              | 20%          |
+| Quiz 3              | 20%          |
+| Paper presentation  | 30%          |
+| **Total**           | **100%**     |
+
+Students require a combined grade of 50% or above to pass the course. Fulfilling the presentation assignment is a prerequisite for passing.
+
+**Paper presentation.** The presentation assignment consists of preparing a 75-minute presentation of a recent empirical paper in energy and environmental economics. The presentation should cover the motivation, data, empirical strategy, results, and conclusions of the paper. Paper presentations will be individual by default, and will only resort to group presentations if the number of registered students is above the number of papers to be presented.
+
+The presentation should conclude with a critical discussion of the weaknesses of the paper and the policy-relevant questions that remain unanswered. In group presentations, each team member should master the whole presentation, as the instructor will choose the presenter order. Students should send their presentation in PDF format to the instructor before it takes place; failing to do so costs 5% of the final grade.
+
+**Quizzes.** At the end of each topic, there will be a 10-question multiple choice quiz. Each quiz will cover the material discussed in the lectures and the assigned readings. The quizzes will be conducted in-person during class time.
+
+**Class participation.** Students are expected to participate in class and to engage in peer presentations by asking questions. Attendance is not compulsory.
+
+# Office Hours
+
+By appointment, at <pello.aspuru@univie.ac.at>. Office 05.610, Department of Economics, Oskar-Morgenstern-Platz 1, 1090 Vienna.
+
+# References
+
+- [Syllabus (PDF)](00_syllabus/syllabus.pdf)
+
+Background readings:
+
+- Kwoka (2008), [Restructuring the U.S. Electric Power Sector: A Review of Recent Studies](https://link.springer.com/article/10.1007/s11151-008-9171-2)
+- Borenstein and Bushnell (2015), [The U.S. Electricity Industry After 20 Years of Restructuring](https://www.nber.org/system/files/working_papers/w21113/w21113.pdf)
+- Kellogg and Reguant (2021), [Energy and Environmental Markets, Industrial Organization, and Regulation](https://www.nber.org/papers/w29235)
+- Domínguez-Iino (2020), [Spatial Economics and Environmental Policies](https://tdomingueziino.github.io/domingueziino_handbook_LHRPE_2023.pdf)
+- Goodall (2024), *Possible: Ways To Net Zero*
+
+Other resources:
+
+- [Today in Energy](https://www.eia.gov/todayinenergy/), U.S. Energy Information Administration
+- [Resources Radio](https://www.resources.org/resources-radio/), podcast
+- [Our World in Data](https://ourworldindata.org/)

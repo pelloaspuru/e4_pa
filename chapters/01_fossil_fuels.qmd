@@ -1,0 +1,33 @@
+# Fossil Fuel Extraction {#sec-fossil-fuels}
+
+Find the slides here: [part I](../1_fossil_fuels/11_fossil_fuel_slides.pdf) and [part II](../1_fossil_fuels/12_fossil_fuel_slides.pdf).
+
+## Contents
+
+- **Facts:** energy use and fossil fuels, the OPEC cartel, and the U.S. fracking boom.
+- **Theory:** the Hotelling rule and Salant's cartel-fringe model.
+- **Empirical methods:** instrumental variables for demand estimation, the simulated method of moments (SMM), and dynamic discrete-choice models.
+
+## Papers
+
+Papers in **bold** are presented by students.
+
+Oil:
+
+- **De Cannière (2024), [Pump it? Market Power and the Energy Transition in the Global Oil Market](https://drive.google.com/file/d/1fUcyAJij-UZWJKVtANOwPNJ1T6PYrnP-/view)**
+- Asker, Collard-Wexler, De Cannière, De Loecker and Knittel (2024), [Two Wrongs Can Sometimes Make a Right: The Environmental Benefits of Market Power in Oil](https://www.nber.org/system/files/working_papers/w33115/w33115.pdf)
+- Vreugdenhil (2024), [Supply Side Climate Policies and Capital Reallocation: Evidence from the Offshore Oil and Gas Industry](https://nvreug.github.io/paper/oil_incomplete.pdf)
+- Paltseva, Toews and Troya-Martinez (2025), [The Geoeconomics of Contract Enforcement: Coercion or Backloading](https://www.dropbox.com/scl/fi/2r9wgkhn5mjnfjpy2xhuk/Draft-backloading.pdf?dl=0)
+
+Natural gas:
+
+- **Herrnstadt, Kellogg and Lewis (2024), [Drilling Deadlines and Oil and Gas Development](https://www.econometricsociety.org/publications/econometrica/2024/01/01/Drilling-Deadlines-and-Oil-and-Gas-Development/file/ecta200636.pdf)**
+- Abuin (2025), [Power Decarbonization in a Global Energy Market: The Climate Effect of U.S. LNG Exports](https://constanzaabuin.github.io/assets/pdf/Abuin-GlobalPowerDecarbonization.pdf)
+
+Coal:
+
+- Preonas (2023), [Market Power in Coal Shipping and Implications for U.S. Climate Policy](https://academic.oup.com/restud/article-abstract/91/4/2508/7262564)
+
+Critical minerals:
+
+- Domínguez-Iino, Elliott and Hsiao (2026), Critical Minerals, Geopolitics, and the Green Transition

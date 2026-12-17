@@ -1,0 +1,152 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Empirical Energy and Environmental Economics",
+    "section": "",
+    "text": "Course description\nThis is the website of the course Empirical Energy and Environmental Economics (040376-1, 8 ECTS) at the University of Vienna.\nThis graduate course reviews the state-of-the-art empirical literature on energy and environmental economics. The aim is to familiarize students with the latest papers in the field, as well as with the empirical methods used in these studies. The course focuses on policy-relevant papers that use both reduced-form and structural industrial organization (IO) methods.\nAfter an introductory lecture on market failures and environmental policy, the course covers four topics:\n\nFossil Fuel Extraction\nCurrent Issues in the Electricity Sector\nThe Transportation Sector\nGeography, Land Use and Local Impacts\n\n\n\nObjectives\n\nReview foundational economic theory relevant to energy and environmental economics.\nReview the main facts about energy and environmental economics.\nReview the frontier research in empirical energy and environmental economics.\nDevelop a critical perspective to shape your own research agenda:\n\nWhat are the key limitations of the existing literature?\nWhich policy-relevant questions remain unanswered?\nWhat data and methods can be used to answer these questions?\n\n\n\n\nPrerequisites\nCompulsory:\n\nAn undergraduate-level course in econometrics, covering causal inference methods such as difference-in-differences, instrumental variables, regression discontinuity, and panel data methods.\nAn undergraduate-level course in microeconomics, covering consumer and producer theory, market equilibrium, monopoly, and oligopoly.\n\nRecommended:\n\nA graduate-level course in empirical industrial organization, covering methods such as demand estimation, production function estimation, and dynamic discrete choice.\n\n\n\nAssessment\n\n\n\nItem\nGrade Weight\n\n\n\n\nClass participation\n10%\n\n\nQuiz 1\n20%\n\n\nQuiz 2\n20%\n\n\nQuiz 3\n20%\n\n\nPaper presentation\n30%\n\n\nTotal\n100%\n\n\n\nStudents require a combined grade of 50% or above to pass the course. Fulfilling the presentation assignment is a prerequisite for passing.\nPaper presentation. The presentation assignment consists of preparing a 75-minute presentation of a recent empirical paper in energy and environmental economics. The presentation should cover the motivation, data, empirical strategy, results, and conclusions of the paper. Paper presentations will be individual by default, and will only resort to group presentations if the number of registered students is above the number of papers to be presented.\nThe presentation should conclude with a critical discussion of the weaknesses of the paper and the policy-relevant questions that remain unanswered. In group presentations, each team member should master the whole presentation, as the instructor will choose the presenter order. Students should send their presentation in PDF format to the instructor before it takes place; failing to do so costs 5% of the final grade.\nQuizzes. At the end of each topic, there will be a 10-question multiple choice quiz. Each quiz will cover the material discussed in the lectures and the assigned readings. The quizzes will be conducted in-person during class time.\nClass participation. Students are expected to participate in class and to engage in peer presentations by asking questions. Attendance is not compulsory.\n\n\nOffice Hours\nBy appointment, at pello.aspuru@univie.ac.at. Office 05.610, Department of Economics, Oskar-Morgenstern-Platz 1, 1090 Vienna.\n\n\nReferences\n\nSyllabus (PDF)\n\nBackground readings:\n\nKwoka (2008), Restructuring the U.S. Electric Power Sector: A Review of Recent Studies\nBorenstein and Bushnell (2015), The U.S. Electricity Industry After 20 Years of Restructuring\nKellogg and Reguant (2021), Energy and Environmental Markets, Industrial Organization, and Regulation\nDomínguez-Iino (2020), Spatial Economics and Environmental Policies\nGoodall (2024), Possible: Ways To Net Zero\n\nOther resources:\n\nToday in Energy, U.S. Energy Information Administration\nResources Radio, podcast\nOur World in Data",
+    "crumbs": [
+      "Course description"
+    ]
+  },
+  {
+    "objectID": "chapters/00_introduction.html",
+    "href": "chapters/00_introduction.html",
+    "title": "Introduction",
+    "section": "",
+    "text": "Contents\nFind the slides here.",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "chapters/00_introduction.html#contents",
+    "href": "chapters/00_introduction.html#contents",
+    "title": "Introduction",
+    "section": "",
+    "text": "Welfare theorems: the exchange economy, and the first and second welfare theorems.\nTypes of goods: rivalry and excludability.\nMarket failures: externalities and greenhouse gas emissions.\nPolicies: price and quantity instruments, and the Weitzman (1974) result.\nClean technologies: the falling cost of renewable energy.",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "chapters/01_fossil_fuels.html",
+    "href": "chapters/01_fossil_fuels.html",
+    "title": "1  Fossil Fuel Extraction",
+    "section": "",
+    "text": "1.1 Contents\nFind the slides here: part I and part II.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Fossil Fuel Extraction</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01_fossil_fuels.html#contents",
+    "href": "chapters/01_fossil_fuels.html#contents",
+    "title": "1  Fossil Fuel Extraction",
+    "section": "",
+    "text": "Facts: energy use and fossil fuels, the OPEC cartel, and the U.S. fracking boom.\nTheory: the Hotelling rule and Salant’s cartel-fringe model.\nEmpirical methods: instrumental variables for demand estimation, the simulated method of moments (SMM), and dynamic discrete-choice models.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Fossil Fuel Extraction</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01_fossil_fuels.html#papers",
+    "href": "chapters/01_fossil_fuels.html#papers",
+    "title": "1  Fossil Fuel Extraction",
+    "section": "1.2 Papers",
+    "text": "1.2 Papers\nPapers in bold are presented by students.\nOil:\n\nDe Cannière (2024), Pump it? Market Power and the Energy Transition in the Global Oil Market\nAsker, Collard-Wexler, De Cannière, De Loecker and Knittel (2024), Two Wrongs Can Sometimes Make a Right: The Environmental Benefits of Market Power in Oil\nVreugdenhil (2024), Supply Side Climate Policies and Capital Reallocation: Evidence from the Offshore Oil and Gas Industry\nPaltseva, Toews and Troya-Martinez (2025), The Geoeconomics of Contract Enforcement: Coercion or Backloading\n\nNatural gas:\n\nHerrnstadt, Kellogg and Lewis (2024), Drilling Deadlines and Oil and Gas Development\nAbuin (2025), Power Decarbonization in a Global Energy Market: The Climate Effect of U.S. LNG Exports\n\nCoal:\n\nPreonas (2023), Market Power in Coal Shipping and Implications for U.S. Climate Policy\n\nCritical minerals:\n\nDomínguez-Iino, Elliott and Hsiao (2026), Critical Minerals, Geopolitics, and the Green Transition",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Fossil Fuel Extraction</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02_electricity.html",
+    "href": "chapters/02_electricity.html",
+    "title": "2  Current Issues in the Electricity Sector",
+    "section": "",
+    "text": "2.1 Contents\nFind the slides here.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Current Issues in the Electricity Sector</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02_electricity.html#contents",
+    "href": "chapters/02_electricity.html#contents",
+    "title": "2  Current Issues in the Electricity Sector",
+    "section": "",
+    "text": "The electricity sector: generation, transmission, distribution and retail; regulation and deregulation.\nGeneration: technologies and externalities, day-ahead and real-time markets, capacity auctions, and emission trading schemes.\nRenewables: non-dispatchability, revenue, and power purchase agreements.\nTransmission: congestion, market integration, and investment in renewables.\nRetail and local impacts: retail deregulation and the local effects of renewable plants.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Current Issues in the Electricity Sector</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02_electricity.html#papers",
+    "href": "chapters/02_electricity.html#papers",
+    "title": "2  Current Issues in the Electricity Sector",
+    "section": "2.2 Papers",
+    "text": "2.2 Papers\nPapers in bold are presented by students.\nElectricity sector regulation:\n\nCicala (2022), Imperfect Markets versus Imperfect Regulation in US Electricity Generation\nFabra (2023), Reforming European Electricity Markets: Lessons from the Energy Crisis\nFabra and Reguant (2014), Pass-Through of Emissions Costs in Electricity Markets\n\nLocal impacts of renewable expansion:\n\nGermeshausen, Heim and Wagner (2025), Support for Renewable Energy: The Case of Wind Power\nFabra, Gutiérrez, Lacuesta and Ramos (2024), Do Renewable Energy Investments Create Local Jobs?\nQuentel (2025), Gone with the Wind: Renewable Energy Infrastructure, Welfare, and Redistribution\nSerra-Sala (2024), Harnessing the Wind: The Impact of Wind Farm Development on Municipal Finances\n\nReal-time pricing:\n\nReguant, Fabra and Wang (2025), The Distributional Impacts of Time-Varying Electricity Pricing: A Novel Approach to Estimating Household Income\n\nStorage technologies:\n\nButters, Dorsey and Gowrisankaran (2025), Soaking Up the Sun: Battery Investment, Renewable Energy, and Market Equilibrium\n\nTransmission constraints:\n\nGonzales, Ito and Reguant (2023), The Investment Effects of Market Integration: Evidence From Renewable Energy Expansion in Chile\n\nBlackout prevention:\n\nElliott (2024), Investment, Emissions, and Reliability in Electricity Markets\nReguant and Wagner (2025), Smart Power Limits: Designing Shortage Mechanisms for Extreme Events",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Current Issues in the Electricity Sector</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03_transportation.html",
+    "href": "chapters/03_transportation.html",
+    "title": "3  The Transportation Sector",
+    "section": "",
+    "text": "3.1 Contents\nFind the slides here.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>The Transportation Sector</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03_transportation.html#contents",
+    "href": "chapters/03_transportation.html#contents",
+    "title": "3  The Transportation Sector",
+    "section": "",
+    "text": "Market failures: externalities by mode of transportation, car size and safety, the fuel efficiency gap, and coordination failures.\nTransportation policies and the tools to evaluate them.\nEmpirical methods: discrete-choice demand estimation with the multinomial logit, nested logit, random coefficients, and Berry-Levinsohn-Pakes (BLP) models.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>The Transportation Sector</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03_transportation.html#papers",
+    "href": "chapters/03_transportation.html#papers",
+    "title": "3  The Transportation Sector",
+    "section": "3.2 Papers",
+    "text": "3.2 Papers\nPapers in bold are presented by students.\nUrban transportation:\n\nDurrmeyer and Martínez (2024), The Welfare Consequences of Urban Traffic Regulations\nAlmagro, Barbieri, Castillo, Hickok and Salz (2024), Optimal Urban Transportation Policy: Evidence from Chicago\nBarahona, Gallego and Montero (2020), Vintage-Specific Driving Restrictions\n\nFuel efficiency standards for road vehicles:\n\nAlé-Chilet, Chen, Li and Reynaert (2025), Colluding Against Environmental Regulation\n\nElectrification of road vehicles:\n\nLi (2023), Compatibility and Investment in the U.S. Electric Vehicle Market\nDorsey, Langer and McRae (2025), Fueling Alternatives: Gas Station Choice and the Implications for Electric Charging\n\nRail transportation:\n\nFajgelbaum, Gaubert, Gorton, Morales and Schaal (2023), Political Preferences and Transport Infrastructure: Evidence from California’s High-Speed Rail\nDonaldson (2018), Railroads of the Raj: Estimating the Impact of Transportation Infrastructure\n\nShipping:\n\nBrancaccio, Kalouptsidi and Papageorgiou (2023), The Impact of Oil Prices on World Trade",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>The Transportation Sector</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04_land.html",
+    "href": "chapters/04_land.html",
+    "title": "4  Geography, Land Use and Local Impacts",
+    "section": "",
+    "text": "4.1 Contents\nFind the slides here.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Geography, Land Use and Local Impacts</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04_land.html#contents",
+    "href": "chapters/04_land.html#contents",
+    "title": "4  Geography, Land Use and Local Impacts",
+    "section": "",
+    "text": "Deforestation: emissions from food production and the drivers of forest loss.\nDemand for agricultural products: the Almost Ideal Demand System (AIDS) and its estimation.\nCarbon leakage: the Carbon Border Adjustment Mechanism (CBAM).\nAdaptation: sea level rise and quantitative spatial models.\nCritical minerals and the energy transition.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Geography, Land Use and Local Impacts</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04_land.html#papers",
+    "href": "chapters/04_land.html#papers",
+    "title": "4  Geography, Land Use and Local Impacts",
+    "section": "4.2 Papers",
+    "text": "4.2 Papers\nPapers in bold are presented by students.\nDeforestation:\n\nHsiao (2026), Coordination and Commitment in International Climate Action: Evidence from Palm Oil\nDomínguez-Iino (2021), Efficiency and Redistribution in Environmental Policy: An Equilibrium Analysis of Agricultural Supply Chains\n\nFlood risk:\n\nBalboni (2025), In Harm’s Way? Infrastructure Investments and the Persistence of Coastal Cities\nCastro-Vincenzi (2022), Climate Hazards and Resilience in the Global Car Industry\n\nWater use:\n\nBurlig, Preonas and Woerman (2026), Groundwater and Crop Choice in the Short and Long Run\nRafey (2023), Droughts, Deluges, and (River) Diversions: Valuing Market-Based Water Reallocation\n\nCarbon offsets:\n\nChen, Ryan and Xu (2025), Firm Selection and Growth in Carbon Offset Markets: Evidence from the Clean Development Mechanism\nAspelund and Russo (2023), Additionality and Asymmetric Information in Environmental Markets: Evidence from Conservation Auctions",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Geography, Land Use and Local Impacts</span>"
+    ]
+  }
+]

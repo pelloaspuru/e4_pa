@@ -1,0 +1,11 @@
+# Introduction {#sec-introduction .unnumbered}
+
+Find the slides [here](../0_introduction/topic_0_intro_slides.pdf).
+
+## Contents {.unnumbered}
+
+- **Welfare theorems:** the exchange economy, and the first and second welfare theorems.
+- **Types of goods:** rivalry and excludability.
+- **Market failures:** externalities and greenhouse gas emissions.
+- **Policies:** price and quantity instruments, and the Weitzman (1974) result.
+- **Clean technologies:** the falling cost of renewable energy.

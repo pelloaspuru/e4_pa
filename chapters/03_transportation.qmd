@@ -1,0 +1,37 @@
+# The Transportation Sector {#sec-transportation}
+
+Find the slides [here](../3_transportation/1_transport_slides.pdf).
+
+## Contents
+
+- **Market failures:** externalities by mode of transportation, car size and safety, the fuel efficiency gap, and coordination failures.
+- **Transportation policies** and the tools to evaluate them.
+- **Empirical methods:** discrete-choice demand estimation with the multinomial logit, nested logit, random coefficients, and Berry-Levinsohn-Pakes (BLP) models.
+
+## Papers
+
+Papers in **bold** are presented by students.
+
+Urban transportation:
+
+- **Durrmeyer and Martínez (2024), [The Welfare Consequences of Urban Traffic Regulations](https://12a5c9a2-f0cc-6121-aa88-3e629e8e5116.filesusr.com/ugd/23918f_d90a7ca8aca44626a013ae39573d8732.pdf)**
+- Almagro, Barbieri, Castillo, Hickok and Salz (2024), [Optimal Urban Transportation Policy: Evidence from Chicago](https://m-almagro.github.io/transport_tech.pdf)
+- Barahona, Gallego and Montero (2020), [Vintage-Specific Driving Restrictions](https://doi.org/10.1093/restud/rdz031)
+
+Fuel efficiency standards for road vehicles:
+
+- **Alé-Chilet, Chen, Li and Reynaert (2025), [Colluding Against Environmental Regulation](https://doi.org/10.1093/restud/rdaf024)**
+
+Electrification of road vehicles:
+
+- **Li (2023), [Compatibility and Investment in the U.S. Electric Vehicle Market](https://jingli-econ.github.io/documents/papers/li_evcompatibility.pdf)**
+- Dorsey, Langer and McRae (2025), [Fueling Alternatives: Gas Station Choice and the Implications for Electric Charging](https://www.aeaweb.org/articles?id=10.1257/pol.20220130)
+
+Rail transportation:
+
+- Fajgelbaum, Gaubert, Gorton, Morales and Schaal (2023), [Political Preferences and Transport Infrastructure: Evidence from California's High-Speed Rail](https://www.nber.org/papers/w31438)
+- Donaldson (2018), [Railroads of the Raj: Estimating the Impact of Transportation Infrastructure](https://www.aeaweb.org/articles?id=10.1257/aer.20101199)
+
+Shipping:
+
+- Brancaccio, Kalouptsidi and Papageorgiou (2023), [The Impact of Oil Prices on World Trade](https://doi.org/10.1111/roie.12632)
