@@ -1,0 +1,303 @@
+\documentclass[11pt]{article}
+
+% Encoding & fonts (safer defaults)
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% Packages for formatting
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{booktabs} % nicer tables
+\usepackage{amsmath}  % for math symbols like \rightarrow
+\usepackage{comment}
+
+% Bibliography management
+\usepackage[backend=biber,style=authoryear]{biblatex}
+\addbibresource{references.bib}
+\setlength{\bibitemsep}{1.5\baselineskip} % set space between bibliography items
+
+% Section formatting
+\titleformat{\section}{\large\bfseries}{}{0em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
+
+% Header info
+\newcommand{\university}{University of Vienna}
+\newcommand{\coursename}{Empirical Methods for Energy and Environmental Economics}
+\newcommand{\coursecode}{Course Code: 040376-1}
+\newcommand{\semester}{Summer Term 2025/2026}
+\newcommand{\instructor}{Pello Aspuru}
+\newcommand{\email}{pello.aspuru@univie.ac.at}
+\newcommand{\officehours}{By appointment, at pello.aspuru@univie.ac.at}
+\newcommand{\office}{Department of Economics, Oskar-Morgenstern-Platz 1, 1090 Vienna, 05.610}
+\newcommand{\courselanguage}{English}
+\newcommand{\countECTS}{8 ECTS}
+
+
+\begin{document}
+
+% Title
+\begin{center}
+    {\Large \textbf{\coursename}} \\
+    \vspace{0.3cm}
+    \coursecode \\
+    \semester \\
+    Language: \courselanguage \\
+    \countECTS \\
+    \vspace{0.3cm}
+    {\university} \\
+    \vspace{0.5cm}
+    Instructor: \instructor \\
+    Email: \email \\
+    Office Hours: \officehours \\
+    Office: \office \\
+\end{center}
+
+\section{Course Description}
+Empirical Energy and Environmental Economics (EEEE) is a graduate course aimed at reviewing the state-of-the art empirical literature on energy and environmental economics. The aim of the course is to familiarize students with the latest papers in these matters, as well as to review the empirical methods used in these studies. The course focuses on policy-relevant papers that use both reduced-form and structural IO methods. The course features five main topics: introduction, electricity sector, transportation, land-use, and hard-to-abate sectors.
+
+\section{Prerequisites}
+\begin{itemize}
+    \item Compulsory: 
+    \begin{itemize}
+        \item A undergraduate-level course in econometrics, covering causal inference methods such as difference-in-differences, instrumental variables, regression discontinuity, and panel data methods.
+        \item An undergraduate-level course in microeconomics, covering consumer and producer theory, market equilibrium, monopoly, oligopoly.
+    \end{itemize}
+    \item Recommended: 
+    \begin{itemize}
+        \item A graduate-level course in empirical industrial organization, covering methods such as demand estimation, production function estimation, and dynamic discrete choice.
+    \end{itemize}
+\end{itemize}
+
+\section{Objectives}
+
+\begin{itemize}
+    \item Review foundational economic theory relevant to energy and environmental economics.
+    \item Review the main facts about energy and environmental economics.
+    \item Review the frontier research in empirical energy and environmental economics.
+    \item Develop a critical perspective to shape your own research agenda:
+    \begin{itemize}
+        \item What are the key limitations of the existing literature?
+        \item Which policy-relevant questions remain unanswered?
+        \item What data and methods can be used to answer these questions?
+    \end{itemize}
+\end{itemize}
+
+
+\section{Dates and Location}
+Wednesday sessions:
+\begin{itemize}
+    \item 09:45--11:15, starting March 4th, 2026.
+    \item Lecture Hall 7, Oskar-Morgenstern-Platz 1, 1st Floor, Room 01.303
+\end{itemize}
+Thursday sessions:
+\begin{itemize}
+    \item 16:45--18:15, starting March 5th, 2026.
+    \item Lecture Hall 5, Oskar-Morgenstern-Platz 1, Ground Floor, Room EG.317
+\end{itemize}
+
+
+
+\newpage
+
+\section{Course Outline} 
+This is the course outline. Papers in \textbf{bold} will be presented by students. Papers in \emph{italics} serve as additional reference: 
+\begin{itemize} 
+    \item \textbf{Topic 0} Course Introduction. (Week 1)
+    \begin{itemize}
+        \item[$\rightarrow$] 2 sessions.
+    \end{itemize}
+    %\item \textbf{Topic 1} Theoretical Foundations and Motivation. (Week 1)
+    \item \textbf{Topic 1} Fossil fuel extraction (Weeks 2-3, 2 presentations)
+    \begin{itemize}
+        \item[$\rightarrow$] Intro \& empirical tools (IV for demand estimation, GMM, SMM, DDC). 3 sessions.
+        \item Oil: \textbf{\emph{\cite{decanniere2024pump}}}, \emph{\cite{asker2024two}}, \emph{\cite{vreugdenhil2024}}, \emph{\cite{paltseva_toews_troya-martinez_2025_geoeconomics}}
+        \item Natural gas: \emph{\cite{Abuin2025GlobalPowerDecarbonization}}, \textbf{\emph{\cite{herrnstadt2024drilling}}}.
+        \item Coal: \emph{\cite{Preonas2023}}
+        %\item Critical Minerals
+    \end{itemize}
+    \item \textbf{Topic 2} Current issues in the electricity sector. (Weeks 4-6, 4 presentations)
+    \begin{itemize}
+        \item[$\rightarrow$] Intro \& dynamic oligopoly estimation: 3 sessions.
+        \item Electricity sector regulation: \emph{\cite{FABRA2023106963}}, \textbf{\emph{\cite{Cicala2022Imperfect}}}, \emph{\cite{fabra2014}}
+        %\item Non-Renewable generation: 
+        \item Local resistance to renewable expansion: \emph{\cite{GERMESHAUSEN2025}}, \emph{\cite{FABRA2024105212}}, \emph{\cite{quentel2025gone}}
+        \item Real-time pricing: \emph{\cite{ReguantFabraWang2025}}
+        \item Storage Technologies: \textbf{\emph{\cite{batteries_2025}}}
+        \item Transmission constraints: \textbf{\emph{\cite{chile_grid_2023}}}
+        \item Blackout prevention: \emph{\cite{ReguantWagner2025}}, \textbf{\emph{\cite{Elliott2024InvestmentEmissions}}}.
+    \end{itemize}
+    \item \textbf{Topic 3} The Transportation Sector (Weeks 7-8, 3 presentations)
+    \begin{itemize}
+        \item[$\rightarrow$] Intro \& discrete-choice demand estimation (MLN, Nested Logit, Random Coefficients, BLP): 3 sessions.
+        \item Urban transportation: \textbf{\emph{\cite{DurrmeyerMartinez2024}}}, \emph{\cite{Barahona2020Vintage}}, \emph{\cite{AlmagroEtAl2024OptimalUrbanTransport}}.
+        \item Road Vehicle fuel efficiency standards: \textbf{\emph{\cite{ale2025colluding}}}
+        \item Road vehicle electrification: \textbf{\emph{\cite{Li2023EVcompatibility}}}, \emph{\cite{DorseyLangerMcRae2025}}
+        \item Rail Transportation: \emph{\cite{FajgelbaumEtAl2023}}, \emph{\cite{donaldson2018railroads}}
+        \item Shipping: \emph{\cite{BrancaccioKalouptsidiPapageorgiou2023}} 
+        %\item Aviation
+    \end{itemize}
+    \item \textbf{Topic 4} Geography, Land-Use and Local Impacts (Weeks 9-12, 3 presentations)
+    \begin{itemize}
+        %\item[$\rightarrow$] Empirical tools:
+        \item Deforestation: \textbf{\emph{\cite{palm_oil_2021}}}, \emph{\cite{dominguez2021}}
+        \item Flood risk: \textbf{\emph{\cite{coastal_cities_2025}}}, \emph{\cite{castro2022climate}}
+        \item Water use: \emph{\cite{BurligPreonasWoerman2026}}, \emph{\cite{Rafey2023WaterReallocation}}
+        %\item Urban pollution: 
+        \item Carbon offsets: \emph{\cite{aspelund_russo_additionality2023}}, \textbf{\emph{\cite{ChenRyanXu2025}}}
+    \end{itemize}
+    \item \textbf{Topic 5} Hard-to-Abate Sectors (Week 12, 1 presentation)
+    \begin{itemize}
+        %\item[$\rightarrow$] Empirical tools:
+        \item Cement: \textbf{\emph{\cite{fowlie2016}}}
+        \item Steel: \emph{\cite{CollardWexlerDeLoecker2015}}
+    \end{itemize}
+\end{itemize}
+\newpage
+
+\begin{comment}
+
+\section{Course Schedule} %\begin{center} 
+
+This is a tentative, non-binding course schedule:
+{\small
+\begin{itemize}
+    \item Week 1 (March 4th - 5th)
+    \begin{itemize}
+        \item Course introduction lecture.
+        \item Theoretical foundations and motivation lecture.
+    \end{itemize}
+    \item Week 2 (March 11th)
+    \begin{itemize}
+        \item Fossil fuel extraction lecture.
+    \end{itemize}
+    \item Week 3 (March 18th - 19th)
+    \begin{itemize}
+        \item Resource extraction: student presentation 1.
+        \item Resource extraction: student presentation 2.
+    \end{itemize}
+    \item Week 4 (March 25th - 26th)
+    \begin{itemize}
+        \item Quiz on resource extraction + 
+        \item Electricity sector lecture.
+    \end{itemize}
+    \item Week 5 (April 15th - 16th)
+    \begin{itemize}
+        \item Electricity sector: student presentation 1.
+        \item Electricity sector: student presentation 2.
+    \end{itemize}
+    \item Week 6 (April 22th - 23th)
+    \begin{itemize}
+        \item Electricity sector: student presentation 3.
+        \item Electricity sector: student presentation 4.
+    \end{itemize}
+    \item Week 7 (April 29th - 30th)
+    \begin{itemize}
+        \item Quiz on electricity.
+        \item Transportation sector lecture.
+    \end{itemize}
+    \item Week 8 (May 6th - 7th)
+    \begin{itemize}
+        \item Transportation sector: student presentation 1.
+        \item Transportation sector: student presentation 2.
+    \end{itemize}
+    \item Week 9 (May 13th)
+    \begin{itemize}
+        \item Transportation sector: student presentation 3.
+    \end{itemize}
+    \item Week 10 (May 20th - 21st)
+    \begin{itemize}
+        \item Quiz on transportation +
+        \item Land-use lecture.
+    \end{itemize}
+    \item Week 11 (May 27th - 28th)
+    \begin{itemize}
+        \item Land-use: student presentation 1.
+        \item Land-use: student presentation 2.
+    \end{itemize}
+    \item Week 12 (June 3rd)
+    \begin{itemize}
+        \item Land-use: student presentation 3.
+    \end{itemize}
+    \item Week 13 (June 10th - 11th):
+    \begin{itemize}
+        \item Quiz on Land-use.
+        \item Hard-to-abate sectors lecture.
+        \item Hard-to-abate: student presentation 1.
+    \end{itemize}
+    \item Week 14 (June 17th - 18th): 
+    \begin{itemize}
+        \item Quiz on Hard-to-abate sectors.
+    \end{itemize}
+    \item Week 15 (June 24th - 25th): TBD
+\end{itemize}}
+
+\end{comment}
+
+\newpage
+\section{Grading Policy} %\begin{center} 
+\begin{tabular}{lc} 
+    Class Participation \quad \quad & 20\% \\ 
+    Quiz 1 & 20\% \\ 
+    Quiz 2 & 20\% \\ 
+    Paper presentation & 40\% \\ 
+\end{tabular} 
+    %\end{center}
+
+\section{Presentation Assignment}
+\begin{itemize}
+    \item The course features about 15 student presentations.
+    \item Students may or may not be allowed to present in group, depending on the cohort size.
+    \item Students should register groups and presentation topic preferences in \href{https://docs.google.com/spreadsheets/d/1Obn_R6rkEbaiIr5zP0qdhMvYEag8tEUtWpikRcxtN7g/edit?usp=sharing}{this link}.
+    \item Presentations should be about 75 minutes long and cover the motivation, data, empirical strategy, model, results, policy implications, and conclusions of the paper.
+    \item The presentation should conclude with a critical discussion that uncovers the weaknesses of the paper, as well as the policy-relevant questions that remain unanswered.
+    \item[$\rightarrow$] In case of group presentations, each team member should master the whole presentation, as the instructor will choose the presenter order.
+    \item[$\rightarrow$] Students should send their presentation in .pdf format to the instructor before the presentation takes place. Failing to do so will be penalized with losing 5\% of the final grade.
+\end{itemize}
+
+\section{Quizes}
+\begin{itemize}
+    \item At the end of each topic, there will be a 10-question multiple choice quiz.
+    \item Each quiz will cover the material discussed in the lectures, including student presentations.
+    \item The quizzes will be conducted in-person during class time.
+    \item Each student is free to decide which quizes to take. The two highest scores will be considered for the final grade.
+\end{itemize}
+
+\section{Class Participation}
+\begin{itemize}
+    \item Students are expected to participate in class.
+    \item Students are expected to engage in peer presentations by asking questions.
+    \item Attendance is not compulsory.
+\end{itemize}
+
+% Add brief about scope, submission format (PDF via LMS), late policy, collaboration rules, etc.
+
+\section{Academic Integrity}
+Students are expected to uphold the highest standards of academic honesty. Plagiarism or cheating will result in disciplinary action in accordance with university policy.
+
+\section{Accessibility}
+Students requiring accommodations should contact the instructor and the university’s accessibility services.
+
+\section{Course Materials}
+  \begin{enumerate}
+    \item \cite{kwoka2008restructuring}. Restructuring the {U.S.} Electric Power Sector: A Review of Recent Studies. \href{https://link.springer.com/article/10.1007/s11151-008-9171-2}{Available online}.
+    \item \cite{borenstein2015electricity}. The {U.S.} Electricity Industry After 20 Years of Restructuring. \href{https://www.nber.org/system/files/working_papers/w21113/w21113.pdf}{Available online}.
+    \item \cite{NBERw29235}. Energy and Environmental Markets, Industrial Organization, and Regulation. \href{https://www.nber.org/papers/w29235}{Available online}.
+    \item \cite{DominguezIino2020}. Spatial Economics and Environmental Policies. \href{https://tdomingueziino.github.io/domingueziino_handbook_LHRPE_2023.pdf}{Available online}.
+    \item \cite{goodall2024}. Possible: Ways To Net Zero.
+  \end{enumerate}
+
+  \section{Other References}
+  \begin{enumerate}
+    \item Today in Energy. \url{https://www.eia.gov/todayinenergy/}
+    \item Resources Radio Podcast. \url{https://www.resources.org/resources-radio/}
+    \item Our World in Data. \url{https://ourworldindata.org/}
+  \end{enumerate}
+
+\printbibliography
+
+\end{document}

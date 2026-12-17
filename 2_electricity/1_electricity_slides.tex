@@ -1,0 +1,1585 @@
+\documentclass[9pt,aspectratio=169]{beamer}
+
+% --- Theme ---
+\usetheme{Singapore}
+\setbeamertemplate{navigation symbols}{}   % no icons
+\setbeamertemplate{mini frames}{}          % no dots in headline
+\setbeamercovered{transparent}
+
+% --- Grayscale colors ---
+\definecolor{PelloGrayDark}{RGB}{60,60,60}
+\definecolor{PelloGray}{RGB}{120,120,120}
+\definecolor{PelloGrayLight}{RGB}{235,235,235}
+\definecolor{PelloGrayUltraLight}{RGB}{248,248,248}
+
+\usecolortheme[named=PelloGrayDark]{structure}
+
+% --- Blocks ---
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamercolor{block title}{fg=white,bg=PelloGrayDark}
+\setbeamercolor{block body}{fg=black,bg=PelloGrayLight}
+\setbeamercolor{block title example}{fg=white,bg=PelloGrayDark}
+\setbeamercolor{block body example}{fg=black,bg=PelloGrayLight}
+\setbeamercolor{section in head/foot}{fg=PelloGray,bg=PelloGrayLight}
+\setbeamercolor{subsection in head/foot}{fg=PelloGray,bg=PelloGrayLight}
+\setbeamercolor{frametitle}{fg=black}
+
+% --- Itemize bullets (optional; keep if you like the style) ---
+\setbeamertemplate{itemize item}{\raisebox{0.2em}{\scalebox{.6}{$\bullet$}}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.2em}{\scalebox{1}{$-$}}}
+
+% --- Footer: frame numbers ---
+\makeatletter
+\setbeamertemplate{footline}{%
+  \hfill\usebeamerfont{footline}\insertframenumber/\inserttotalframenumber\hspace{1em}\vspace{2pt}
+}
+\makeatother
+
+% --- Minimal packages (add more only when needed) ---
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\graphicspath{{C:/Users/Aspuru Pello/Desktop/2025_EEEE_PA}}
+%\graphicspath{{/Users/pelloaspuru/Desktop/2025_EEEE_PA}}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{makecell} % for jumping lines within cells in tables.
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{comment}
+\linespread{1.7}   % 1.0 = normal, 1.2–1.5 common
+
+% --- Meta ---
+\title{Empirical Methods for Energy and Environmental Economics}
+\subtitle{Topic 2: Current Issues in the Electricity Sector}
+\author{Pello Aspuru}
+%\institute{University of Vienna}
+\date{Spring Term, 2025/26}
+
+% --- Title page spacing + bottom-left author/date ---
+\setbeamertemplate{title page}{
+  \vspace{8em}
+  \begin{center}
+	{\usebeamerfont{title}\inserttitle\par}
+  	\vspace{1.5em} % <-- increase title–subtitle gap
+  {\usebeamerfont{subtitle}\insertsubtitle\par}
+  \end{center}
+  \vspace{4em}
+  \begin{flushleft}
+    {\usebeamerfont{author}\insertauthor\par}
+    {\usebeamerfont{date}\insertdate}
+  \end{flushleft}
+}
+
+\begin{document}
+
+% Title slide without headline/footer
+{
+  \setbeamertemplate{headline}{}
+  \setbeamertemplate{footline}{}
+  \begin{frame}
+    \titlepage
+  \end{frame}
+}
+
+\section{Intro}
+
+\begin{frame}{Global Greenhouse Gas Emissions by Sector and End Use, 2021}
+	\only<1>{
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.65\textwidth, trim=0.0cm 1.cm 0.0cm 3.cm, clip]{0_introduction/emissions_by_sector_1.png}
+	\end{figure}}
+	\only<2>{
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.65\textwidth, trim=0.0cm 1.cm 0.0cm 3.cm, clip]{0_introduction/emissions_by_sector_2.png}
+	\end{figure}}
+	\only<3>{
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.65\textwidth, trim=0.0cm 1.cm 0.0cm 3.cm, clip]{0_introduction/emissions_by_sector_3.png}
+	\end{figure}}
+\end{frame}
+
+\begin{frame}{What is Electricity?}
+    \begin{center}
+        Is a type of energy consisting on moving electrons.
+    \end{center} \pause
+    \vspace{0.2cm}
+    Features of electricity
+    \begin{itemize}
+        \item Excludable + rival good =  Private good.
+        \item Measured in kilowatt-hours (kWh), megawatt-hours (MWh), or gigawatt-hours (GWh).
+        \item Uniform product.
+    \end{itemize}
+    \vspace{0.2cm} \pause
+    What makes electricity \textit{special}?
+    \begin{itemize}
+        \item Non-storable product.
+        \item Short-run inelastic demand.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{The Electricity Sector}
+    \begin{center}
+        Transforms different types of energy (chemical, kinetic...) into electricity in four steps:
+    \end{center}
+    \vspace{0.5cm}
+    \begin{columns}[T]
+
+        \begin{column}{0.2\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{./2_electricity/generation_hydro.jpg}\\[0.5em]
+            \small Generation
+        \end{column}
+
+        \begin{column}{0.2\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{./2_electricity/transmission_line.png}\\[0.5em]
+            \small Transmission
+        \end{column}
+
+        \begin{column}{0.2\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{./2_electricity/distribution.jpg}\\[0.5em]
+            \small Distribution
+        \end{column}
+
+        \begin{column}{0.2\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{./2_electricity/ret.jpeg}\\[0.5em]
+            \small Retail
+        \end{column}
+
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Types of Goods in the Electricity Sector}
+    \vspace{-0.5cm}
+    \begin{center}
+        Generation $\quad \rightarrow\quad$ Transmission $\quad\rightarrow\quad$ Distribution $\quad\rightarrow\quad$ Retail
+    \end{center}
+    \begin{enumerate}
+        \item Power plants \textbf{generate} electricity.
+        \begin{itemize}
+            \item Excludable + rival good =  Private good.
+            \item Very high fixed costs.
+        \end{itemize}
+        \item \textbf{Transmission and distribution} lines transport electricity from power plants to end-users.
+        \begin{itemize}
+            \item Excludable + non-rival + limited capacity =  Club good with congestion.
+            \item Very high fixed costs.
+        \end{itemize}
+        \item \textbf{Retail} consists on selling electricity to end-users.
+        \begin{itemize}
+            \item No fixed costs.
+        \end{itemize}
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Regulation}
+    \begin{block}{Natural Monopoly}
+        When a single firm can supply more efficiently than two or more competing firms.
+    \end{block}
+    \medskip
+    Traditionally, a vertically integrated monopoly in charge of supplying electricity to a geographical area:
+    \begin{itemize}
+        \item In Europe: publicly owned electricity companies.
+        \item In the US: privately owned local monopolies (investor-owned utilities) + regulated retail prices.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Deregulation}
+    Over time, parts of the electricity sector was deregulated/restructured and subject to market discipline.
+    \begin{center}
+        \alert{Generation} $\quad \rightarrow\quad$ Transmission $\quad\rightarrow\quad$ Distribution $\quad\rightarrow\quad$ \alert{Retail}
+    \end{center}
+    \begin{itemize}
+        \item Generation $\rightarrow$ Wholesale markets 
+        \item Transmission and distribution $\rightarrow$ remain regulated
+        \item Retail $\rightarrow$ Retail choice.
+    \end{itemize}
+\end{frame}
+
+\section{Generation}
+
+\begin{frame}{Generation Technologies}
+    There are \textbf{many technologies} for electricity generation: coal, combined cycle natural gas (ccng), peaker natural gas, nuclear, solar, wind, hydro etc. Each technology is characterised by different
+    \begin{itemize}
+            \item Fixed costs
+            \item Marginal costs. 
+            \item Dispachability.
+            \item Externalities.
+            \item Other aspects: land use, distance to demand centers etc.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Features of Generation Technologies}
+    \resizebox{\textwidth}{!}{
+    \begin{tabular}{lcccc}
+    \hline
+    \textbf{Technology} & \textbf{Fixed Costs} & \textbf{Marginal Costs} & \textbf{Dispatchability} & \textbf{Externalities} \\
+    \hline
+    Nuclear & Very high & Low & Dispatchable (limited flexibility) & Low CO$_2$, waste issues \\
+    Hydro & High & Very low & Highly dispatchable (reservoir) & Low, ecosystem impacts \\ \pause
+    Solar & Moderate & Near zero & Non-dispatchable & Very low \\
+    Wind & Moderate & Near zero & Non-dispatchable & Very low \\ \pause
+    CCNG & Moderate & Moderate & Dispatchable & CO$_2$ emissions \\
+    OCNG & Low & High & Highly dispatchable (peaking) & CO$_2$ emissions \\ \pause
+    Coal & High & Moderate & Dispatchable (inflexible) & High CO$_2$, pollution \\
+    \hline
+    \end{tabular}
+    }
+\end{frame}
+
+\begin{frame}{Types of Externalities}
+
+\begin{columns}[T]
+
+  %% ── Left column: Global pollutants ──────────────────────────────
+  \begin{column}{0.48\textwidth}
+    \begin{center}
+        \textbf{\Large Global Pollutants}
+    \end{center}
+    \medskip
+    \begin{itemize}
+      \item Spread worldwide via the atmosphere
+      %\item Long atmospheric residence time
+      \item Effects felt far from the emission source
+      \item Requires \emph{international} coordination
+    \end{itemize}
+    \medskip
+    \textbf{Examples:} CO\textsubscript{2}, CH\textsubscript{4}, CFCs
+    \\[2pt]
+    {\small\color{gray}(greenhouse gases, ozone-depleting substances)}
+  \end{column}
+    \pause
+  %% ── Right column: Local pollutants ──────────────────────────────
+  \begin{column}{0.48\textwidth}
+    \begin{center}
+        \textbf{\Large Local Pollutants}
+    \end{center}
+    \medskip
+    \begin{itemize}
+      \item Concentrated \emph{near} the emission source
+      %\item Short-lived in the atmosphere
+      \item Local health and ecosystem impacts
+      \item National/regional regulation sufficient
+    \end{itemize}
+    \medskip
+    \textbf{Examples:} SO\textsubscript{2}, NO\textsubscript{x}, PM\textsubscript{2.5}
+    \\[2pt]
+    {\small\color{gray}(acid rain precursors, smog, particulate matter)}
+  \end{column}
+
+\end{columns}
+\pause
+\bigskip
+\begin{center}
+  {\small\itshape Key distinction: spatial reach of damage
+  $\;\rightarrow\;$ determines optimal level of governance}
+\end{center}
+
+\end{frame}
+
+\begin{frame}
+    \begin{figure}
+		\centering
+		\includegraphics[width=0.9\textwidth, trim=0.0cm 5.0cm 0.0cm 0.0cm, clip]{./2_electricity/externalities_elec_sources.PNG}
+        \caption{Source: 
+        \href{https://ourworldindata.org/cheap-renewables-growth}{Our World in Data, 2026}}
+	\end{figure}
+\end{frame}
+
+\begin{frame}{Generation Plants}
+    Within the same technology, different plants may feature different characteristics:
+    \begin{itemize}
+        \item \textbf{Heat rate:} is the heat input (in BTUs) required to generate one kilowatt-hour (kWh) of electricity. A lower heat rate indicates a more efficient plant.
+        \item \textbf{Nameplate capacity:} is the electrical output a power plant is designed to produce \textbf{in an hour}, measured in megawatts (MW).
+    \end{itemize}
+    \pause
+    \vspace{2mm}
+    \begin{block}{Don't Confuse MW and MWh}
+        \begin{itemize}
+            \item Megawatt-hour (MWh, GWh) is a unit for energy \textbf{quantity}.
+            \item Megawatt (MW, GW) is a unit for energy \textbf{flow}.
+            \item[$\rightarrow$] For example: a 10 MW plant can produce 10 MWh per hour.
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+
+\begin{frame}{Deregulating Electricity Generation}
+	\vspace{-4mm}
+    Traditionally, monopolies owned several power plants, would \textbf{arbitrarily} decide when to dispatch them.
+    \begin{itemize}
+        \item Command-and-control dispatch $\rightarrow$ No market discipline $\rightarrow$ inefficient dispatch.
+    \end{itemize} \pause
+    \textbf{Wholesale markets} introduce market discipline at the plant dispatch stage.
+    \begin{itemize}
+        \item The power plants of several monopolies are pooled together into a single ``wholesale market''.
+        \item The market is managed by an\textbf{ Independent System Operator (ISO)}: a neutral, non-profit entity.\footnote{ISO examples: CAISO, PJM, MISO, APG (Austria),  REE (Spain)...}
+        \item[$\rightarrow$] \textbf{Aim}: Efficient dispatch. Low-cost plants should dispatch first. High-cost plants only if necessary.
+    \end{itemize} \pause
+    \begin{block}{Oligopoly}
+        A market structure dominated by a small number of large firms.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Instructions to Read Cicala 2022}
+    \begin{block}{}
+        \begin{center}
+            Estimate the causal impact of markets on costs.
+        \end{center}
+    \end{block}
+    What to emphasize:
+    \begin{itemize}
+        \item Institutional setup: Figures 1 and 2.
+        \item Section IV Estimation Strategy, specially the \textbf{assumptions} to interpret the results as causal.
+        \item Main specification: Equation 6
+        \item Section V Results.
+    \end{itemize}
+    What to skim through
+    \begin{itemize}
+        \item Section II C \textit{Decomposing Production Costs}.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Day-Ahead Market}
+\begin{itemize}
+    \item A forward market: plants submit the ISO bids for each hour of the \textbf{following day}
+    \item Bids are aggregated into a \textbf{merit-order} supply curve.
+    \item The ISO clears the market by matching supply and \textbf{expected} demand $\rightarrow$ Equilibrium \textbf{p, Q}.
+    \item Provides scheduling certainty: plants are committed to dispatch accordingly.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Day-Ahead Market - An Illustration}
+	\begin{overlayarea}{\textwidth}{0.8\textheight}
+		\begin{columns}
+			\column{0.45\textwidth}
+			
+			\begin{enumerate}
+				\onslide<2->{\item Each plant submits a supply curve.}
+				\onslide<3->{\item All the supply curves are aggregated into the \textbf{merit-order}.}
+				\onslide<4->{\item Supply and \textbf{inelastic} demand determine equilibrium price $p^*$ and quantity $q^*_{total}$.}
+				\onslide<5->{\item Equilibrium price determines the output of each plant.}
+				\item Suppliers obtain \textbf{inframarginal rents}.
+				\item[] 
+			\end{enumerate}
+			
+			\column{0.55\textwidth}
+			
+			\only<2>{
+				\resizebox{0.9\textwidth}{!}{
+			\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+			
+			\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+            %uncomment if require: \path (0,458); %set diagram left start at 0, and has height of 458
+
+            %Shape: Axis 2D [id:dp9905903579484168] 
+            \draw  (87,400.4) -- (602,400.4)(138.5,26) -- (138.5,442) (595,395.4) -- (602,400.4) -- (595,405.4) (133.5,33) -- (138.5,26) -- (143.5,33)  ;
+            %Straight Lines [id:da3764483480472639] 
+            \draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (138,361) -- (230.14,361.1) ;
+            %Straight Lines [id:da26800801543741803] 
+            \draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (230.14,361.1) -- (230.14,41.1) ;
+
+            %Straight Lines [id:da43983365459964874] 
+            \draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ]   (138,311) -- (262.03,311.1) ;
+            %Straight Lines [id:da04732496614449622] 
+            \draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ]   (262.03,269.1) -- (323.23,269.1) ;
+            %Straight Lines [id:da369730029978076] 
+            \draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ]   (262.03,269.1) -- (262.03,311.1) ;
+            %Straight Lines [id:da6581784192409176] 
+            \draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ]   (323.23,269.1) -- (324,40.1) ;
+
+            %Straight Lines [id:da2174027194234971] 
+            \draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (138,251) -- (208.19,251.1) ;
+            %Straight Lines [id:da17111604040424266] 
+            \draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (208.19,211.1) -- (252,211.1) ;
+            %Straight Lines [id:da3563909599188878] 
+            \draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (208.19,251.1) -- (208.19,211.1) ;
+            %Straight Lines [id:da3837581135549869] 
+            \draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (252,211.1) -- (252,40.1) ;
+
+
+            % Text Node
+            \draw (103,29) node [anchor=north west][inner sep=0.75pt]   [align=left] {p};
+            % Text Node
+            \draw (594,417) node [anchor=north west][inner sep=0.75pt]   [align=left] {q};
+
+
+            \end{tikzpicture}
+		}}
+			\only<3>{
+			\resizebox{0.9\textwidth}{!}{
+			\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+			
+			\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+            %uncomment if require: \path (0,458); %set diagram left start at 0, and has height of 458
+
+            %Shape: Axis 2D [id:dp9905903579484168] 
+            \draw  (87,400.4) -- (602,400.4)(138.5,26) -- (138.5,442) (595,395.4) -- (602,400.4) -- (595,405.4) (133.5,33) -- (138.5,26) -- (143.5,33)  ;
+            %Straight Lines [id:da3764483480472639] 
+            \draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (138,361.09) -- (230.14,361.1) ;
+            %Straight Lines [id:da26800801543741803] 
+            \draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (230.14,361.1) -- (230.14,310.16) ;
+
+            %Straight Lines [id:da96797692469366] 
+            \draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ]   (230,311) -- (354.03,311.1) ;
+            %Straight Lines [id:da47887042937253466] 
+            \draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ]   (354.03,269.1) -- (415.23,269.1) ;
+            %Straight Lines [id:da34979739336859317] 
+            \draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ]   (354.03,269.1) -- (354.03,311.1) ;
+            %Straight Lines [id:da5203797777901985] 
+            \draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ]   (415.23,269.1) -- (415,251) ;
+            %Straight Lines [id:da2174027194234971] 
+            \draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (415,251) -- (485.19,251.1) ;
+            %Straight Lines [id:da17111604040424266] 
+            \draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (485.19,211.1) -- (529,211.1) ;
+            %Straight Lines [id:da3563909599188878] 
+            \draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (485.19,251.1) -- (485.19,211.1) ;
+            %Straight Lines [id:da3837581135549869] 
+            \draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (529,211.1) -- (529,40.1) ;
+
+
+            % Text Node
+            \draw (103,29) node [anchor=north west][inner sep=0.75pt]   [align=left] {p};
+            % Text Node
+            \draw (594,417) node [anchor=north west][inner sep=0.75pt]   [align=left] {q};
+
+
+            \end{tikzpicture}
+			
+		}}
+			\only<4-5>{
+				\resizebox{0.9\textwidth}{!}{
+			\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+			
+			\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+            %uncomment if require: \path (0,458); %set diagram left start at 0, and has height of 458
+
+            %Shape: Axis 2D [id:dp9905903579484168] 
+            \draw  (87,400.4) -- (602,400.4)(138.5,26) -- (138.5,442) (595,395.4) -- (602,400.4) -- (595,405.4) (133.5,33) -- (138.5,26) -- (143.5,33)  ;
+            %Straight Lines [id:da3764483480472639] 
+            \draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (138,361.09) -- (230.14,361.1) ;
+            %Straight Lines [id:da26800801543741803] 
+            \draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (230.14,361.1) -- (230.14,310.16) ;
+
+            %Straight Lines [id:da96797692469366] 
+            \draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ]   (230,311) -- (354.03,311.1) ;
+            %Straight Lines [id:da47887042937253466] 
+            \draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ]   (354.03,269.1) -- (415.23,269.1) ;
+            %Straight Lines [id:da34979739336859317] 
+            \draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ]   (354.03,269.1) -- (354.03,311.1) ;
+            %Straight Lines [id:da5203797777901985] 
+            \draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ]   (415.23,269.1) -- (415,251) ;
+            %Straight Lines [id:da2174027194234971] 
+            \draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (415,251) -- (485.19,251.1) ;
+            %Straight Lines [id:da17111604040424266] 
+            \draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (485.19,211.1) -- (529,211.1) ;
+            %Straight Lines [id:da3563909599188878] 
+            \draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (485.19,251.1) -- (485.19,211.1) ;
+            %Straight Lines [id:da3837581135549869] 
+            \draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (529,211.1) -- (529,40.1) ;
+
+            %Straight Lines [id:da9719936727742405] 
+            \draw    (476,41) -- (477,401) ;
+            %Straight Lines [id:da8357536390326394] 
+            \draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 4.5pt off 4.5pt}]  (415,251) -- (138.92,250.3) ;
+
+            % Text Node
+            \draw (103,29) node [anchor=north west][inner sep=0.75pt]   [align=left] {p};
+            % Text Node
+            \draw (594,417) node [anchor=north west][inner sep=0.75pt]   [align=left] {q};
+            % Text Node
+            \draw (114,240) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle p^{*}$};
+            % Text Node
+            \draw (469,415) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle q^{*}$};
+
+
+            \end{tikzpicture}
+
+			
+		}}
+			
+		\end{columns}
+	\end{overlayarea}
+	
+\end{frame}
+
+\begin{frame}{Real-Time Market}
+\begin{center}
+    What happens if the expected demand $\neq$ actual demand? Or if a plant unexpectedly goes offline?
+\end{center} 
+\pause
+\begin{itemize}
+    \item Real-time market corrects deviations from day-ahead schedules in \textbf{5--15 minute intervals}
+    \item Plants can submit updated bids reflecting current conditions (e.g., fuel prices, weather)
+    \item[$\rightarrow$] The new bids do not invalidate the day-ahead commitment.
+    \item ISO clears the real-time market by matching updated supply and actual demand, resulting in ``real time'' price and quantity.
+\end{itemize}
+\pause
+\begin{block}{Example}
+    If a plant was scheduled to produce 100 MW in the day-ahead but actually produces 120 MW in real time, the extra 20 MW is settled at the real-time price. 
+    %\pause
+    %If it only produces 80 MW, it is short 20 MW against its commitment and that deviation is also settled at the real-time price.
+\end{block}
+\end{frame}
+
+\begin{frame}{The Limits of Energy-Only Markets}
+    So far we have discussed two auctions of the wholesale markets:
+    \begin{itemize}
+        \item Day-ahead market: plants are paid for the energy they produce.
+        \item Real-time market: plants are paid for the energy they produce.
+    \end{itemize} \pause
+    \textbf{Energy-only wholesale markets} only have these two auctions. For example:
+    \begin{itemize}
+        \item Few cases: Nord Pool in Scandinavia, ERCOT in Texas, NEM in Australia etc.
+    \end{itemize} \pause
+    What happens when demand $>$ supply?
+    \begin{itemize}
+        \item \textbf{Rolling blackouts} — controlled load shedding to protect grid stability
+        %\item \textbf{Voltage collapse risk} — cascading failures if imbalance is severe (e.g. 2003 Northeast blackout)
+        \item \textbf{Price spikes} — spot prices can reach caps (\$10,000+/MWh in some markets)
+    \end{itemize} \pause
+    \begin{block}{Capacity Payments}
+        Pay dispatchable plants for \textbf{being available}, regardless of their output.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Capacity Auctions}
+    \begin{center}
+        How to efficiently determine the amount of capacity payment? $\rightarrow$ Another auction!
+    \end{center} \pause
+    \begin{itemize}
+        \item ISO sets a target dispatchable \textbf{capacity} (in MW) to ensure reliability during peak demand periods.
+        \item The ISO runs a \textbf{uniform price auction} to meet the target capacity.
+        \item Generators bid their available MW at a minimum price they require 
+        to remain available.
+        \item All cleared resources receive the same capacity payment.
+        \end{itemize}
+\end{frame}
+
+%--- Slide 1: What is an ETS? ---%
+\begin{frame}{Emission Trading Schemes}
+    So far, we discussed market mechanism to achieve an efficient and reliable electricity generation.
+    \\
+    What about \textbf{environmental externalities}? $\rightarrow$ Market-based policy instruments to internalize the social cost of pollution.
+    \vspace{0.5cm} \pause
+    \begin{block}{Emission Trading Scheme (ETS)}
+        A market-based policy instrument that sets a \textbf{cap} on total greenhouse gas emissions and allows participants to \textbf{trade emission allowances}.
+    \end{block}
+\end{frame}
+
+%--- Slide 2: Cap-and-Trade Mechanism ---%
+\begin{frame}{How Cap-and-Trade Works}
+    \begin{enumerate}
+                \item Regulator fixes total number of allowances for the period.
+                \begin{itemize}
+                    \item Each allowance gives its owner the right to emit \textbf{one tonne of CO$_2$-equivalent}
+                \end{itemize}
+                \item Initial allowance allocation. Two main methods:
+                \begin{itemize}
+                    \item \textbf{Auctioning}: firms buy allowances in a competitive auction.
+                    \item \textbf{Free allocation}: firms receive allowances for free based on historical emissions or output benchmarks.
+                \end{itemize} \pause
+                \item Power plants produce electricity, emitting CO$_2$. Emissions are recorded.
+                \item Plants buy and sell their allowances in a marketplace $\rightarrow$ \textbf{equilibrium allowance price}.
+                \begin{itemize}
+                        \item If reducing emissions is cheap $\rightarrow$ reduce emissions, sell surplus allowances.
+                        \item If reducing emissions is expensive $\rightarrow$ buy allowances.
+                \end{itemize}
+                \pause
+                \item At the end of the period, plants must surrender allowances equal to their total emissions.
+                %\item Penalties for non-compliance.
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}
+    \begin{figure}
+		\centering
+		\includegraphics[height=0.8\textheight, trim=0.0cm 2.5cm 0.0cm 0.0cm, clip]{./2_electricity/world_map_ETS.PNG}
+        \caption{Source: 
+        \href{https://ourworldindata.org/carbon-pricing}{Our World in Data, 2026}}
+	\end{figure}
+\end{frame}
+
+%--- Slide 7: EU-ETS Phase Overview ---%
+\begin{frame}{EU-ETS: The world's first and largest carbon market}
+    %\vspace{0.5cm}
+    \begin{table}
+    \centering
+    \footnotesize
+        \begin{tabular}{lp{2.0cm}p{2.4cm}p{2.4cm}p{2.0cm}}
+            & \textbf{Allowances} & \textbf{Sectors Covered} & \textbf{Allocation Method} & \textbf{Allowance Price} \\
+            \hline
+            \textbf{Phase 1 } \newline 2005--2007
+            & $\sim$2.1 Gt/yr
+            & Power, large industrial installations
+            & Free allocation
+            & \texteuro0--30 \\
+            \hline \pause
+            \textbf{Phase 2 } \newline 2008--2012
+            & $\sim$2.0 Gt/yr
+            & Phase 1 sectors + aviation
+            & Predominantly free, some auctioning
+            & \texteuro5--25 \\
+            \hline \pause
+            \textbf{Phase 3 } \newline 2013--2020
+            & $\sim$1.57 Gt in 2013, declining 1.74\%/yr
+            & Phase 2 sectors + petrochemicals, aluminium
+            & \textbf{Auctioning} for power; \textbf{free allocation} for industry
+            & \texteuro3--30 \\
+            \hline \pause
+            \textbf{Phase 4 } \newline 2021--2030
+            & 1.57 Gt/yr in 2021, declining 4.3\%/yr
+            & Phase 3 sectors + maritime (2024)
+            & Free allocation for industry phased down
+            & \texteuro50--100 \\
+            \hline
+        \end{tabular}
+    \end{table}
+\end{frame}
+
+%--- Slide 5: EU-ETS and the Electricity Sector ---%
+\begin{frame}{ETS and the Wholesale Electricity Market}
+    \begin{block}{Carbon cost pass-through}
+        Power producers incorporate the cost of allowances into their bids, increasing the equilibrium wholesale electricity price.
+    \end{block}
+    \vspace{0.5em} \pause
+    \begin{itemize}
+        \item ETS allowance requirements disproportionately increase the unit cost of coal power plants.
+        \item If high enough, the ETS price can make coal uneconomical..
+        \item Higher equilibrium price rewards low-carbon sources with more \textbf{inframarginal rents}
+    \end{itemize} 
+\end{frame}
+
+\begin{frame}{Instructions to Read Fabra and Reguant 2014}
+        \begin{block}{}
+            \begin{center}
+                Do electricity producers pass through carbon costs to wholesale prices? If so, how much?
+            \end{center}
+        \end{block}
+    What to empahasize:
+    \begin{itemize}
+        \item Section I.C
+        \item Equation 1 specification.
+        \item Section III-A: Structural framework 
+    \end{itemize}
+    What to skim through:
+    \begin{itemize}
+        \item Section III.C
+        \item Section IV.
+    \end{itemize}
+\end{frame}
+
+%--- Slide 6: Carbon Price and Investment ---%
+\begin{frame}{ETS and Investment Incentives}
+    \begin{itemize}
+        \item ETS schemes raise the \textbf{cost} of fossil generation relative to low-carbon alternatives
+        \item Strengthens the \textbf{business case} for investment in renewables, nuclear, and storage
+        \item Creates incentive for early retirement of carbon-intensive assets
+    \end{itemize} \pause
+    \vspace{0.5em}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textbf{Short-run effect}
+            \begin{itemize}
+                \item Fuel switching (coal $\rightarrow$ gas)
+                %\item Demand-side response
+                \item Higher wholesale prices
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \textbf{Long-run effect}
+            \begin{itemize}
+                \item Investment in low-carbon capacity
+                \item Phase-out of unabated coal
+                %\item Structural decarbonization of the power mix
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    \vspace{0.5em}
+    \begin{block}{Policy uncertainty}
+        Investment decisions are sensitive to \textbf{allowance price expectations}. Low or volatile allowance prices weaken the investment signal..
+    \end{block}
+\end{frame}
+
+\section{Renewables}
+
+\begin{frame}
+    \begin{figure}
+		\centering
+		\includegraphics[height=0.8\textheight, trim=0.0cm 2.5cm 0.0cm 0.0cm, clip]{./2_electricity/mc_elec_sources.PNG}
+        \caption{Source: 
+        \href{https://ourworldindata.org/cheap-renewables-growth}{Our World in Data, 2026}}
+	\end{figure}
+\end{frame}
+
+\begin{frame}{Renewables are Different}
+    \begin{center}
+        \begin{tabular}{ccc}
+        %\hline
+        Technology Type & Non-renewable & Renewable \\
+        \hline
+        Dispachability & High & Low \\
+        %\hline
+        Fixed Costs & Low & High \\
+        %\hline
+        Marginal Costs & High & Low \\
+        %\hline
+        Externalities & High & Low \\
+        %\hline
+        Land Use & Low & High \\
+        %\hline
+        Distance to demand & Low & Often high \\
+        \end{tabular}
+    \end{center}
+    \vspace{0.2cm}
+    \begin{block}{}
+        \begin{center}
+                Renewables are different in many dimensions, represent new challenges to the electricity sector.
+        \end{center}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Non-Dispatchability and Revenue}
+    ``Command and control'' monopolies dispatched inefficiently.
+        $\rightarrow$ Wholesale markets efficiently. \pause \\
+    \begin{center}
+        \begin{tabular}{ccc}
+        %\hline
+        Technology Type & Non-renewable & Renewable \\
+        \hline
+        Dispachability & High & Low \\
+        %\hline
+        Marginal Costs & High & Low \\
+        %\hline
+        Fixed Costs & Low & High \\
+        %\hline
+        %Externalities & High & Low \\
+        %\hline
+        %Land Use & Low & High \\
+        %\hline
+        %Distance to demand & Low & Often high \\
+        \end{tabular} \pause
+    \end{center}
+        Renewables are intermittent/not dispatchable $\rightarrow$ \textbf{do not require} incentives to efficient dispatch. 
+        \begin{itemize}
+            \item If wholesale prices $\uparrow$, renewables earn huge inframarginal rents, ``windfall profits''.
+            \item If wholesale prices $\downarrow$ renewable projects may not recover fixed costs, go broke.
+        \end{itemize} \pause
+    \begin{block}{}
+        How to ensure renewable projects have a stable \& predictable revenue stream to recover fixed costs?
+    \end{block}
+\end{frame}
+
+\begin{frame}{Power Purchase Agreements (PPAs)}
+\vspace{-3mm}
+\begin{center}
+        A long-term contract between a electricity generator and a buyer, fixing the price (in \textbf{\$/MWh}) at which energy will be sold over a defined period, typically \textbf{10--25 years}.
+\end{center}
+\pause
+\begin{center}
+        \begin{tabular}{ccc}
+        %\hline
+        Party & Advantage & Disadvantage \\
+        \hline
+        Generator & Revenue predictibility & No ``windfall profits'' \\
+        %\hline
+        Buyer & Price predictibility & Price commitment \\
+        \end{tabular}
+\end{center}
+\begin{itemize}
+    \item[$\rightarrow$] \textbf{Key feature:} developers now can approach lenders with a guaranteed revenue stream.
+\end{itemize}
+\pause
+\begin{block}{PPA Types}
+\begin{itemize}
+    \item \textbf{Physical PPA:} the buyer takes actual delivery of the electricity 
+    via the grid.
+    \item \textbf{Virtual PPA:} the generator and the buyer participate in the wholesale market as usual, and then the two parties settle the difference between the agreed price and the wholesale price.
+\end{itemize}
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+    \begin{figure}
+		\centering
+		\includegraphics[height=0.85\textheight, trim=0.0cm 0.5cm 0.0cm 0.0cm, clip]{./2_electricity/PPA_announcements.PNG}
+        \caption{Source: 
+        \href{https://resource-platform.eu/buyers-toolkit2/ppa-deal-tracker/}{RE-Source, 2026}}
+	\end{figure}
+\end{frame}
+
+\begin{frame}{Non-Dispatchability and Supply and Demand Mismatches}
+
+\begin{center}
+    Renewables are non-dispatchable $\rightarrow$ Matching supply and demand becomes \textbf{more challenging}.
+\end{center} \pause
+When demand exceeds supply: rolling blackouts, spot price spikes.
+    \pause
+\\
+\textbf{Novelty!} When supply exceeds demand:
+\begin{itemize}
+    \item \textbf{Curtailment} — wind/solar output is deliberately wasted.
+    \item \textbf{Negative prices} — generators \textit{pay} to keep running. Why? 
+    \begin{itemize}
+        \item \textbf{Ramp-up/Ramp-down costs:} Costs power plants incur when changing their output levels over time.
+    \end{itemize}
+    %\item \textbf{Overloaded transmission} — excess power can trip lines or damage equipment
+\end{itemize}
+
+\begin{block}{Solutions}
+    \begin{itemize}
+    \item Market-based: capacity payments, demand response, smart pricing.
+    \item Technological: transmission capacity expansion, storage.
+\end{itemize}
+\end{block}
+\end{frame}
+
+\section{Transmission}
+
+\begin{frame}{Transmission in the Electricity Sector}
+
+\begin{center}
+    High voltage lines that carry electricity from power plants to demand centers.
+\end{center}
+
+\textbf{Key Characteristics:}
+\begin{itemize}
+    \item Excludable + Non rival + limited capacity = club good with congestion.
+    \item Natural monopoly due to high fixed costs and economies of scale.
+    \item Ownership: Usually belongs to the state or a heavily regulated private firms.
+    \item Operation: Operated by independent system operators (ISO-s)
+\end{itemize}
+
+\begin{block}{Transmission Capacity}
+    The maximum amount of electricity that can flow through the line in a given time, measured in MW.
+\end{block}
+\pause
+\begin{center}
+    Limited capacity can lead to \textit{congestion} and price differences across locations.    
+\end{center}
+\end{frame}
+
+
+\begin{frame}{A Toy Model for Transmission}
+    \begin{overlayarea}{\textwidth}{0.8\textheight}
+		\begin{columns}
+			\column{0.45\textwidth}
+			
+			\begin{enumerate}
+				\onslide<1->{\item Two regions $i, -i$, with same electricity demand $Q^d$.}
+				\onslide<2->{\item Region $i$ supply: renewables + ccng.}
+				\onslide<3->{\item Region $-i$ supply: coal + ccng.}
+				\item[] % 
+				\item[] 
+			\end{enumerate}
+			
+			\column{0.55\textwidth}
+			
+			\only<1>{
+				\resizebox{0.9\textwidth}{!}{
+			\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+			
+			
+\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,458); %set diagram left start at 0, and has height of 458
+
+%Shape: Axis 2D [id:dp9905903579484168] 
+\draw  (87,400.4) -- (602,400.4)(138.5,26) -- (138.5,442) (595,395.4) -- (602,400.4) -- (595,405.4) (133.5,33) -- (138.5,26) -- (143.5,33)  ;
+%Straight Lines [id:da9719936727742405] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (369,40) -- (370,400) ;
+%Straight Lines [id:da8604422332811669] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (580,41) -- (581,401) ;
+%Straight Lines [id:da9798081978598487] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (139.2,251.1) -- (139.2,41.6) ;
+
+% Text Node
+\draw (360,411) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle Q^{d}$};
+
+
+\end{tikzpicture}
+		}}
+			\only<2>{
+			\resizebox{0.9\textwidth}{!}{
+			\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+			
+			\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,458); %set diagram left start at 0, and has height of 458
+
+%Shape: Axis 2D [id:dp9905903579484168] 
+\draw  (87,400.4) -- (602,400.4)(138.5,26) -- (138.5,442) (595,395.4) -- (602,400.4) -- (595,405.4) (133.5,33) -- (138.5,26) -- (143.5,33)  ;
+%Straight Lines [id:da9719936727742405] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (369,40) -- (370,400) ;
+%Straight Lines [id:da8604422332811669] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (580,41) -- (581,401) ;
+%Straight Lines [id:da7109661970340125] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (139,400.03) -- (492.2,400.1) ;
+%Straight Lines [id:da04895678107059509] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (492.2,400.1) -- (492.2,177.6) ;
+
+%Straight Lines [id:da5106630064312233] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (491.2,177.56) -- (580.2,177.6) ;
+%Straight Lines [id:da45471198998590934] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (580.2,177.6) -- (580.2,42.6) ;
+
+%Straight Lines [id:da9798081978598487] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (139.2,251.1) -- (139.2,41.6) ;
+
+% Text Node
+\draw (360,411) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle Q^{d}$};
+
+
+\end{tikzpicture}
+			
+		}}
+			\only<3>{
+				\resizebox{0.9\textwidth}{!}{
+			\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+			
+			\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,458); %set diagram left start at 0, and has height of 458
+
+%Shape: Axis 2D [id:dp9905903579484168] 
+\draw  (87,400.4) -- (602,400.4)(138.5,26) -- (138.5,442) (595,395.4) -- (602,400.4) -- (595,405.4) (133.5,33) -- (138.5,26) -- (143.5,33)  ;
+%Straight Lines [id:da9719936727742405] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (369,40) -- (370,400) ;
+%Straight Lines [id:da8604422332811669] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (580,41) -- (581,401) ;
+%Straight Lines [id:da7109661970340125] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (139,400.03) -- (492.2,400.1) ;
+%Straight Lines [id:da04895678107059509] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (492.2,400.1) -- (492.2,177.6) ;
+
+%Straight Lines [id:da5106630064312233] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (491.2,177.56) -- (580.2,177.6) ;
+%Straight Lines [id:da45471198998590934] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (580.2,177.6) -- (580.2,42.6) ;
+
+%Straight Lines [id:da7314511595543617] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (580,299.98) -- (409.61,300.1) ;
+%Straight Lines [id:da31830446665783685] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (409.61,180.1) -- (139.2,180.1) ;
+%Straight Lines [id:da6493268728225211] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (409.61,300.1) -- (409.61,180.1) ;
+%Straight Lines [id:da9798081978598487] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (139.2,180.1) -- (139.2,41.6) ;
+
+% Text Node
+\draw (360,411) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle Q^{d}$};
+
+
+\end{tikzpicture}
+
+		}}
+			
+		\end{columns}
+	\end{overlayarea}
+\end{frame}
+
+\begin{frame}{Autarky}
+    \begin{overlayarea}{\textwidth}{0.8\textheight}
+		\begin{columns}
+			\column{0.45\textwidth}
+			
+			\begin{enumerate}
+				\onslide<1->{\item Supply should meet demand $Q^d$ in each \textbf{isolated} region.}
+				\onslide<2->{\item $p_i^* = 0$ due to zero marginal cost of renewables. Good? Bad?}
+				\onslide<2->{\item $p_{-i}^* = H$ due to ccng dispatch.}
+                \onslide<3->{\item Total variable costs.}
+				\item[] % 
+				\item[] 
+			\end{enumerate}
+			
+			\column{0.55\textwidth}
+			
+			\only<1>{
+				\resizebox{0.9\textwidth}{!}{
+			\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+			
+			
+\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,458); %set diagram left start at 0, and has height of 458
+
+%Shape: Axis 2D [id:dp9905903579484168] 
+\draw  (87,400.4) -- (602,400.4)(138.5,26) -- (138.5,442) (595,395.4) -- (602,400.4) -- (595,405.4) (133.5,33) -- (138.5,26) -- (143.5,33)  ;
+%Straight Lines [id:da9719936727742405] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (369,40) -- (370,400) ;
+%Straight Lines [id:da8604422332811669] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (580,41) -- (581,401) ;
+%Straight Lines [id:da7109661970340125] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (139,400.03) -- (492.2,400.1) ;
+%Straight Lines [id:da04895678107059509] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (492.2,400.1) -- (492.2,177.6) ;
+
+%Straight Lines [id:da5106630064312233] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (491.2,177.56) -- (580.2,177.6) ;
+%Straight Lines [id:da45471198998590934] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (580.2,177.6) -- (580.2,42.6) ;
+
+%Straight Lines [id:da7314511595543617] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (580,299.98) -- (409.61,300.1) ;
+%Straight Lines [id:da31830446665783685] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (409.61,180.1) -- (139.2,180.1) ;
+%Straight Lines [id:da6493268728225211] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (409.61,300.1) -- (409.61,180.1) ;
+%Straight Lines [id:da9798081978598487] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (139.2,251.1) -- (139.2,41.6) ;
+
+% Text Node
+\draw (360,411) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle Q^{d}$};
+
+
+\end{tikzpicture}
+		}}
+			\only<2>{
+			\resizebox{0.9\textwidth}{!}{
+			\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+			
+			\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,458); %set diagram left start at 0, and has height of 458
+
+%Shape: Axis 2D [id:dp9905903579484168] 
+\draw  (87,400.4) -- (602,400.4)(138.5,26) -- (138.5,442) (595,395.4) -- (602,400.4) -- (595,405.4) (133.5,33) -- (138.5,26) -- (143.5,33)  ;
+%Straight Lines [id:da9719936727742405] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (369,40) -- (370,400) ;
+%Straight Lines [id:da8604422332811669] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (580,41) -- (581,401) ;
+%Straight Lines [id:da7109661970340125] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (139,400.03) -- (492.2,400.1) ;
+%Straight Lines [id:da04895678107059509] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (492.2,400.1) -- (492.2,177.6) ;
+
+%Straight Lines [id:da5106630064312233] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (491.2,177.56) -- (580.2,177.6) ;
+%Straight Lines [id:da45471198998590934] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (580.2,177.6) -- (580.2,42.6) ;
+
+%Straight Lines [id:da7314511595543617] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (580,299.98) -- (409.61,300.1) ;
+%Straight Lines [id:da31830446665783685] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (409.61,180.1) -- (139.2,180.1) ;
+%Straight Lines [id:da6493268728225211] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (409.61,300.1) -- (409.61,180.1) ;
+%Straight Lines [id:da9798081978598487] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (139.2,180.1) -- (139.2,41.6) ;
+
+% Text Node
+\draw (360,411) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle Q^{d}$};
+% Text Node
+\draw (108,171) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle H$};
+
+
+\end{tikzpicture}
+			
+		}}
+			\only<3>{
+				\resizebox{0.9\textwidth}{!}{
+			\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+			
+			\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,458); %set diagram left start at 0, and has height of 458
+
+%Shape: Axis 2D [id:dp9905903579484168] 
+\draw  (87,400.4) -- (602,400.4)(138.5,26) -- (138.5,442) (595,395.4) -- (602,400.4) -- (595,405.4) (133.5,33) -- (138.5,26) -- (143.5,33)  ;
+%Straight Lines [id:da9719936727742405] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (369,40) -- (370,400) ;
+%Straight Lines [id:da8604422332811669] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (580,41) -- (581,401) ;
+%Straight Lines [id:da7109661970340125] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (139,400.03) -- (492.2,400.1) ;
+%Straight Lines [id:da04895678107059509] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (492.2,400.1) -- (492.2,177.6) ;
+
+%Straight Lines [id:da5106630064312233] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (491.2,177.56) -- (580.2,177.6) ;
+%Straight Lines [id:da45471198998590934] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (580.2,177.6) -- (580.2,42.6) ;
+
+%Straight Lines [id:da7314511595543617] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (580,299.98) -- (409.61,300.1) ;
+%Straight Lines [id:da31830446665783685] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (409.61,180.1) -- (139.2,180.1) ;
+%Straight Lines [id:da6493268728225211] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (409.61,300.1) -- (409.61,180.1) ;
+%Straight Lines [id:da9798081978598487] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (139.2,180.1) -- (139.2,41.6) ;
+%Shape: Rectangle [id:dp056942058483253954] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 245; green, 166; blue, 35 }  ,fill opacity=0.1 ] (370,299.98) -- (580,299.98) -- (580,400) -- (370,400) -- cycle ;
+%Shape: Rectangle [id:dp12367315912935217] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 245; green, 166; blue, 35 }  ,fill opacity=0.1 ] (370,180.1) -- (409.61,180.1) -- (409.61,299.98) -- (370,299.98) -- cycle ;
+
+% Text Node
+\draw (360,411) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle Q^{d}$};
+% Text Node
+\draw (108,171) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle H$};
+
+
+\end{tikzpicture}
+
+		}}
+			
+		\end{columns}
+	\end{overlayarea}
+\end{frame}
+
+\begin{frame}{Congestion}
+    \begin{overlayarea}{\textwidth}{0.8\textheight}
+		\begin{columns}
+			\column{0.45\textwidth}
+			
+			\begin{enumerate}
+				\onslide<1->{\item Each region can supply a maximum quantity $\hat{Q} > Q^d$.}
+				\onslide<1->{\item $p_i^* = 0$, $Q_i^* = \hat{Q}$ due to renewables.}
+				\onslide<1->{\item $p_{-i}^* = L$, $Q_i^* = 2 \cdot Q^d - \hat{Q}$ due to coal.}
+                \onslide<2->{\item Total variable costs.}
+                \onslide<3->{\item Gains from trade.}
+				\onslide<4->{\item Emissions up or down?}
+			\end{enumerate}
+			
+			\column{0.55\textwidth}
+			
+			\only<1>{
+				\resizebox{0.9\textwidth}{!}{
+			\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+			
+\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,458); %set diagram left start at 0, and has height of 458
+
+%Shape: Axis 2D [id:dp9905903579484168] 
+\draw  (87,400.4) -- (602,400.4)(138.5,26) -- (138.5,442) (595,395.4) -- (602,400.4) -- (595,405.4) (133.5,33) -- (138.5,26) -- (143.5,33)  ;
+%Straight Lines [id:da9719936727742405] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (369,40) -- (370,400) ;
+%Straight Lines [id:da8604422332811669] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (580,41) -- (581,401) ;
+%Straight Lines [id:da7109661970340125] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (139,400.03) -- (492.2,400.1) ;
+%Straight Lines [id:da04895678107059509] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (492.2,400.1) -- (492.2,177.6) ;
+
+%Straight Lines [id:da5106630064312233] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (491.2,177.56) -- (580.2,177.6) ;
+%Straight Lines [id:da45471198998590934] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (580.2,177.6) -- (580.2,42.6) ;
+
+%Straight Lines [id:da7314511595543617] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (580,299.98) -- (409.61,300.1) ;
+%Straight Lines [id:da31830446665783685] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (409.61,180.1) -- (139.2,180.1) ;
+%Straight Lines [id:da6493268728225211] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (409.61,300.1) -- (409.61,180.1) ;
+%Straight Lines [id:da9798081978598487] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (139.2,180.1) -- (139.2,41.6) ;
+%Straight Lines [id:da184953190139294] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (450,41) -- (451,401) ;
+
+% Text Node
+\draw (360,411) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle Q^{d}$};
+% Text Node
+\draw (108,171) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle H$};
+% Text Node
+\draw (441,407) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle \hat{Q}$};
+% Text Node
+\draw (108,291) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle L$};
+
+
+\end{tikzpicture}
+		}}
+			\only<2>{
+			\resizebox{0.9\textwidth}{!}{
+			\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+			
+			\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,458); %set diagram left start at 0, and has height of 458
+
+%Shape: Axis 2D [id:dp9905903579484168] 
+\draw  (87,400.4) -- (602,400.4)(138.5,26) -- (138.5,442) (595,395.4) -- (602,400.4) -- (595,405.4) (133.5,33) -- (138.5,26) -- (143.5,33)  ;
+%Straight Lines [id:da9719936727742405] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (369,40) -- (370,400) ;
+%Straight Lines [id:da8604422332811669] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (580,41) -- (581,401) ;
+%Straight Lines [id:da7109661970340125] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (139,400.03) -- (492.2,400.1) ;
+%Straight Lines [id:da04895678107059509] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (492.2,400.1) -- (492.2,177.6) ;
+
+%Straight Lines [id:da5106630064312233] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (491.2,177.56) -- (580.2,177.6) ;
+%Straight Lines [id:da45471198998590934] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (580.2,177.6) -- (580.2,42.6) ;
+
+%Straight Lines [id:da7314511595543617] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (580,299.98) -- (409.61,300.1) ;
+%Straight Lines [id:da31830446665783685] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (409.61,180.1) -- (139.2,180.1) ;
+%Straight Lines [id:da6493268728225211] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (409.61,300.1) -- (409.61,180.1) ;
+%Straight Lines [id:da9798081978598487] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (139.2,180.1) -- (139.2,41.6) ;
+%Straight Lines [id:da184953190139294] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (450,41) -- (451,401) ;
+%Shape: Rectangle [id:dp5768457006987053] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 245; green, 166; blue, 35 }  ,fill opacity=0.1 ] (450.2,299.98) -- (581,299.98) -- (581,401) -- (450.2,401) -- cycle ;
+
+% Text Node
+\draw (360,411) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle Q^{d}$};
+% Text Node
+\draw (108,171) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle H$};
+% Text Node
+\draw (441,407) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle \hat{Q}$};
+% Text Node
+\draw (108,291) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle L$};
+
+
+\end{tikzpicture}
+		}}
+			\only<3->{
+				\resizebox{0.9\textwidth}{!}{
+			\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+			
+			\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,458); %set diagram left start at 0, and has height of 458
+
+%Shape: Axis 2D [id:dp9905903579484168] 
+\draw  (87,400.4) -- (602,400.4)(138.5,26) -- (138.5,442) (595,395.4) -- (602,400.4) -- (595,405.4) (133.5,33) -- (138.5,26) -- (143.5,33)  ;
+%Straight Lines [id:da9719936727742405] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (369,40) -- (370,400) ;
+%Straight Lines [id:da8604422332811669] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (580,41) -- (581,401) ;
+%Straight Lines [id:da7109661970340125] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (139,400.03) -- (492.2,400.1) ;
+%Straight Lines [id:da04895678107059509] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (492.2,400.1) -- (492.2,177.6) ;
+
+%Straight Lines [id:da5106630064312233] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (491.2,177.56) -- (580.2,177.6) ;
+%Straight Lines [id:da45471198998590934] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (580.2,177.6) -- (580.2,42.6) ;
+
+%Straight Lines [id:da7314511595543617] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (580,299.98) -- (409.61,300.1) ;
+%Straight Lines [id:da31830446665783685] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (409.61,180.1) -- (139.2,180.1) ;
+%Straight Lines [id:da6493268728225211] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (409.61,300.1) -- (409.61,180.1) ;
+%Straight Lines [id:da9798081978598487] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (139.2,180.1) -- (139.2,41.6) ;
+%Shape: Rectangle [id:dp056942058483253954] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 65; green, 117; blue, 5 }  ,fill opacity=0.1 ] (370,299.98) -- (450.2,299.98) -- (450.2,400) -- (370,400) -- cycle ;
+%Shape: Rectangle [id:dp12367315912935217] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 65; green, 117; blue, 5 }  ,fill opacity=0.1 ] (370,180.1) -- (409.61,180.1) -- (409.61,299.98) -- (370,299.98) -- cycle ;
+%Straight Lines [id:da184953190139294] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (450,41) -- (451,401) ;
+%Shape: Rectangle [id:dp5768457006987053] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 245; green, 166; blue, 35 }  ,fill opacity=0.1 ] (450.2,299.98) -- (581,299.98) -- (581,401) -- (450.2,401) -- cycle ;
+
+% Text Node
+\draw (360,411) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle Q^{d}$};
+% Text Node
+\draw (108,171) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle H$};
+% Text Node
+\draw (441,407) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle \hat{Q}$};
+% Text Node
+\draw (108,291) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle L$};
+
+
+\end{tikzpicture}
+
+		}}
+			
+		\end{columns}
+	\end{overlayarea}
+\end{frame}
+
+\begin{frame}{Transmission}
+    \begin{overlayarea}{\textwidth}{0.8\textheight}
+		\begin{columns}
+			\column{0.45\textwidth}
+			
+			\begin{enumerate}
+				\onslide<1->{\item Each region can supply a maximum quantity $2 \cdot Q^d$.}
+				\onslide<1->{\item $p_i^* = p_{-i}^* = L$, $Q_i = \bar{Q}$.}
+                \onslide<2->{\item Total variable costs.}
+                \onslide<3->{\item Gains from trade.}
+				\onslide<4->{\item Emissions up or down?}
+			\end{enumerate}
+			
+			\column{0.55\textwidth}
+			
+			\only<1>{
+				\resizebox{0.9\textwidth}{!}{
+			\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+			
+\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,458); %set diagram left start at 0, and has height of 458
+
+%Shape: Axis 2D [id:dp9905903579484168] 
+\draw  (87,400.4) -- (602,400.4)(138.5,26) -- (138.5,442) (595,395.4) -- (602,400.4) -- (595,405.4) (133.5,33) -- (138.5,26) -- (143.5,33)  ;
+%Straight Lines [id:da9719936727742405] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (369,40) -- (370,400) ;
+%Straight Lines [id:da8604422332811669] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (580,41) -- (581,401) ;
+%Straight Lines [id:da7109661970340125] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (139,400.03) -- (492.2,400.1) ;
+%Straight Lines [id:da04895678107059509] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (492.2,400.1) -- (492.2,177.6) ;
+
+%Straight Lines [id:da5106630064312233] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (491.2,177.56) -- (580.2,177.6) ;
+%Straight Lines [id:da45471198998590934] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (580.2,177.6) -- (580.2,42.6) ;
+
+%Straight Lines [id:da7314511595543617] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (580,299.98) -- (409.61,300.1) ;
+%Straight Lines [id:da31830446665783685] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (409.61,180.1) -- (139.2,180.1) ;
+%Straight Lines [id:da6493268728225211] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (409.61,300.1) -- (409.61,180.1) ;
+%Straight Lines [id:da9798081978598487] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (139.2,180.1) -- (139.2,41.6) ;
+
+% Text Node
+\draw (360,411) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle Q^{d}$};
+% Text Node
+\draw (108,171) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle H$};
+% Text Node
+\draw (108,291) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle L$};
+% Text Node
+\draw (560,411) node [anchor=north west][inner sep=0.75pt]   [align=left] {2  $\displaystyle Q^{d}$};
+% Text Node
+\draw (484,410) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle \overline{Q}$};
+
+
+\end{tikzpicture}
+		}}
+			\only<2>{
+			\resizebox{0.9\textwidth}{!}{
+			\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+			
+			\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,458); %set diagram left start at 0, and has height of 458
+
+%Shape: Axis 2D [id:dp9905903579484168] 
+\draw  (87,400.4) -- (602,400.4)(138.5,26) -- (138.5,442) (595,395.4) -- (602,400.4) -- (595,405.4) (133.5,33) -- (138.5,26) -- (143.5,33)  ;
+%Straight Lines [id:da9719936727742405] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (369,40) -- (370,400) ;
+%Straight Lines [id:da8604422332811669] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (580,41) -- (581,401) ;
+%Straight Lines [id:da7109661970340125] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (139,400.03) -- (492.2,400.1) ;
+%Straight Lines [id:da04895678107059509] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (492.2,400.1) -- (492.2,177.6) ;
+
+%Straight Lines [id:da5106630064312233] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (491.2,177.56) -- (580.2,177.6) ;
+%Straight Lines [id:da45471198998590934] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (580.2,177.6) -- (580.2,42.6) ;
+
+%Straight Lines [id:da7314511595543617] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (580,299.98) -- (409.61,300.1) ;
+%Straight Lines [id:da31830446665783685] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (409.61,180.1) -- (139.2,180.1) ;
+%Straight Lines [id:da6493268728225211] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (409.61,300.1) -- (409.61,180.1) ;
+%Straight Lines [id:da9798081978598487] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (139.2,180.1) -- (139.2,41.6) ;
+%Shape: Rectangle [id:dp5768457006987053] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 245; green, 166; blue, 35 }  ,fill opacity=0.1 ] (492.2,299.98) -- (581,299.98) -- (581,400.1) -- (492.2,400.1) -- cycle ;
+
+% Text Node
+\draw (360,411) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle Q^{d}$};
+% Text Node
+\draw (108,171) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle H$};
+% Text Node
+\draw (108,291) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle L$};
+% Text Node
+\draw (560,411) node [anchor=north west][inner sep=0.75pt]   [align=left] {2  $\displaystyle Q^{d}$};
+% Text Node
+\draw (484,410) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle \overline{Q}$};
+
+
+\end{tikzpicture}
+		}}
+			\only<3->{
+				\resizebox{0.9\textwidth}{!}{
+			\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+			
+			\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,458); %set diagram left start at 0, and has height of 458
+
+%Shape: Axis 2D [id:dp9905903579484168] 
+\draw  (87,400.4) -- (602,400.4)(138.5,26) -- (138.5,442) (595,395.4) -- (602,400.4) -- (595,405.4) (133.5,33) -- (138.5,26) -- (143.5,33)  ;
+%Straight Lines [id:da9719936727742405] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (369,40) -- (370,400) ;
+%Straight Lines [id:da8604422332811669] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (580,41) -- (581,401) ;
+%Straight Lines [id:da7109661970340125] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (139,400.03) -- (492.2,400.1) ;
+%Straight Lines [id:da04895678107059509] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (492.2,400.1) -- (492.2,177.6) ;
+
+%Straight Lines [id:da5106630064312233] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (491.2,177.56) -- (580.2,177.6) ;
+%Straight Lines [id:da45471198998590934] 
+\draw [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ]   (580.2,177.6) -- (580.2,42.6) ;
+
+%Straight Lines [id:da7314511595543617] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (580,299.98) -- (409.61,300.1) ;
+%Straight Lines [id:da31830446665783685] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (409.61,180.1) -- (139.2,180.1) ;
+%Straight Lines [id:da6493268728225211] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (409.61,300.1) -- (409.61,180.1) ;
+%Straight Lines [id:da9798081978598487] 
+\draw [color={rgb, 255:red, 139; green, 87; blue, 42 }  ,draw opacity=1 ]   (139.2,180.1) -- (139.2,41.6) ;
+%Shape: Rectangle [id:dp056942058483253954] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 65; green, 117; blue, 5 }  ,fill opacity=0.1 ] (370,299.98) -- (492.2,299.98) -- (492.2,400.1) -- (370,400.1) -- cycle ;
+%Shape: Rectangle [id:dp12367315912935217] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 65; green, 117; blue, 5 }  ,fill opacity=0.1 ] (370,180.1) -- (409.61,180.1) -- (409.61,299.98) -- (370,299.98) -- cycle ;
+%Shape: Rectangle [id:dp5768457006987053] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 245; green, 166; blue, 35 }  ,fill opacity=0.1 ] (492.2,299.98) -- (581,299.98) -- (581,400.1) -- (492.2,400.1) -- cycle ;
+
+% Text Node
+\draw (360,411) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle Q^{d}$};
+% Text Node
+\draw (108,171) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle H$};
+% Text Node
+\draw (108,291) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle L$};
+% Text Node
+\draw (560,411) node [anchor=north west][inner sep=0.75pt]   [align=left] {2  $\displaystyle Q^{d}$};
+% Text Node
+\draw (484,410) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle \overline{Q}$};
+
+
+\end{tikzpicture}
+
+		}}
+			
+		\end{columns}
+	\end{overlayarea}
+\end{frame}
+
+\begin{frame}{Transmission and Investment in Renewables}
+
+\begin{columns}
+
+    \begin{column}{0.35\textwidth}
+        \begin{itemize}
+            \item Renewable resources far from demand centers.
+            \item Non-dispatchable nature of renewable generation.
+            \item[$\rightarrow$] Need for more capable transmission lines.
+        \end{itemize}
+    \end{column}
+
+    \begin{column}{0.65\textwidth}
+        \begin{figure}
+		\centering
+		\includegraphics[width=0.75\textwidth, trim=0.0cm 0.0cm 0.0cm 0.0cm, clip]{./2_electricity/transmission_EMBER.png}
+        \caption{Source: 
+        \href{https://ember-energy.org/latest-insights/breaking-borders-europe-electricity-interconnectors/electricity-interconnection-in-europe-data-tool/}{EMBER, 2026}}
+	\end{figure}
+    \end{column}
+
+\end{columns}
+
+\end{frame}
+
+\begin{frame}
+    \begin{figure}
+		\centering
+		\includegraphics[width=0.7\textwidth, trim=0.0cm 4.0cm 0.0cm 0.0cm, clip]{./2_electricity/EMBER_transmission_shortage.jpg}
+        \caption{Source: 
+        \href{https://ember-energy.org/latest-insights/crossed-wires-grid-capacity-could-block-eu-energy-security/}{EMBER, 2026}}
+	\end{figure}
+\end{frame}
+
+\begin{frame}{Instructions to Read Ito, Gonzales, Reguant 2023}
+        \begin{block}{}
+            \begin{center}
+                The effect of transmission capacity expansion on renewable plant investment.
+            \end{center}
+        \end{block}
+    What to empahasize:
+    \begin{itemize}
+        \item Section 2: Theoretical framework: observations 1, 2 and 3.
+        \item Section 3: Background and Data: Figure 2.
+        \item Section 4: Descriptive analysis: Figure 4. $\rightarrow$ Discuss: why do we need a model? 
+        \item Section 5.2: Investment Model.
+        \item Table 5.
+    \end{itemize}
+    What to skim through:
+    \begin{itemize}
+        \item Section 5.1: Dispatch Model.
+    \end{itemize}
+\end{frame}
+
+
+\section{Retail}
+
+\begin{frame}{Retail Electricity Deregulation}
+    \begin{itemize}
+        \item \textbf{The traditional model:} A vertically integrated monopoly controlled generation, transmission, and retail — customers had no choice of supplier.
+        \item \textbf{Retail choice} unbundles the final stage: supply is separated from the physical delivery network.
+        \item Multiple competing retailers purchase electricity on the wholesale market and resell it to end customers.
+        \item Retailers differentiate on \textbf{price, contract terms, and energy mix} (e.g., renewable tariffs).
+        \item Customers gain the ability to switch suppliers, creating competitive pressure to lower prices and improve service.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Instructions to Read Elliott 2026}
+        \begin{block}{}
+            \begin{center}
+                Optimal carbon taxes and capacity payments in an autarkic electricity market.
+            \end{center}
+        \end{block}
+    What to empahasize:
+    \begin{itemize}
+        \item Section 2.2: Data. Table 1.
+        \item Section 3.1.2 Market clearing of the short-run model: Equation 5.
+        \item Section 3.2 Medium-run model: Retail price equilibrium. 
+        \item Section 3.3 Long-run: Generator Investment.
+        \item Section 5 Counterfactuals.
+    \end{itemize}
+    What to skim through:
+    \begin{itemize}
+        \item Section 5.1: Dispatch Model.
+        \item Section 3.3.2 Investment Decisions: Equation 16. (too complicated)
+    \end{itemize}
+\end{frame}
+
+\section{Local Impacts}
+
+\begin{frame}
+    \begin{figure}
+		\centering
+		\includegraphics[width=0.7\textwidth, trim=0.0cm 14.0cm 0.0cm 0.0cm, clip]{./2_electricity/land_use_by_tech.png}
+        \caption{Source: 
+        \href{https://ourworldindata.org/land-use-per-energy-source}{Our World in Data, 2026}}
+	\end{figure}
+\end{frame}
+
+\begin{frame}{Instructions to Read Serra-Sala 2026}
+        \begin{block}{}
+            \begin{center}
+                The effect of renewable plant investment on local government revenues.
+            \end{center}
+        \end{block}
+    What to empahasize:
+    \begin{itemize}
+        \item Section 2.2: Municipal Organization and Tax Instruments.
+        \item Section 4: Empirical Strategy: Equations 1 and 2.
+        \item Section 5.3: Identification of Revenue Sources.
+    \end{itemize}
+    %What to skim through:
+    %\begin{itemize}
+    %    \item 
+    %\end{itemize}
+\end{frame}
+
+\end{document}
+

@@ -1,0 +1,31 @@
+[0] Config.pm:328> INFO - This is Biber 2.21
+[0] Config.pm:331> INFO - Logfile is 'syllabus.blg'
+[80] biber-MSWIN64:342> INFO - === 
+[118] Biber.pm:421> INFO - Reading 'syllabus.bcf'
+[197] Biber.pm:1002> INFO - Found 42 citekeys in bib section 0
+[206] Biber.pm:4487> INFO - Processing section 0
+[232] Biber.pm:4678> INFO - Looking for bibtex file 'references.bib' for section 0
+[306] bibtex.pm:1713> INFO - LaTeX decoding ...
+[354] bibtex.pm:1519> INFO - Found BibTeX data source 'references.bib'
+[627] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[627] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[627] Biber.pm:4307> INFO - Sorting list 'nyt/global//global/global/global' of type 'entry' with template 'nyt' and locale 'en-US'
+[627] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
+[717] bbl.pm:676> INFO - Writing 'syllabus.bbl' with encoding 'UTF-8'
+[734] bbl.pm:779> INFO - Output to syllabus.bbl
+[734] Biber.pm:132> WARN - legacy month field 'Nov' in entry 'decanniere2024pump' is not an integer - this will probably not sort properly.
+[734] Biber.pm:132> WARN - legacy month field 'January' in entry 'coastal_cities_2025' is not an integer - this will probably not sort properly.
+[734] Biber.pm:132> WARN - legacy month field 'May' in entry 'kwoka2008restructuring' is not an integer - this will probably not sort properly.
+[735] Biber.pm:132> WARN - legacy month field 'April' in entry 'borenstein2015electricity' is not an integer - this will probably not sort properly.
+[735] Biber.pm:132> WARN - legacy month field 'September' in entry 'NBERw29235' is not an integer - this will probably not sort properly.
+[735] Biber.pm:132> WARN - BibTeX subsystem: C:\Users\ASPURU~1\AppData\Local\Temp\biber_tmp_43d6\33e59b5ca9ec342068223d604c3f8d55_28304.utf8, line 5, warning: 52 characters of junk seen at toplevel
+[735] Biber.pm:132> WARN - BibTeX subsystem: C:\Users\ASPURU~1\AppData\Local\Temp\biber_tmp_43d6\33e59b5ca9ec342068223d604c3f8d55_28304.utf8, line 76, warning: 44 characters of junk seen at toplevel
+[735] Biber.pm:132> WARN - BibTeX subsystem: C:\Users\ASPURU~1\AppData\Local\Temp\biber_tmp_43d6\33e59b5ca9ec342068223d604c3f8d55_28304.utf8, line 115, warning: 36 characters of junk seen at toplevel
+[735] Biber.pm:132> WARN - BibTeX subsystem: C:\Users\ASPURU~1\AppData\Local\Temp\biber_tmp_43d6\33e59b5ca9ec342068223d604c3f8d55_28304.utf8, line 153, warning: 13 characters of junk seen at toplevel
+[735] Biber.pm:132> WARN - BibTeX subsystem: C:\Users\ASPURU~1\AppData\Local\Temp\biber_tmp_43d6\33e59b5ca9ec342068223d604c3f8d55_28304.utf8, line 170, warning: 37 characters of junk seen at toplevel
+[735] Biber.pm:132> WARN - BibTeX subsystem: C:\Users\ASPURU~1\AppData\Local\Temp\biber_tmp_43d6\33e59b5ca9ec342068223d604c3f8d55_28304.utf8, line 196, warning: 13 characters of junk seen at toplevel
+[735] Biber.pm:132> WARN - BibTeX subsystem: C:\Users\ASPURU~1\AppData\Local\Temp\biber_tmp_43d6\33e59b5ca9ec342068223d604c3f8d55_28304.utf8, line 213, warning: 31 characters of junk seen at toplevel
+[735] Biber.pm:132> WARN - BibTeX subsystem: C:\Users\ASPURU~1\AppData\Local\Temp\biber_tmp_43d6\33e59b5ca9ec342068223d604c3f8d55_28304.utf8, line 304, warning: 31 characters of junk seen at toplevel
+[735] Biber.pm:132> WARN - BibTeX subsystem: C:\Users\ASPURU~1\AppData\Local\Temp\biber_tmp_43d6\33e59b5ca9ec342068223d604c3f8d55_28304.utf8, line 379, warning: 28 characters of junk seen at toplevel
+[735] Biber.pm:132> WARN - BibTeX subsystem: C:\Users\ASPURU~1\AppData\Local\Temp\biber_tmp_43d6\33e59b5ca9ec342068223d604c3f8d55_28304.utf8, line 404, warning: 27 characters of junk seen at toplevel
+[735] Biber.pm:134> INFO - WARNINGS: 15

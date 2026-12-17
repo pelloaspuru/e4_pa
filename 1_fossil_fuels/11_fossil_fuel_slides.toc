@@ -1,0 +1,7 @@
+\babel@toc {english}{}\relax 
+\beamer@sectionintoc {1}{Intro}{2}{0}{1}
+\beamer@sectionintoc {2}{Hotelling}{19}{0}{2}
+\beamer@sectionintoc {3}{Salant}{43}{0}{3}
+\beamer@sectionintoc {4}{Literature Review}{59}{0}{4}
+\beamer@sectionintoc {5}{Instrumental Variables}{60}{0}{5}
+\beamer@sectionintoc {6}{Simulated Moments}{75}{0}{6}

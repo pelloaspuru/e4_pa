@@ -1,0 +1,8 @@
+\babel@toc {english}{}\relax 
+\beamer@sectionintoc {1}{Introduction}{2}{0}{1}
+\beamer@sectionintoc {2}{Welfare Theorems}{17}{0}{2}
+\beamer@sectionintoc {3}{Rivalry \& Excludability}{32}{0}{3}
+\beamer@sectionintoc {4}{Market Failures}{42}{0}{4}
+\beamer@sectionintoc {5}{Policies}{51}{0}{5}
+\beamer@sectionintoc {6}{Clean Tech}{64}{0}{6}
+\beamer@sectionintoc {7}{Conclusion}{68}{0}{7}

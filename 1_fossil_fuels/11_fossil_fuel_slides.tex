@@ -1,0 +1,1710 @@
+\documentclass[9pt,aspectratio=169]{beamer}
+
+% --- Theme ---
+\usetheme{Singapore}
+\setbeamertemplate{navigation symbols}{}   % no icons
+\setbeamertemplate{mini frames}{}          % no dots in headline
+\setbeamercovered{transparent}
+
+% --- Grayscale colors ---
+\definecolor{PelloGrayDark}{RGB}{60,60,60}
+\definecolor{PelloGray}{RGB}{120,120,120}
+\definecolor{PelloGrayLight}{RGB}{235,235,235}
+\definecolor{PelloGrayUltraLight}{RGB}{248,248,248}
+
+\usecolortheme[named=PelloGrayDark]{structure}
+
+% --- Blocks ---
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamercolor{block title}{fg=white,bg=PelloGrayDark}
+\setbeamercolor{block body}{fg=black,bg=PelloGrayLight}
+\setbeamercolor{block title example}{fg=white,bg=PelloGrayDark}
+\setbeamercolor{block body example}{fg=black,bg=PelloGrayLight}
+\setbeamercolor{section in head/foot}{fg=PelloGray,bg=PelloGrayLight}
+\setbeamercolor{subsection in head/foot}{fg=PelloGray,bg=PelloGrayLight}
+\setbeamercolor{frametitle}{fg=black}
+
+% --- Itemize bullets (optional; keep if you like the style) ---
+\setbeamertemplate{itemize item}{\raisebox{0.2em}{\scalebox{.6}{$\bullet$}}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.2em}{\scalebox{1}{$-$}}}
+
+% --- Footer: frame numbers ---
+\makeatletter
+\setbeamertemplate{footline}{%
+  \hfill\usebeamerfont{footline}\insertframenumber/\inserttotalframenumber\hspace{1em}\vspace{2pt}
+}
+\makeatother
+
+% --- Minimal packages (add more only when needed) ---
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+%\graphicspath{{C:/Users/Aspuru Pello/Desktop/2025_EEEE_PA}}
+\graphicspath{{/Users/pelloaspuru/Desktop/2025_EEEE_PA}}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{makecell} % for jumping lines within cells in tables.
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{comment}
+\linespread{1.7}   % 1.0 = normal, 1.2–1.5 common
+
+% --- Meta ---
+\title{Empirical Methods for Energy and Environmental Economics}
+\subtitle{Topic 1: Fossil Fuel Extraction}
+\author{Pello Aspuru}
+%\institute{University of Vienna}
+\date{Spring Term, 2025/26}
+
+% --- Title page spacing + bottom-left author/date ---
+\setbeamertemplate{title page}{
+  \vspace{8em}
+  \begin{center}
+	{\usebeamerfont{title}\inserttitle\par}
+  	\vspace{1.5em} % <-- increase title–subtitle gap
+  {\usebeamerfont{subtitle}\insertsubtitle\par}
+  \end{center}
+  \vspace{4em}
+  \begin{flushleft}
+    {\usebeamerfont{author}\insertauthor\par}
+    {\usebeamerfont{date}\insertdate}
+  \end{flushleft}
+}
+
+\begin{document}
+
+% Title slide without headline/footer
+{
+  \setbeamertemplate{headline}{}
+  \setbeamertemplate{footline}{}
+  \begin{frame}
+    \titlepage
+  \end{frame}
+}
+
+\section{Intro}
+
+\begin{frame}{Topic 1 Outline}
+
+\begin{enumerate}
+    \item Introduction
+	\item Empirical Facts I: the OPEC cartel.
+	\item Theoretical Models I: \textbf{Hotelling} Rule, and \textbf{Salant}'s Cartel-Fringe model
+	\item Empirical Methods I:
+	\begin{itemize}
+        \item Instrumental variables for estimating demand curves.
+        \item Simulated Method of Moments (SMM)
+        %\item Expectations: Markov chains, 
+    \end{itemize} \pause
+    \item Empirical Facts II: Fracking.
+    \item Empirical Methods II: \textbf{Rust}'s Dynamic Discrete Choice Model estimation.
+    \pause
+    \item Student presentation I: De Canniere 2025.
+    \item Student presentation II: Herrnstadt, Kellog Lewis (2024). \pause
+\end{enumerate}
+
+\end{frame}
+
+\begin{frame}{Global Greenhouse Gas Emissions by Sector and End Use, 2021}
+	\only<1>{
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.65\textwidth, trim=0.0cm 1.cm 0.0cm 3.cm, clip]{0_introduction/emissions_by_sector_1.png}
+	\end{figure}}
+	\only<2>{
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.65\textwidth, trim=0.0cm 1.cm 0.0cm 3.cm, clip]{0_introduction/emissions_by_sector_2.png}
+	\end{figure}}
+	\only<3>{
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.65\textwidth, trim=0.0cm 1.cm 0.0cm 3.cm, clip]{0_introduction/emissions_by_sector_3.png}
+	\end{figure}}
+\end{frame}
+
+\begin{frame}{What is ``Energy''?}
+    \begin{center}
+        The ability of a system to perform work (force applied over a distance) or transfer heat.
+    \end{center}
+    \pause
+    Energy can take many forms, \textbf{for instance}:
+        \begin{itemize}
+            \item Chemical: energy stored in atomic bonds (fossil fuels)
+            \item Thermal: heat energy
+            \item Kinetic: energy of motion (wind)
+            \item Electrical: energy from moving electrons
+        \end{itemize}
+    \begin{block}{Energy vs. Electricity}
+        Electricity is a type of energy, consisting on moving electrons.
+    \end{block}
+    \pause
+    Energy is primarily used for electricity generation and transportation\dots
+    \pause
+    but where is it \textit{coming from}?
+\end{frame}
+
+\begin{frame}{}
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.85\textwidth, trim=0.0cm 55.cm 0.0cm 0.cm, clip]{1_fossil_fuels/global-energy-substitution.png}
+	\end{figure}
+\end{frame}
+
+\begin{frame}{}
+	
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.7\textwidth, trim=0.0cm 2.0cm 0.0cm 0.cm, clip]{1_fossil_fuels/per-capita-energy-source-stacked.png}
+	\end{figure}
+
+\end{frame}
+
+\begin{frame}{What Are Fossil Fuels?}
+Fossil fuels are a form of \textbf{chemical} energy.
+\begin{itemize}
+    \item Originate from \textit{fossilized} organic matter (plants and microorganism) over millions of years.
+    %\item Were created over millions of years under heat and pressure beneath the Earth's surface.
+    \item High energy density.
+    \item Easy to store \& transport
+    \item Are exhaustible/non-renewable: there is a finite stock underground that is not renewed.
+\end{itemize} \pause 
+The chemical energy in fossil fuels + combustion = release of heat energy, which is used...
+\begin{itemize}
+        \item to produce steam $\rightarrow$ generate \textbf{electricity}
+        \item to generate movement in internal combustion engines for \textbf{transportation}.
+        %\item to obtain high temperatures for indsutrial processes (steel, cement \dots)
+\end{itemize} \pause 
+\begin{block}{}
+    \textbf{Negative externality} fossil fuel combustion releases carbon dioxide, other pollutants to atmosphere.
+\end{block}
+\end{frame}
+
+\begin{frame}{Types of Fossil Fuels}
+The three main types of fossil fuels vary by end-use:
+\begin{itemize}
+    \item \textbf{Coal} Solid fuel, primarily used for \textbf{electricity} generation and steel production.
+    \item \textbf{Natural Gas} Gaseous fuel used for heating, \textbf{electricity}, and industrial processes.
+    \item \textbf{Oil (Petroleum)} Liquid fuel refined into gasoline, diesel, etc., mainly used in \textbf{transportation}.
+\end{itemize}
+\begin{table}[h]
+\centering
+\begin{tabular}{l c}
+\hline
+Fuel Type & Kg of CO2 per MmBtu\footnote{Measured in Kilograms CO2 per million Btu. find all values in \href{https://www.eia.gov/environment/emissions/co2_vol_mass.php}{this link}} \\
+\hline
+Coal & 95.99 \\
+Natural Gas & 52.91 \\
+Gasoline & 70.66 \\
+\hline
+\end{tabular}
+\end{table}
+
+\end{frame}
+
+\section{Hotelling}
+
+%------------------------------------------------
+\begin{frame}{From Empirical Facts to the Hotelling Rule}
+Fossil fuels are \textbf{exhaustible}: there is a finite stock underground.
+\begin{itemize}
+    \item More extraction today means less availability tomorrow.
+\end{itemize} \pause \medskip
+\begin{center}
+    How should a resource owner optimally allocate extraction over time? $\rightarrow$ \textbf{Hotelling Rule}
+    \end{center}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Basic Setup}
+\textbf{Two periods}: $t=0$ (today) and $t=1$ (tomorrow).
+\begin{itemize}
+    \item Initial fossil fuel stock: $S_0$
+    \item Constant marginal extraction cost: $c$
+    \item Exogenous and deterministic prices: $p_0$, $p_1$
+\end{itemize} \medskip \pause
+Resource owner aims to maximize the sum of discounted profits.
+\begin{itemize}
+    \item Chooses extracted quantity today: $q_0 \in [0,S_0]$...
+    \item ...which determines tomorrow's extraction: $q_1 = S_0 - q_0$.
+    \item Discount factor: $\beta \in (0,1]$ discounts tomorrow profits. \pause
+    \item[$\rightarrow$] The sum of disconted profits is: 
+    $
+    (p_0 - c) \; q_0
+    \; + \;
+    \beta \; (p_1 - c) \; (S_0 - q_0)
+    $
+\end{itemize}
+
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Two-Period Profit Maximization}
+Resource owner chooses $q_0$ to maximize:
+\[
+\max_{q_0 \in [0,S_0]}
+\quad
+(p_0 - c) \; q_0
+\; + \;
+\beta \; (p_1 - c) \; (S_0 - q_0)
+\]  \medskip \pause
+Tradeoff:
+\begin{itemize}
+    \item Extract today: earn present \textbf{scarcity rent} $(p_0 - c)$ per unit.
+    \item Leave for tomorrow: earn future scarcity rent $\beta (p_1 - c)$.
+\end{itemize} \bigskip \pause
+Two-Period \textbf{Hotelling Condition}: 
+$
+p_0 - c = 
+\beta \; (p_1 - c) 
+$
+\begin{itemize}
+    \item[$\rightarrow$] Anything ``weird'' about it?
+\end{itemize}
+
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Corner Solutions}
+
+First order condition of a linear function $\rightarrow$ Corner solutions!
+
+\begin{itemize}
+    \item If $p_0 - c > \beta (p_1 - c)$:
+    $
+    q_0 = S_0 \quad 
+    $
+    Resource owner extracts everything today
+    \item If $p_0 - c < \beta (p_1 - c)$:
+    $
+    q_0 = 0 \quad 
+    $
+    Resource owner waits, extract everything tomorrow.
+    \item If $p_0 - c = \beta \; (p_1 - c) $ indifferent between extracting today or tomorrow. Interior solution.
+\end{itemize}
+\bigskip \pause
+\begin{block}{Hotelling Rule}
+    ``Smooth'' extraction of exhaustible resources requries scarcity rent to grow at the owner's discount rate.
+    \[
+    p_0 - c = 
+    \beta \; (p_1 - c) 
+    \]
+    Extraction path \textbf{balances} present and future profits.
+    %\vspace{0.05cm}
+\end{block}
+
+\end{frame}
+
+\begin{frame}{The Hotelling Rule Price Path}
+\centering
+\resizebox{!}{0.8\textheight}{
+\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+
+%Shape: Rectangle
+\draw [color={rgb,255:red,255;green,255;blue,255},draw opacity=1]
+(69.2,30.6) -- (603.2,30.6) -- (603.2,451.6) -- (69.2,451.6) -- cycle;
+
+%Shape: Axis 2D
+\draw (71.2,402.3) -- (588.2,402.3)
+      (122.9,39.6) -- (122.9,442.6)
+      (581.2,397.3) -- (588.2,402.3) -- (581.2,407.3)
+      (117.9,46.6) -- (122.9,39.6) -- (127.9,46.6);
+
+%Curve
+\draw (125.2,380.6) .. controls (317.2,349.6) and (415.2,204.6) .. (442.2,104.6);
+
+%Labels
+\draw (583,418) node [anchor=north west] {t};
+\draw (90,33) node [anchor=north west] {p};
+
+\end{tikzpicture}
+}
+\end{frame}
+
+
+%------------------------------------------------
+\begin{frame}{Extensions}
+    \vspace{-.8cm}
+    \[
+    p_0 - c = 
+    \beta \; (p_1 - c) 
+    \]
+    %\vspace{-.8cm}
+    Any ideas? \pause
+\begin{itemize}
+    \item[$\rightarrow$] $q_t \perp p_t $ does not consider market power (e.g., cartels like OPEC).
+    \item $p_1$ Future esource prices uncertain. \pause
+    \item $c$ constant marginal cost is simplistic. \pause
+    \begin{itemize}
+        \item Sunk cost of underground exploration.
+        \item Fixed costs of setting up an oil rig.
+        \item Different locations $\rightarrow$ different marginal costs (e.g., onshore v. offshore).
+        \item Extraction technologies change over time (e.g., fracking).
+    \end{itemize} \pause
+    \item $q_1 = S - q_0$  New discoveries shift supply. \pause
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+    \begin{figure}
+		\centering
+		\includegraphics[width=0.8\textwidth, trim=0.0cm 10.0cm 0.0cm 0.cm, clip]{1_fossil_fuels/natural-gas-production.png}
+	\end{figure}
+\end{frame}
+
+\begin{frame}
+    \begin{figure}
+		\centering
+		\includegraphics[width=0.8\textwidth, trim=0.0cm 10.0cm 0.0cm 0.cm, clip]{1_fossil_fuels/coal-production-by-country.png}
+	\end{figure}
+\end{frame}
+
+\begin{frame}
+    \begin{figure}
+		\centering
+		\includegraphics[width=0.8\textwidth, trim=0.0cm 10.0cm 0.0cm 0.cm, clip]{1_fossil_fuels/oil-production-by-country.png}
+	\end{figure}
+\end{frame}
+
+\begin{frame}{The Oil Price-Setters}
+    \begin{center}
+        Few suppliers $\rightarrow$ Easier coordination $\rightarrow$ Global market power $\rightarrow$ Cartel
+    \end{center} \pause
+    \textbf{OPEC} stands for the \textbf{Organization of the Petroleum Exporting Countries}.
+    \begin{itemize}
+        \item Founded in 1960, it coordinates petroleum policies among member countries.
+        \item Most relevant members: Saudi Arabia, Iraq, Iran, Kuwait, UAE, Venezuela.
+        \begin{itemize}
+            \item Together represent about one third of world oil output.
+        \end{itemize}
+    \end{itemize} \pause
+    Key objective: coordinate production of each member country to maximize joint profits.
+    \begin{itemize}
+        \item OPEC decisions influence global oil prices.
+        \item Example: 1973 oil embargo.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \begin{figure}
+		\centering
+		\includegraphics[width=1.0\textwidth, trim=0.0cm 0.0cm 0.0cm 0.cm, clip]{1_fossil_fuels/supply_opec_eia.png}
+	\end{figure}
+\end{frame}
+
+\section{Salant}
+
+%------------------------------------------------
+\begin{frame}{From Empirical Facts to the Salant Model}
+From Hotelling, we know that fossil fuels are \textbf{exhaustible}: there is a finite stock underground.
+\begin{itemize}
+    \item More extraction today means less availability tomorrow.
+\end{itemize} \pause \medskip
+Moreover...
+\begin{itemize}
+    \item Fossil fuels are the \textbf{main source} of energy.
+    \item Fossil fuel combustion generates negative \textbf{externalities}.
+    \item Fossil fuel supply is \textbf{concentrated}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Basic Setup of the Salant Cartel-Fringe Model}
+
+A dynamic model featuring $t=1,..., T$ discrete and finite periods, where $p_t$ represents the oil price. \pause
+\\
+Demand:
+\begin{itemize}
+    \item Downward sloping oil demand function: 
+    $D(p_t)$.
+    \item Inverse-demand function reflects the \textbf{cartel market power}: $p(Q_t^f, Q_t^c) \quad \rightarrow \quad \frac{\partial p(Q_t^f, Q_t^c) }{\partial Q_t^c} <0 $.
+    \item Choke price $F$: the price at which demand becomes zero $D(p_t = F) = 0$
+\end{itemize} \pause
+Supply:
+\begin{itemize}
+    \item Price-setting cartel per period output $Q_t^c$, total finite reserves $I^c$,
+    \item Price-taker fringe firms' per-period output $Q_t^f$, total finite reserves $I^f$.
+    %\item[$\rightarrow$] $I^c$, $I^f$ are exhaustible.
+\end{itemize} \pause
+Equilibrium: supply and demand match at every period $Q_t^f + Q_t^c = D(p_t)$.
+\end{frame}
+
+\begin{frame}{Model Timing}
+    \begin{enumerate}
+        \item Fringe firms set their supply path: $Q^f_{t=1}, Q^f_{t=1}, ..., Q^f_{t=T}$.
+        \item Cartel observes the fringe supply path, its per-period marginal revenue is...
+        \[
+        M_t = p(Q_t^f, Q_t^c) - Q_t^c \cdot \frac{\partial p(Q_t^f, Q_t^c) }{\partial Q_t^c}
+        \]
+        Increasing output $Q_t^c$ represents a trades-off:
+        \(
+        \text{Higher sales} \quad \Leftrightarrow \quad \text{Lower inframarginal rents}
+        \)
+        \\
+        resulting in a cartel supply path: $Q^c_{t=1}, Q^c_{t=1}, ..., Q^c_{t=T}$.
+        \item Fringe firms observe the cartel supply path, reoptimize their sales path.
+    \end{enumerate}
+    \pause
+    \begin{block}{Nash-Cournot Equilibrium}
+        No firm can increase profits by unilaterally changing its production volume.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Characterising the Equilibrium}
+    Fringe firms choose a supply path so that the Hotelling rule holds:
+    \vspace{-0.3cm}
+    \[...\;=\;
+    p_t \; = \; \beta \; p_{t+1} \; =\;...
+    \]
+    \vspace{-1cm}
+    \begin{itemize}
+        \item If $p_t \; > \; \beta \; p_{t+1}$, arbitrage opportunity: fringe firms increase supply at $t$.
+    \end{itemize} \pause
+    Cartel chooses a supply path so that the per-period marginal revenue grows at the discount rate:
+    \vspace{-0.3cm}
+    \[...\; = \;
+    M_t \; = \; \beta \; M_{t+1}\;= \;...
+    \]
+    \vspace{-1cm}
+    \begin{itemize}
+        \item If $M_t \; > \; \beta \; M_{t+1}$, arbitrage opportunity: cartel increases supply at $t$.
+    \end{itemize} \pause
+    Who runs out of reserves first? \pause The fringe firms.
+    \begin{itemize}
+        \item Phase 1: $t = 1,...,S$, cartel-fringe setup.
+        \item Phase 2: $t = S+1, ..., T$, cartel-only setup. \pause
+        \item At $t=T$, both cartel and fringe reserves are completely depleted.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{The Salant Price Paths}
+    \centering
+    \only<1>{
+    \resizebox{!}{0.8\textheight}{
+    \begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+
+    %Shape: Rectangle
+    \draw [color={rgb,255:red,255;green,255;blue,255},draw opacity=1]
+    (69.2,30.6) -- (603.2,30.6) -- (603.2,451.6) -- (69.2,451.6) -- cycle;
+
+    %Shape: Axis 2D
+    \draw (71.2,402.3) -- (588.2,402.3)
+        (122.9,39.6) -- (122.9,442.6)
+        (581.2,397.3) -- (588.2,402.3) -- (581.2,407.3)
+        (117.9,46.6) -- (122.9,39.6) -- (127.9,46.6);
+
+    %Curve
+    \draw (125.2,380.6) .. controls (317.2,349.6) and (415.2,204.6) .. (442.2,104.6);
+
+    %Labels
+    \draw (583,418) node [anchor=north west] {t};
+    \draw (90,33) node [anchor=north west] {p};
+
+    \end{tikzpicture}
+    }}
+    %
+    \only<2>{
+    \resizebox{!}{0.8\textheight}{
+    \begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+    %uncomment if require: \path (0,479); %set diagram left start at 0, and has height of 479
+
+    %Shape: Rectangle [id:dp0014900957351033917] 
+    \draw  [color={rgb, 255:red, 255; green, 255; blue, 255 }  ,draw opacity=1 ] (69.2,30.6) -- (603.2,30.6) -- (603.2,451.6) -- (69.2,451.6) -- cycle ;
+    %Shape: Axis 2D [id:dp6828754346248707] 
+    \draw  (71.2,402.3) -- (588.2,402.3)(122.9,39.6) -- (122.9,442.6) (581.2,397.3) -- (588.2,402.3) -- (581.2,407.3) (117.9,46.6) -- (122.9,39.6) -- (127.9,46.6)  ;
+    %Curve Lines [id:da9963566352610707] 
+    \draw    (124.2,337.6) .. controls (220.2,337.6) and (316.2,273.6) .. (345.2,190.6) ;
+    %Straight Lines [id:da007715222795772081] 
+    \draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (345.2,190.6) -- (343.2,402.6) ;
+    %Curve Lines [id:da9370776536451433] 
+    \draw    (125.2,380.6) .. controls (317.2,349.6) and (415.2,204.6) .. (442.2,104.6) ;
+
+    % Text Node
+    \draw (583,418) node [anchor=north west][inner sep=0.75pt]   [align=left] {t};
+    % Text Node
+    \draw (90,33) node [anchor=north west][inner sep=0.75pt]   [align=left] {p};
+    % Text Node
+    \draw (338,415) node [anchor=north west][inner sep=0.75pt]   [align=left] {S};
+
+
+    \end{tikzpicture}
+    }}
+    %
+    \only<3>{
+    \resizebox{!}{0.8\textheight}{
+    \begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+    %uncomment if require: \path (0,479); %set diagram left start at 0, and has height of 479
+
+    %Shape: Rectangle [id:dp0014900957351033917] 
+    \draw  [color={rgb, 255:red, 255; green, 255; blue, 255 }  ,draw opacity=1 ] (69.2,30.6) -- (603.2,30.6) -- (603.2,451.6) -- (69.2,451.6) -- cycle ;
+    %Shape: Axis 2D [id:dp6828754346248707] 
+    \draw  (71.2,402.3) -- (588.2,402.3)(122.9,39.6) -- (122.9,442.6) (581.2,397.3) -- (588.2,402.3) -- (581.2,407.3) (117.9,46.6) -- (122.9,39.6) -- (127.9,46.6)  ;
+    %Curve Lines [id:da9963566352610707] 
+    \draw    (124.2,337.6) .. controls (220.2,337.6) and (316.2,273.6) .. (345.2,190.6) ;
+    %Curve Lines [id:da9352372885516111] 
+    \draw    (345.2,190.6) .. controls (421.2,192.6) and (484.2,174.6) .. (531.2,103.6) ;
+    %Straight Lines [id:da007715222795772081] 
+    \draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (345.2,190.6) -- (343.2,402.6) ;
+    %Straight Lines [id:da2737493637403484] 
+    \draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (531.2,103.6) -- (529.2,403.6) ;
+    %Straight Lines [id:da9775186052633565] 
+    \draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (531.2,103.6) -- (123.2,103.6) ;
+    %Curve Lines [id:da9370776536451433] 
+    \draw    (125.2,380.6) .. controls (317.2,349.6) and (415.2,204.6) .. (442.2,104.6) ;
+
+    % Text Node
+    \draw (583,418) node [anchor=north west][inner sep=0.75pt]   [align=left] {t};
+    % Text Node
+    \draw (90,33) node [anchor=north west][inner sep=0.75pt]   [align=left] {p};
+    % Text Node
+    \draw (338,415) node [anchor=north west][inner sep=0.75pt]   [align=left] {S};
+    % Text Node
+    \draw (526,416) node [anchor=north west][inner sep=0.75pt]   [align=left] {T};
+
+
+    \end{tikzpicture}
+    }}
+\end{frame}
+
+\section{Literature Review}
+
+\begin{frame}{Methods of Recent Empirical Papers on Fossil Fuels}
+
+\begin{table}[htbp]
+\centering
+%\caption{Title of the Table}
+\label{tab:lit_review}
+\begin{tabular}{lccc}
+\hline
+ & \makecell{Demand \\ estimation} & \multicolumn{2}{c}{\makecell{Equilibrium \\ estimation}} \\
+\hline
+Method  & IV & DDC (Rust) & SMM \\
+\hline
+De Canniere 2024  & x &  & x   \\
+Herrnstadt et. al. 2024  &  & x & x   \\
+%Row3 &  &  &  &  &  \\
+\hline
+\end{tabular}
+\end{table}
+
+\end{frame}
+
+\section{Instrumental Variables}
+
+\begin{frame}{Motivating the Use of Instrumental Variables}
+
+	Start from the simplest linear demand function for a fuel (e.g., oil):
+	\[
+	q = \beta_0 + \beta_p \; p
+	\]
+	\pause
+	Consistently estimating own-price elasticity $\beta_p$ is key to answer relevant policy questions:
+		\begin{itemize}
+			\item Does oil consumption increases when its price falls? By how much?
+		\end{itemize}
+	\pause
+	Estimating these elasticities requires repeated observations of prices $p$ and quantities $q$:
+		\begin{itemize}
+			\item Cross-sectional dataset $\{p_i, q_i\}$: multiple markets $i$ at a single point in time
+			\item Time-series variation $\{p_t, q_t\}$: multiple time periods $t$ for a single market.
+			\item Panel variation $\{p_{it}, q_{it}\}$: multiple markets $i$ over multiple time periods $t$.
+		\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{A Minimal Example of IV Demand Estimation}
+
+For some time-series dataset $\{p_{t}, q_{t}\}$, the empirical analogue of the linear demand function is:
+\[
+q = \beta_0 + \beta_p p \quad \Rightarrow \quad q_{t} = \beta_0 + \beta_p p_{t} + \xi_{t}
+\]
+\begin{itemize}
+\item $q_{t}$: equilibrium quantity.
+\item $p_{t}$: equilibrium price. \pause
+%\item $X_{jt}$: observed characteristics
+\item $\xi_{t}$: unobserved demand shock, represents all variables affecting $q_t$, other than $p_t$, examples?
+\end{itemize}
+\pause
+\medskip
+
+\textbf{Endogeneity Problem:}
+\[
+\text{Cov}(p_{jt}, \xi_{jt}) \neq 0
+\]
+
+Firms observe the unobserved demand shock $\xi_{jt}$ and adjust prices $\Rightarrow$ OLS is biased.
+\end{frame}
+
+\begin{frame}{Illustration of Biased Estimate}
+    \centering
+    \only<1>{
+    \resizebox{!}{0.8\textheight}{
+    \begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+    %uncomment if require: \path (0,460); %set diagram left start at 0, and has height of 460
+
+    %Shape: Axis 2D [id:dp6792155875792233] 
+    \draw  (43.2,392.1) -- (617.2,392.1)(100.6,27.6) -- (100.6,432.6) (610.2,387.1) -- (617.2,392.1) -- (610.2,397.1) (95.6,34.6) -- (100.6,27.6) -- (105.6,34.6)  ;
+    %Shape: Rectangle [id:dp4062665591807788] 
+    \draw  [color={rgb, 255:red, 255; green, 255; blue, 255 }  ,draw opacity=1 ] (20,12) -- (652.2,12) -- (652.2,441.6) -- (20,441.6) -- cycle ;
+    %Straight Lines [id:da6949417909676753] 
+    \draw [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ]   (101.2,72.6) -- (585.2,392.6) ;
+    %Straight Lines [id:da329391392152645] 
+    \draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ]   (100.2,377.6) -- (578.2,241.6) ;
+    %Straight Lines [id:da8405481023232939] 
+    \draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ][fill={rgb, 255:red, 155; green, 155; blue, 155 }  ,fill opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (422.7,285.3) -- (421.2,393.6) ;
+    %Straight Lines [id:da5727810614384088] 
+    \draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ][fill={rgb, 255:red, 155; green, 155; blue, 155 }  ,fill opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (422.7,285.3) -- (101.2,283.6) ;
+    %Shape: Ellipse [id:dp7735765144913231] 
+    \draw  [draw opacity=0][fill={rgb, 255:red, 65; green, 117; blue, 5 }  ,fill opacity=1 ] (414.2,285.3) .. controls (414.2,281.05) and (418.01,277.6) .. (422.7,277.6) .. controls (427.39,277.6) and (431.2,281.05) .. (431.2,285.3) .. controls (431.2,289.55) and (427.39,293) .. (422.7,293) .. controls (418.01,293) and (414.2,289.55) .. (414.2,285.3) -- cycle ;
+
+    % Text Node
+    \draw (565,215) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,opacity=1 ] [align=left] {S};
+    % Text Node
+    \draw (583,369) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,opacity=1 ] [align=left] {D};
+    % Text Node
+    \draw (71,278) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,opacity=1 ] [align=left] {p};
+    % Text Node
+    \draw (413,404.6) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,opacity=1 ] [align=left] {q};
+
+
+    \end{tikzpicture}
+    }}
+    %
+    \only<2>{
+    \resizebox{!}{0.8\textheight}{
+    \begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,460); %set diagram left start at 0, and has height of 460
+
+%Shape: Axis 2D [id:dp6792155875792233] 
+\draw  (43.2,392.1) -- (617.2,392.1)(100.6,27.6) -- (100.6,432.6) (610.2,387.1) -- (617.2,392.1) -- (610.2,397.1) (95.6,34.6) -- (100.6,27.6) -- (105.6,34.6)  ;
+%Shape: Rectangle [id:dp4062665591807788] 
+\draw  [color={rgb, 255:red, 255; green, 255; blue, 255 }  ,draw opacity=1 ] (20,12) -- (652.2,12) -- (652.2,441.6) -- (20,441.6) -- cycle ;
+%Straight Lines [id:da6949417909676753] 
+\draw [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ]   (101.2,72.6) -- (585.2,392.6) ;
+%Straight Lines [id:da6729255628731019] 
+\draw [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ]   (101.2,213.6) -- (379.2,391.6) ;
+%Straight Lines [id:da329391392152645] 
+\draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ]   (100.2,377.6) -- (578.2,241.6) ;
+%Straight Lines [id:da0062855673958682745] 
+\draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ]   (100.2,272.6) -- (578.2,136.6) ;
+%Straight Lines [id:da8405481023232939] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ][fill={rgb, 255:red, 155; green, 155; blue, 155 }  ,fill opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (422.7,285.3) -- (421.2,393.6) ;
+%Straight Lines [id:da5727810614384088] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ][fill={rgb, 255:red, 155; green, 155; blue, 155 }  ,fill opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (422.7,285.3) -- (101.2,283.6) ;
+%Straight Lines [id:da2819173029272216] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ][fill={rgb, 255:red, 155; green, 155; blue, 155 }  ,fill opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (164.7,253.3) -- (101.2,253.6) ;
+%Shape: Ellipse [id:dp7735765144913231] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 65; green, 117; blue, 5 }  ,fill opacity=1 ] (414.2,285.3) .. controls (414.2,281.05) and (418.01,277.6) .. (422.7,277.6) .. controls (427.39,277.6) and (431.2,281.05) .. (431.2,285.3) .. controls (431.2,289.55) and (427.39,293) .. (422.7,293) .. controls (418.01,293) and (414.2,289.55) .. (414.2,285.3) -- cycle ;
+%Straight Lines [id:da5394760853546499] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ][fill={rgb, 255:red, 155; green, 155; blue, 155 }  ,fill opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (164.7,253.3) -- (161.95,390.95) ;
+%Shape: Ellipse [id:dp5086968493075337] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 65; green, 117; blue, 5 }  ,fill opacity=1 ] (156.2,253.3) .. controls (156.2,249.05) and (160.01,245.6) .. (164.7,245.6) .. controls (169.39,245.6) and (173.2,249.05) .. (173.2,253.3) .. controls (173.2,257.55) and (169.39,261) .. (164.7,261) .. controls (160.01,261) and (156.2,257.55) .. (156.2,253.3) -- cycle ;
+
+% Text Node
+\draw (565,215) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,opacity=1 ] [align=left] {S};
+% Text Node
+\draw (566,110) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,opacity=1 ] [align=left] {S'};
+% Text Node
+\draw (376,369) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,opacity=1 ] [align=left] {D'};
+% Text Node
+\draw (583,369) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,opacity=1 ] [align=left] {D};
+% Text Node
+\draw (72,243) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,opacity=1 ] [align=left] {p'};
+% Text Node
+\draw (71,278) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,opacity=1 ] [align=left] {p};
+% Text Node
+\draw (156,404) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,opacity=1 ] [align=left] {q'};
+% Text Node
+\draw (413,404.6) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,opacity=1 ] [align=left] {q};
+
+
+\end{tikzpicture}
+    }}
+    %
+    %
+    \only<3>{
+    \resizebox{!}{0.8\textheight}{
+    \begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,460); %set diagram left start at 0, and has height of 460
+
+%Shape: Axis 2D [id:dp6792155875792233] 
+\draw  (43.2,392.1) -- (617.2,392.1)(100.6,27.6) -- (100.6,432.6) (610.2,387.1) -- (617.2,392.1) -- (610.2,397.1) (95.6,34.6) -- (100.6,27.6) -- (105.6,34.6)  ;
+%Shape: Rectangle [id:dp4062665591807788] 
+\draw  [color={rgb, 255:red, 255; green, 255; blue, 255 }  ,draw opacity=1 ] (20,12) -- (652.2,12) -- (652.2,441.6) -- (20,441.6) -- cycle ;
+%Straight Lines [id:da6949417909676753] 
+\draw [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ]   (101.2,72.6) -- (585.2,392.6) ;
+%Straight Lines [id:da6729255628731019] 
+\draw [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ]   (101.2,213.6) -- (379.2,391.6) ;
+%Straight Lines [id:da329391392152645] 
+\draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ]   (100.2,377.6) -- (578.2,241.6) ;
+%Straight Lines [id:da0062855673958682745] 
+\draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ]   (100.2,272.6) -- (578.2,136.6) ;
+%Shape: Ellipse [id:dp7735765144913231] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 65; green, 117; blue, 5 }  ,fill opacity=1 ] (414.2,285.3) .. controls (414.2,281.05) and (418.01,277.6) .. (422.7,277.6) .. controls (427.39,277.6) and (431.2,281.05) .. (431.2,285.3) .. controls (431.2,289.55) and (427.39,293) .. (422.7,293) .. controls (418.01,293) and (414.2,289.55) .. (414.2,285.3) -- cycle ;
+%Shape: Ellipse [id:dp5086968493075337] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 65; green, 117; blue, 5 }  ,fill opacity=1 ] (156.2,253.3) .. controls (156.2,249.05) and (160.01,245.6) .. (164.7,245.6) .. controls (169.39,245.6) and (173.2,249.05) .. (173.2,253.3) .. controls (173.2,257.55) and (169.39,261) .. (164.7,261) .. controls (160.01,261) and (156.2,257.55) .. (156.2,253.3) -- cycle ;
+%Straight Lines [id:da7800510643803956] 
+\draw [color={rgb, 255:red, 255; green, 0; blue, 0 }  ,draw opacity=1 ] [dash pattern={on 4.5pt off 4.5pt}]  (101.2,245.6) -- (577.2,305.6) ;
+
+% Text Node
+\draw (565,215) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,opacity=1 ] [align=left] {S};
+% Text Node
+\draw (566,110) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,opacity=1 ] [align=left] {S'};
+% Text Node
+\draw (376,369) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,opacity=1 ] [align=left] {D'};
+% Text Node
+\draw (583,369) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,opacity=1 ] [align=left] {D};
+\end{tikzpicture}
+    }}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{2. Instrumental Variables Solution}
+
+We need an instrument $Z_{it}$ such that:
+\begin{itemize}
+	\item \textbf{Exogeneity:} $\quad \text{Cov}(Z_{it}, \xi_{it}) = 0$
+	\item \textbf{Relevance:} $\quad \text{Cov}(Z_{it}, p_{it}) \neq 0$
+\end{itemize}
+\pause
+Typical instruments:
+\begin{itemize}
+\item[$\rightarrow$] Cost shifters (input prices, wages)
+\item Hausmann instruments: Use the price of the same product in other markets as the instrument.
+\item BLP-style instruments (functions of rivals' product characteristics)
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{3. Two-Stage Least Squares (2SLS)}
+
+\textbf{First Stage:} Regress price on instruments
+
+\[
+p_{it} = \pi_0 + Z_{it}\pi_1 + \nu_{it}
+\]
+
+Obtain predicted prices $\hat{p}_{it}$.
+
+\medskip
+
+\textbf{Second Stage:}
+
+\[
+q_{it} = \beta_0 + \beta_p \hat{p}_{it} + X_{it}\gamma + \varepsilon_{it}
+\]
+
+\medskip
+
+$\hat{\beta}_p$ is now consistent.
+
+\medskip
+
+Interpretation: Only cost-driven price variation identifies demand.
+\end{frame}
+
+\begin{frame}{Illustration of Cost Shifter Instrument}
+    \centering
+    \only<1>{
+    \resizebox{!}{0.8\textheight}{
+    \begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,460); %set diagram left start at 0, and has height of 460
+
+%Shape: Axis 2D [id:dp6792155875792233] 
+\draw  (43.2,392.1) -- (617.2,392.1)(100.6,27.6) -- (100.6,432.6) (610.2,387.1) -- (617.2,392.1) -- (610.2,397.1) (95.6,34.6) -- (100.6,27.6) -- (105.6,34.6)  ;
+%Shape: Rectangle [id:dp4062665591807788] 
+\draw  [color={rgb, 255:red, 255; green, 255; blue, 255 }  ,draw opacity=1 ] (20,12) -- (652.2,12) -- (652.2,441.6) -- (20,441.6) -- cycle ;
+%Straight Lines [id:da6949417909676753] 
+\draw [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ]   (101.2,72.6) -- (585.2,392.6) ;
+%Straight Lines [id:da6729255628731019] 
+\draw [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ]   (101.2,213.6) -- (379.2,391.6) ;
+%Straight Lines [id:da329391392152645] 
+\draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ]   (100.2,377.6) -- (578.2,241.6) ;
+%Straight Lines [id:da0062855673958682745] 
+\draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ]   (100.2,272.6) -- (578.2,136.6) ;
+%Shape: Ellipse [id:dp7735765144913231] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 65; green, 117; blue, 5 }  ,fill opacity=1 ] (414.2,285.3) .. controls (414.2,281.05) and (418.01,277.6) .. (422.7,277.6) .. controls (427.39,277.6) and (431.2,281.05) .. (431.2,285.3) .. controls (431.2,289.55) and (427.39,293) .. (422.7,293) .. controls (418.01,293) and (414.2,289.55) .. (414.2,285.3) -- cycle ;
+%Shape: Ellipse [id:dp5086968493075337] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 65; green, 117; blue, 5 }  ,fill opacity=1 ] (156.2,253.3) .. controls (156.2,249.05) and (160.01,245.6) .. (164.7,245.6) .. controls (169.39,245.6) and (173.2,249.05) .. (173.2,253.3) .. controls (173.2,257.55) and (169.39,261) .. (164.7,261) .. controls (160.01,261) and (156.2,257.55) .. (156.2,253.3) -- cycle ;
+%Straight Lines [id:da7800510643803956] 
+\draw [color={rgb, 255:red, 255; green, 0; blue, 0 }  ,draw opacity=1 ] [dash pattern={on 4.5pt off 4.5pt}]  (101.2,245.6) -- (577.2,305.6) ;
+
+% Text Node
+\draw (565,215) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,opacity=1 ] [align=left] {S};
+% Text Node
+\draw (566,110) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,opacity=1 ] [align=left] {S'};
+% Text Node
+\draw (376,369) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,opacity=1 ] [align=left] {D'};
+% Text Node
+\draw (583,369) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,opacity=1 ] [align=left] {D};
+\end{tikzpicture}
+    }}
+    %
+    \only<2>{
+    \resizebox{!}{0.8\textheight}{
+    \begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,460); %set diagram left start at 0, and has height of 460
+
+%Shape: Axis 2D [id:dp6792155875792233] 
+\draw  (43.2,392.1) -- (617.2,392.1)(100.6,27.6) -- (100.6,432.6) (610.2,387.1) -- (617.2,392.1) -- (610.2,397.1) (95.6,34.6) -- (100.6,27.6) -- (105.6,34.6)  ;
+%Shape: Rectangle [id:dp4062665591807788] 
+\draw  [color={rgb, 255:red, 255; green, 255; blue, 255 }  ,draw opacity=1 ] (20,12) -- (652.2,12) -- (652.2,441.6) -- (20,441.6) -- cycle ;
+%Straight Lines [id:da6949417909676753] 
+\draw [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ]   (101.2,72.6) -- (585.2,392.6) ;
+%Straight Lines [id:da6729255628731019] 
+\draw [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ]   (101.2,213.6) -- (379.2,391.6) ;
+%Straight Lines [id:da329391392152645] 
+\draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ]   (100.2,377.6) -- (578.2,241.6) ;
+%Straight Lines [id:da0062855673958682745] 
+\draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ]   (100.2,272.6) -- (578.2,136.6) ;
+%Straight Lines [id:da05469681400719051] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ][fill={rgb, 255:red, 155; green, 155; blue, 155 }  ,fill opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (168.7,116.3) -- (163.2,391.6) ;
+%Straight Lines [id:da8405481023232939] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ][fill={rgb, 255:red, 155; green, 155; blue, 155 }  ,fill opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (422.7,285.3) -- (421.2,393.6) ;
+%Straight Lines [id:da5727810614384088] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ][fill={rgb, 255:red, 155; green, 155; blue, 155 }  ,fill opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (422.7,285.3) -- (101.2,283.6) ;
+%Straight Lines [id:da2819173029272216] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ][fill={rgb, 255:red, 155; green, 155; blue, 155 }  ,fill opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (168.7,116.3) -- (101.2,115.6) ;
+%Shape: Ellipse [id:dp7735765144913231] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 65; green, 117; blue, 5 }  ,fill opacity=1 ] (414.2,285.3) .. controls (414.2,281.05) and (418.01,277.6) .. (422.7,277.6) .. controls (427.39,277.6) and (431.2,281.05) .. (431.2,285.3) .. controls (431.2,289.55) and (427.39,293) .. (422.7,293) .. controls (418.01,293) and (414.2,289.55) .. (414.2,285.3) -- cycle ;
+%Shape: Ellipse [id:dp5086968493075337] 
+\draw  [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ][fill={rgb, 255:red, 255; green, 255; blue, 255 }  ,fill opacity=1 ] (156.2,253.3) .. controls (156.2,249.05) and (160.01,245.6) .. (164.7,245.6) .. controls (169.39,245.6) and (173.2,249.05) .. (173.2,253.3) .. controls (173.2,257.55) and (169.39,261) .. (164.7,261) .. controls (160.01,261) and (156.2,257.55) .. (156.2,253.3) -- cycle ;
+%Shape: Ellipse [id:dp7862984732682986] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 65; green, 117; blue, 5 }  ,fill opacity=1 ] (160.2,116.3) .. controls (160.2,112.05) and (164.01,108.6) .. (168.7,108.6) .. controls (173.39,108.6) and (177.2,112.05) .. (177.2,116.3) .. controls (177.2,120.55) and (173.39,124) .. (168.7,124) .. controls (164.01,124) and (160.2,120.55) .. (160.2,116.3) -- cycle ;
+
+% Text Node
+\draw (565,215) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,opacity=1 ] [align=left] {S};
+% Text Node
+\draw (566,110) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,opacity=1 ] [align=left] {S'};
+% Text Node
+\draw (376,369) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,opacity=1 ] [align=left] {D'};
+% Text Node
+\draw (583,369) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,opacity=1 ] [align=left] {D};
+% Text Node
+\draw (71,278) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,opacity=1 ] [align=left] {p};
+% Text Node
+\draw (156,404) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,opacity=1 ] [align=left] {q'};
+% Text Node
+\draw (413,404.6) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,opacity=1 ] [align=left] {q};
+% Text Node
+\draw (77,107) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,opacity=1 ] [align=left] {p'};
+
+
+\end{tikzpicture}
+    }}
+    %
+    \only<3>{
+    \resizebox{!}{0.8\textheight}{
+    \begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,460); %set diagram left start at 0, and has height of 460
+
+%Shape: Axis 2D [id:dp6792155875792233] 
+\draw  (43.2,392.1) -- (617.2,392.1)(100.6,27.6) -- (100.6,432.6) (610.2,387.1) -- (617.2,392.1) -- (610.2,397.1) (95.6,34.6) -- (100.6,27.6) -- (105.6,34.6)  ;
+%Shape: Rectangle [id:dp4062665591807788] 
+\draw  [color={rgb, 255:red, 255; green, 255; blue, 255 }  ,draw opacity=1 ] (20,12) -- (652.2,12) -- (652.2,441.6) -- (20,441.6) -- cycle ;
+%Straight Lines [id:da6949417909676753] 
+\draw [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ]   (101.2,72.6) -- (585.2,392.6) ;
+%Straight Lines [id:da6729255628731019] 
+\draw [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ]   (101.2,213.6) -- (379.2,391.6) ;
+%Straight Lines [id:da329391392152645] 
+\draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ]   (100.2,377.6) -- (578.2,241.6) ;
+%Straight Lines [id:da0062855673958682745] 
+\draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ]   (100.2,272.6) -- (578.2,136.6) ;
+%Straight Lines [id:da05469681400719051] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ][fill={rgb, 255:red, 155; green, 155; blue, 155 }  ,fill opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (168.7,116.3) -- (163.2,391.6) ;
+%Straight Lines [id:da8405481023232939] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ][fill={rgb, 255:red, 155; green, 155; blue, 155 }  ,fill opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (422.7,285.3) -- (421.2,393.6) ;
+%Straight Lines [id:da5727810614384088] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ][fill={rgb, 255:red, 155; green, 155; blue, 155 }  ,fill opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (422.7,285.3) -- (101.2,283.6) ;
+%Straight Lines [id:da2819173029272216] 
+\draw [color={rgb, 255:red, 155; green, 155; blue, 155 }  ,draw opacity=1 ][fill={rgb, 255:red, 155; green, 155; blue, 155 }  ,fill opacity=1 ] [dash pattern={on 0.84pt off 2.51pt}]  (168.7,116.3) -- (101.2,115.6) ;
+%Shape: Ellipse [id:dp7735765144913231] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 65; green, 117; blue, 5 }  ,fill opacity=1 ] (414.2,285.3) .. controls (414.2,281.05) and (418.01,277.6) .. (422.7,277.6) .. controls (427.39,277.6) and (431.2,281.05) .. (431.2,285.3) .. controls (431.2,289.55) and (427.39,293) .. (422.7,293) .. controls (418.01,293) and (414.2,289.55) .. (414.2,285.3) -- cycle ;
+%Shape: Ellipse [id:dp5086968493075337] 
+\draw  [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,draw opacity=1 ][fill={rgb, 255:red, 255; green, 255; blue, 255 }  ,fill opacity=1 ] (156.2,253.3) .. controls (156.2,249.05) and (160.01,245.6) .. (164.7,245.6) .. controls (169.39,245.6) and (173.2,249.05) .. (173.2,253.3) .. controls (173.2,257.55) and (169.39,261) .. (164.7,261) .. controls (160.01,261) and (156.2,257.55) .. (156.2,253.3) -- cycle ;
+%Shape: Ellipse [id:dp7862984732682986] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 65; green, 117; blue, 5 }  ,fill opacity=1 ] (160.2,116.3) .. controls (160.2,112.05) and (164.01,108.6) .. (168.7,108.6) .. controls (173.39,108.6) and (177.2,112.05) .. (177.2,116.3) .. controls (177.2,120.55) and (173.39,124) .. (168.7,124) .. controls (164.01,124) and (160.2,120.55) .. (160.2,116.3) -- cycle ;
+%Straight Lines [id:da826234149587482] 
+\draw [color={rgb, 255:red, 255; green, 0; blue, 0 }  ,draw opacity=1 ] [dash pattern={on 4.5pt off 4.5pt}]  (101.2,72.6) -- (585.2,392.6) ;
+
+% Text Node
+\draw (565,215) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,opacity=1 ] [align=left] {S};
+% Text Node
+\draw (566,110) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,opacity=1 ] [align=left] {S'};
+% Text Node
+\draw (376,369) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,opacity=1 ] [align=left] {D'};
+% Text Node
+\draw (583,369) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,opacity=1 ] [align=left] {D};
+% Text Node
+\draw (71,278) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,opacity=1 ] [align=left] {p};
+% Text Node
+\draw (156,404) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,opacity=1 ] [align=left] {q'};
+% Text Node
+\draw (413,404.6) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,opacity=1 ] [align=left] {q};
+% Text Node
+\draw (77,107) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 65; green, 117; blue, 5 }  ,opacity=1 ] [align=left] {p'};
+
+
+\end{tikzpicture}
+    }}
+\end{frame}
+
+%------------------------------------------------
+
+\begin{comment}
+\begin{frame}
+\frametitle{4. Recovering Price Elasticities}
+
+For linear demand:
+
+\[
+\varepsilon_{jt} = \frac{\partial q_{jt}}{\partial p_{jt}} \cdot \frac{p_{jt}}{q_{jt}}
+= \beta_p \cdot \frac{p_{jt}}{q_{jt}}
+\]
+
+\medskip
+
+If using log-log demand:
+
+\[
+\ln q_{jt} = \beta_p \ln p_{jt} + X_{jt}\gamma + \xi_{jt}
+\]
+
+Then:
+
+\[
+\varepsilon_{jt} = \beta_p
+\]
+
+\medskip
+
+Elasticities are computed using IV estimates of $\beta_p$.
+\end{frame}
+\end{comment}
+
+%------------------------------------------------
+\begin{comment}
+\begin{frame}
+\frametitle{5. Practical Considerations}
+
+\textbf{1. Weak Instruments}
+\begin{itemize}
+\item First-stage F-statistic $> 10$ (rule of thumb)
+\end{itemize}
+
+\textbf{2. Overidentification Tests}
+\begin{itemize}
+\item Hansen or Sargan test for exogeneity
+\end{itemize}
+
+\textbf{3. Differentiated Products}
+\begin{itemize}
+\item Use BLP-style instruments
+\item Often estimated via GMM
+\end{itemize}
+
+\medskip
+
+\textbf{Key takeaway:}
+IV isolates exogenous price variation to obtain unbiased demand elasticities.
+\end{frame}
+\end{comment}
+
+\section{Simulated Moments}
+
+% ----------------------------------------------
+
+\begin{frame}{Motivating Example: Back to Salant}
+
+Consider an extension of Salant with unit extraction costs $c$.
+Cartel and competitive fringe choose quantities over time.
+
+\vspace{0.2cm}
+
+In equilibrium, quantities $(Q_t^c, Q_t^f)$ satisfy:
+
+\[
+\begin{aligned}
+p(Q_t^f, Q_t^c) 
+- Q_t^c \frac{\partial p(Q_t^f,Q_t^c)}{\partial Q_t^c}
+- c
+&=
+\beta \left[
+p(Q_{t+1}^f,Q_{t+1}^c)
+- Q_{t+1}^c \frac{\partial p(Q_{t+1}^f,Q_{t+1}^c)}{\partial Q_{t+1}^c}
+- c
+\right] \\[6pt]
+p(Q_t^f,Q_t^c) - c
+&=
+\beta\left[p(Q_{t+1}^f,Q_{t+1}^c)-c\right]
+\end{aligned}
+\]
+
+\pause
+\medskip
+\begin{itemize}
+\item The system of equations has \textbf{no closed-form solution}.
+\item We want to estimate the \textbf{unit extraction cost $c$}, which has some true value $c^*$.
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{What Do We Observe in the Data?}
+
+\begin{center}
+\renewcommand{\arraystretch}{0.9}
+\begin{tabular}{cccc}
+\toprule
+Agent & Period $t$ & Price $p_t$ & Output $q_t$ \\
+\midrule
+Cartel & 0 & 33.2 & 45 \\
+Cartel & 1 & 39.8 & 67 \\
+%Cartel & 2 & 46.5 & 120 \\
+\midrule
+Fringe & 0 & 33.2 & 200 \\
+Fringe & 1 & 39.8 & 163 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\pause
+\medskip
+Key model components are \textbf{unobserved}:
+\begin{itemize}
+\item Inverse demand function $p(Q^f,Q^c)$
+\item Discount factor $\beta$
+\item Unit extraction cost $c$
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Simulated Method of Moments (SMM)}
+
+\begin{center}
+    Use the model to generate \textbf{simulated} outcomes and compare them with key data \textbf{moments}.
+\end{center}
+\medskip
+\begin{block}{Moment}
+    A statistical feature of the data (such as a mean, variance, etc.) that the model is required to match.
+\end{block}
+
+\textbf{Procedure}
+
+\begin{enumerate}
+\item Guess a value for the parameter (e.g. $\hat c$).
+\item Inner loop: Solve the model numerically and simulate equilibrium quantities
+      $\hat Q_t^c, \hat Q_t^f$.
+\item Compute simulated moments (e.g. mean price, output, price growth).
+\item Compare simulated moments with the moments observed in the data.
+\item Outer loop: Update the parameter guess to minimize the difference.
+\end{enumerate}
+\end{frame}
+
+
+\begin{frame}{Inner Loop: The Simulation Stage}
+    \begin{enumerate}
+        \item Start from a guess for $c' = 1000$, and a guess for price paths e.g. the observed $p_{t=0}, p_{t=1}, p_{t=2}, ...$.
+        \item Use the cartel's no-arbitrage condition to retrieve cartel output path $Q^c_{t=0}, Q^c_{t=1}, Q^c_{t=2}, ...$:
+        \[
+        p(Q_t^f, Q_t^c) 
+        - Q_t^c \frac{\partial p(Q_t^f,Q_t^c)}{\partial Q_t^c}
+        - c'
+        =
+        \beta \left[
+        p(Q_{t+1}^f,Q_{t+1}^c)
+        - Q_{t+1}^c \frac{\partial p(Q_{t+1}^f,Q_{t+1}^c)}{\partial Q_{t+1}^c}
+        - c'
+        \right]
+        \]
+        \item Fringe firms' no-arbitrage condition and cartel's output path retrieve fringe output $Q^f_{t=0}, \; Q^f_{t=1}, \; ...$:
+        \[
+        p(Q_t^f,Q_t^c) - c'
+        =
+        \beta\left[p(Q_{t+1}^f,Q_{t+1}^c)-c'\right]
+        \]
+        \item Use the fringe output path to recalculate cartel output path.
+        \item Iterate until converging to simulated equilibrium: $Q_{t}^{c*} (c'), \; Q_{t}^{f*} (c'), \;  Q_{t+1}^{c*} (c'), \; Q_{t+1}^{f*} (c'), \; ...$
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{What Do We Observe in the Data?}
+
+\begin{center}
+\renewcommand{\arraystretch}{0.9}
+\begin{tabular}{ccccc}
+\toprule
+Agent & Period $t$ & Price $p_t$ & Output $q_t$ & Simulated Output $Q_t(c')$ \\
+\midrule
+Cartel & 0 & 33.2 & 45 & 145 \\
+Cartel & 1 & 39.8 & 67 & 545 \\
+%Cartel & 2 & 46.5 & 120 \\
+\midrule
+Fringe & 0 & 33.2 & 200 & 345 \\
+Fringe & 1 & 39.8 & 163 & 145 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{frame}
+
+%------------------------------------------------
+
+\begin{frame}{Moment Functions}
+    
+    \begin{block}{Moment Function}
+        A function $g(\cdot)$ of the data ($q_t^f, q_t^c$) and model parameters ($c$) whose expected value is zero at the true parameter value $c^*$.
+    \end{block} \pause
+    In this example, we are trying to match two moments: cartel and fringe output.
+    \[
+g_t(q_t^f, q_t^c, c) =
+\begin{pmatrix}
+q_t^f - Q_t^f(c) \\
+q_t^c - Q_t^c(c)
+\end{pmatrix} \quad \rightarrow \quad 
+\mathbb{E}_t \: g_t(q_t^f, q_t^c, c^*) =
+\begin{pmatrix}
+q_t^f - Q_t^f(c) \\
+q_t^c - Q_t^c(c)
+\end{pmatrix} = 
+\begin{pmatrix}
+0 \\
+0
+\end{pmatrix}
+\] \pause
+The empirical analogue of the previous expression is:
+\[
+\hat{g}_t(q_t^f, q_t^c, c') =
+\begin{pmatrix}
+\frac{1}{T} \sum_t ( q_t^f - Q_t^{f*}(c') )  \\
+\frac{1}{T} \sum_t (q_t^c - Q_t^{c*}(c'))
+\end{pmatrix}
+\]
+Where $\frac{1}{T} \sum_t ( q_t^f - Q_t^{f*}(c') )$ and $\frac{1}{T} \sum_t (q_t^c - Q_t^{c*}(c'))$ represent \textbf{moment discrepancies}.
+\end{frame}
+
+\begin{frame}{Moment Weighting Matrix}
+
+Not all the moments may be equally important in representing the data.    
+\\
+\textbf{Solution: Use a weighting matrix \(W\) to combine them:}
+\begin{itemize}
+    \item Moments with larger variance should typically be downweighted.
+    \item Moments that are more informative about the parameter should be upweighted.
+    \item Choice of \(W\) affects efficiency but not consistency.
+\end{itemize}
+\pause
+\textbf{Common choices for \(W\):}
+\begin{itemize}
+    \item Identity matrix: all moments weighted equally.
+    \item Diagonal matrix with inverse sample variances of moments.
+    \item Optimal weighting: inverse of the covariance matrix of moment functions.
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Outer Loop: The Parameter Search Stage}
+\begin{center}
+    Find the parameter $c$ that minimizes the weighted moment discrepancies.
+\end{center}
+\[
+\hat{c} =
+\arg\min_{c}\; \hat{g}_t(q_t^f, q_t^c, c)'\; W \; \hat{g}_t(q_t^f, q_t^c, c)
+\]
+\pause
+\begin{itemize}
+    \item $\hat{g}_t(q_t^f, q_t^c, c)$: vector of \textbf{discrepancies} between observed and simulated moments.
+    \item $W$: weighting matrix determining the relative importance of each moment.
+    \item $\hat{c}$: parameter value that \textbf{minimizes the distance} between data moments and simulated moments.
+\end{itemize}
+
+    
+\end{frame}
+
+\begin{frame}{Outer Loop Algorithm:}
+\begin{enumerate}
+    \item Start with an initial guess $c'$.
+    \item Simulate the model using $c'$ and compute $\hat{g}_t(q_t^f, q_t^c, c')$.
+    \item Compute the objective: $\hat{g}_t(c')' \; W \; \hat{g}_t(c')$.
+    \item Update $c'$ using a search or optimization routine (grid search, Newton-Raphson, etc.).
+    \item Repeat until convergence: $\hat{g}_t(c')' \; W \; \hat{g}_t(c')$ is minimized $\quad \rightarrow \quad \hat{c}$
+\end{enumerate}
+
+\end{frame}
+
+\begin{frame}{Instructions for Presenting De Canniere 2025}
+    What to emphasise
+\begin{itemize}
+    \item Section 2.1. explain Figure 1 in detail.
+    \item Section 2.2. 
+    \begin{itemize}
+        \item Explain the simmilarities and differences of the model with respect to Salant.
+        \item Parameter $\theta_t$ is key, explain it well!
+    \end{itemize}
+    \item Section 4.1.2 explain Figure 3 and Figure 5.
+    \item Section 5.1 Explain the estimation approach, take a look at Appendix D if neccesary.
+    \item Section 6: Explain the Counterfactuals.
+\end{itemize} \pause
+What to skim through:
+\begin{itemize}
+    \item Section 2.3, as you will discuss its content in Section 6.
+    \item Section 4.1.1 Keep the explanation on marginal cost estimation at a minimum.
+\end{itemize}
+\end{frame}
+
+\begin{comment}
+
+\section{Facts II}
+
+\begin{frame}
+    \begin{figure}
+		\centering
+		\includegraphics[width=0.8\textwidth, trim=0.0cm 10.0cm 0.0cm 0.cm, clip]{1_fossil_fuels/oil-production-by-country-OPEC.png}
+	\end{figure}
+\end{frame}
+
+\begin{frame}{What is Fracking?}
+    \begin{center}
+        Hydraulic fracturing, or ``fracking'' is a new method of extracting oil and natural gas.
+    \end{center}
+    \pause
+    \begin{columns}
+        \begin{column}{0.55\textwidth}
+            \begin{itemize}
+                \item Injects high-pressure water, sand, and chemicals to break the ``shale'' rock and release trapped fossil fuels.
+            \end{itemize}
+            Concerns and challenges:
+                \begin{itemize}
+                    \item Groundwater contamination
+                    \item Induced seismic activity (earthquakes)
+                    \item High water usage and environmental impact
+                \end{itemize}
+        \end{column}
+        \begin{column}{0.43\textwidth}
+            \begin{figure}
+                \centering
+                \includegraphics[width=1.0\textwidth, trim=12.0cm 5.0cm 10.0cm 5.0cm, clip]{1_fossil_fuels/fracking_dyagram.png}
+            \end{figure}
+        \end{column}
+    \end{columns}
+    
+    
+\end{frame}
+
+\begin{frame}{The U.S. Fracking Boom}
+    \begin{itemize}
+        \item Thanks to fracking, the U.S. has become the first oil and gas producer in the world.
+        \item Privately-owned atomistic companies $\rightarrow$ harder coordination $\rightarrow$ price-takers
+    \end{itemize}
+    \bigskip \pause
+    \begin{columns}
+        \begin{column}{0.65\textwidth}
+            \begin{quotation}
+            You want oil to live above 60 but below 90. And don't get me wrong, we are still printing money at 90, but gas gets up \$3.50 a gallon, and it starts to pinch. It hits 100, every product in America has to readjust its price. 78 a barrel, that's about perfect.
+            \end{quotation}
+            \begin{center}
+                Tommy Norris, \textit{Landman}
+            \end{center}
+        \end{column}
+        \begin{column}{0.3\textwidth}
+            \begin{figure}
+                \centering
+                \includegraphics[width=0.8\textwidth, trim=7.0cm 0.0cm 1.0cm 0.0cm, clip]{1_fossil_fuels/landman.jpg}
+            \end{figure}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\section{DDC}
+
+\begin{frame}{Dynamic Discrete-Choice Models}
+    Fossil fuel extraction often involves discrete decisions that are long-lived.
+    \\
+    Dynamic Discrete-Choice models allow us to model these decisions, and study how they would have changed under \textbf{counterfactual} policies.
+    \begin{itemize}
+        \item Dynamic: decisions today are long-lived, decisionmaker is forward-looking; time is discrete, and horizon is infinite $t=0,1,2,...$.
+        \item Discrete choices: drill/not drill, close/not close etc.
+        \item Uncertain future: prices, regulations etc.
+    \end{itemize}
+    Optimal stopping problem.
+\end{frame}
+
+\begin{frame}{Basic Model Setup}
+
+Setup: the owner of a fossil fuel field has to decide whether to drill it. Drilling requires paying an upfront fixed cost $C$, and generates a declining natural gas output $q$.%\footnote{This example is based on Rust (1987)}      
+\\ \pause
+\begin{itemize}
+%\item Time is discrete, infinite horizon: \(t = 0,1,2,\dots\)
+%\item State variable. In this case, natural gas price. $p_t$ $\rightarrow$ is \textbf{uncertain} to the owner.
+\item Discrete Choice action:
+$
+a_t \in \{\text{Drill}, \text{Wait}\}
+$
+\item Per-period well output, once drilled: $q_t = \alpha \cdot \left(\frac{Q}{\sum_{\tau = 0}^{\tau=t-1} q_\tau}\right)$.
+\begin{itemize}
+    \item $Q$ is the total reserves of the well.
+    \item $\sum_{\tau = 0}^{\tau=t-1} q_\tau$ is all the fuel extracted until time $t$.
+    \item $\alpha$ parameter \textcolor{red}{Unobserved} by the econometrician $\rightarrow$ Need to estimate it!
+\end{itemize} \pause
+\item Per-period profit function:
+$
+\pi(p_t, a) = 
+p_t \cdot q_t + \varepsilon_{a,t}
+$ \pause
+\begin{itemize}
+    %\item $q_t$ is the per-period output of the well, once it is drilled.
+    \item $p_t$ the fuel price.
+    \item $\varepsilon_{a,t}$ is a shock that the driller observes, but the econometrician (you) do not.
+    \item[$\rightarrow$] Need to pay $C$ in the first drilling period. \textcolor{red}{Unobserved} by the econometrician $\rightarrow$ Need to estimate it!
+\end{itemize}
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{How Does the Data Look?}
+  We observe a panel of fossil fuel fields over time:
+
+  \begin{center}
+  \renewcommand{\arraystretch}{0.8}
+  \begin{tabular}{ccccc}
+    \toprule
+    \textbf{Field ID} & \textbf{Period} $t$ & \textbf{Price} $p_t$ &
+    \textbf{Action} $a_t$ & \textbf{Output} $q_t$ \\
+    \midrule
+    1 & 0 & 3.2 & Wait   & ---   \\
+    1 & 1 & 3.8 & Wait   & ---   \\
+    1 & 2 & 4.5 & \alert{Drill}  & 120   \\
+    1 & 3 & 4.1 & \alert{Drill}  & 98    \\
+    \midrule
+    2 & 0 & 3.2 & \alert{Drill}  & 200   \\
+    2 & 1 & 3.8 & \alert{Drill}  & 163   \\
+    %2 & 2 & 2.9 & Wait   & ---   \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+
+  \medskip
+  \begin{itemize}
+    \item We \textbf{observe}: price $p_t$, action $a_t$, output $q_t$ (if drilled)
+    \item We \textbf{do not observe}: fixed drilling cost $C$, productivity parameter
+          $\alpha$, private shock $\varepsilon_{a,t}$
+    \item[$\rightarrow$] Goal: recover structural parameters from observed choices
+  \end{itemize}
+\end{frame}
+
+%------------------------------------------------
+
+\begin{frame}{Dealing with Uncertain State Variables}
+
+
+At $t$, owner does not know future natural gas prices $p_{t+1}$, $p_{t+2}$ etc. $\rightarrow$ forms \textbf{expectations} about them.
+\\
+
+Key assumptions:
+
+\begin{itemize}
+\item The state evolves according to a controlled Markov process:
+$x_{t+1} \sim P(x'|x_t, a_t)$
+\item Conditional independence
+\(
+(x_{t+1},\varepsilon_{t+1}) \perp \varepsilon_t
+\mid (x_t,a_t)
+\)
+\end{itemize}
+These assumptions simplify estimation.
+\end{frame}
+
+\begin{frame}{Dealing with Uncertain State Variables}
+  At $t$, owner does not know future natural gas prices $p_{t+1}$,
+  $p_{t+2}$, \ldots $\rightarrow$ forms \textbf{expectations} about them.
+  \\[6pt]
+  \textbf{Key assumptions:}
+  \begin{itemize}
+    \item The state evolves according to a \textbf{controlled Markov process}:
+    \[
+      x_{t+1} \sim P(x' \mid x_t,\, a_t)
+    \]
+
+    \item \textbf{Conditional independence (CI):}
+    \[
+      (x_{t+1},\,\varepsilon_{t+1}) \perp \varepsilon_t \;\mid\; (x_t,\, a_t)
+    \]
+    i.e.\ the private shock $\varepsilon_t$ does not directly influence
+    tomorrow's state.
+  \end{itemize}
+  \bigskip
+  These assumptions simplify estimation considerably --- they let us
+  \textit{integrate out} the unobservable shocks analytically.
+\end{frame}
+
+\begin{frame}{Estimating the Evolution of State Variables}
+  The state variable here is the \textbf{natural gas price} $p_t$.
+  We model it as a first-order \textbf{AR(1)} process:
+  \[
+    \ln p_{t+1} = \rho \ln p_t + \eta_{t+1}, \qquad
+    \eta_{t+1} \overset{iid}{\sim} \mathcal{N}(0,\,\sigma^2_\eta)
+  \]
+
+  \begin{columns}[T]
+    \column{0.52\textwidth}
+      \textbf{Estimation (first step):}
+      \begin{itemize}
+        \item Estimate $(\hat\rho,\,\hat\sigma_\eta)$ by OLS on observed prices
+        \item Discretize into a finite grid
+              $\mathcal{P} = \{p^1, p^2, \ldots, p^K\}$ using Tauchen (1986)
+        \item Obtain transition matrix $\hat\Pi$ where
+              $\hat\Pi_{ij} = \Pr(p_{t+1}=p^j \mid p_t=p^i)$
+      \end{itemize}
+    \column{0.48\textwidth}
+      \begin{block}{Why a first step?}
+        Under CI, the price transition depends only on prices ---
+        \textit{not} on unobserved $\alpha$ or $C$. \\[4pt]
+        $\Rightarrow$ We can estimate $\Pi$ \textbf{separately},
+        before estimating the structural parameters.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Value Function}
+
+Define the value function:
+
+\[
+V(x,\varepsilon) =
+\max_a \left\{
+u(x,a;\theta) + \varepsilon_a
++ \beta E[V(x',\varepsilon')|x,a]
+\right\}
+\]
+
+\begin{itemize}
+    \item Discount factor: $\beta \in (0,1)$
+\end{itemize}
+
+Define the \textbf{choice-specific value function}:
+
+\[
+v(x,a) =
+u(x,a;\theta)
++
+\beta E[V(x')|x,a]
+\]
+
+Then:
+
+\[
+V(x,\varepsilon) =
+\max_a \{ v(x,a) + \varepsilon_a \}
+\]
+
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Logit Structure}
+
+Rust assumes:
+
+\[
+\varepsilon_a \sim \text{i.i.d. Type I Extreme Value}
+\]
+
+This yields a closed-form value function:
+
+\[
+V(x) =
+\log \left(
+\sum_{a \in \mathcal{A}}
+\exp(v(x,a))
+\right)
++ \gamma
+\]
+
+where \(\gamma\) is Euler's constant.
+
+Choice probabilities become multinomial logit:
+
+\[
+P(a|x) =
+\frac{\exp(v(x,a))}
+{\sum_{a'} \exp(v(x,a'))}
+\]
+
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Bellman Equation}
+
+The Bellman equation becomes:
+
+\[
+V(x) =
+\log
+\left(
+\sum_a
+\exp
+\left[
+u(x,a;\theta)
++
+\beta E[V(x')|x,a]
+\right]
+\right)
++ \gamma
+\]
+
+Expectation:
+
+\[
+E[V(x')|x,a] =
+\sum_{x'} V(x') P(x'|x,a)
+\]
+
+Solution method:
+
+\begin{itemize}
+\item Value function iteration
+\item contraction mapping
+\end{itemize}
+
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Likelihood}
+
+Observed data:
+
+\[
+(x_t, a_t)
+\]
+
+Likelihood:
+
+\[
+L(\theta) =
+\prod_t
+P(a_t | x_t ; \theta)
+\]
+
+with:
+
+\[
+P(a|x;\theta) =
+\frac{\exp(v(x,a;\theta))}
+{\sum_{a'} \exp(v(x,a';\theta))}
+\]
+
+But computing \(v(x,a;\theta)\) requires solving the dynamic program.
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Nested Fixed Point Algorithm}
+
+Rust proposes the \textbf{Nested Fixed Point (NFXP)} estimator.
+
+Outer loop:
+\begin{itemize}
+\item maximize likelihood over \(\theta\)
+\end{itemize}
+
+Inner loop:
+\begin{itemize}
+\item solve Bellman equation for \(V(x)\)
+\end{itemize}
+
+Steps:
+
+\begin{enumerate}
+\item Guess \(\theta\)
+\item Solve dynamic program
+\item Compute likelihood
+\item Update \(\theta\)
+\end{enumerate}
+
+This can be computationally expensive.
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Alternative Estimation Methods}
+
+Later literature proposes faster estimators:
+
+\begin{itemize}
+\item Conditional Choice Probability (CCP) methods
+\item Hotz and Miller (1993)
+\item Aguirregabiria and Mira (2002)
+\end{itemize}
+
+Idea:
+
+\begin{itemize}
+\item Estimate choice probabilities first
+\item Recover structural parameters using inversion
+\end{itemize}
+
+Advantage:
+
+\begin{itemize}
+\item Avoid solving DP repeatedly
+\end{itemize}
+
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Rust's Bus Engine Example}
+
+Decision:
+
+\begin{itemize}
+\item Keep engine
+\item Replace engine
+\end{itemize}
+
+State:
+
+\[
+x_t = \text{mileage}
+\]
+
+Utilities:
+
+\begin{align}
+u(x,\text{keep}) &= -c(x) \\
+u(x,\text{replace}) &= -RC
+\end{align}
+
+Trade-off:
+
+\begin{itemize}
+\item pay replacement cost now
+\item avoid rising maintenance costs later
+\end{itemize}
+
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Key Takeaways}
+
+\begin{itemize}
+\item Dynamic discrete choice models capture forward-looking behavior
+\item Rust (1987) provides a tractable framework
+\item Extreme value errors give closed-form choice probabilities
+\item Estimation requires solving a dynamic program
+\end{itemize}
+
+Important concepts:
+
+\begin{itemize}
+\item Bellman equation
+\item value function iteration
+\item Nested Fixed Point estimator
+\item CCP estimators
+\end{itemize}
+
+\end{frame}
+
+\end{comment}
+
+\end{document}
+

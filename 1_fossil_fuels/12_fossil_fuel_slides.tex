@@ -1,0 +1,724 @@
+\documentclass[9pt,aspectratio=169]{beamer}
+
+% --- Theme ---
+\usetheme{Singapore}
+\setbeamertemplate{navigation symbols}{}   % no icons
+\setbeamertemplate{mini frames}{}          % no dots in headline
+\setbeamercovered{transparent}
+
+% --- Grayscale colors ---
+\definecolor{PelloGrayDark}{RGB}{60,60,60}
+\definecolor{PelloGray}{RGB}{120,120,120}
+\definecolor{PelloGrayLight}{RGB}{235,235,235}
+\definecolor{PelloGrayUltraLight}{RGB}{248,248,248}
+
+\usecolortheme[named=PelloGrayDark]{structure}
+
+% --- Blocks ---
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamercolor{block title}{fg=white,bg=PelloGrayDark}
+\setbeamercolor{block body}{fg=black,bg=PelloGrayLight}
+\setbeamercolor{block title example}{fg=white,bg=PelloGrayDark}
+\setbeamercolor{block body example}{fg=black,bg=PelloGrayLight}
+\setbeamercolor{section in head/foot}{fg=PelloGray,bg=PelloGrayLight}
+\setbeamercolor{subsection in head/foot}{fg=PelloGray,bg=PelloGrayLight}
+\setbeamercolor{frametitle}{fg=black}
+
+% --- Itemize bullets (optional; keep if you like the style) ---
+\setbeamertemplate{itemize item}{\raisebox{0.2em}{\scalebox{.6}{$\bullet$}}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.2em}{\scalebox{1}{$-$}}}
+
+% --- Footer: frame numbers ---
+\makeatletter
+\setbeamertemplate{footline}{%
+  \hfill\usebeamerfont{footline}\insertframenumber/\inserttotalframenumber\hspace{1em}\vspace{2pt}
+}
+\makeatother
+
+% --- Minimal packages (add more only when needed) ---
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\graphicspath{{C:/Users/Aspuru Pello/Desktop/2025_EEEE_PA}}
+%\graphicspath{{/Users/pelloaspuru/Desktop/2025_EEEE_PA}}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{makecell} % for jumping lines within cells in tables.
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{comment}
+\linespread{1.7}   % 1.0 = normal, 1.2–1.5 common
+
+% --- Meta ---
+\title{Empirical Methods for Energy and Environmental Economics}
+\subtitle{Topic 1: Fossil Fuel Extraction}
+\author{Pello Aspuru}
+%\institute{University of Vienna}
+\date{Spring Term, 2025/26}
+
+% --- Title page spacing + bottom-left author/date ---
+\setbeamertemplate{title page}{
+  \vspace{8em}
+  \begin{center}
+	{\usebeamerfont{title}\inserttitle\par}
+  	\vspace{1.5em} % <-- increase title–subtitle gap
+  {\usebeamerfont{subtitle}\insertsubtitle\par}
+  \end{center}
+  \vspace{4em}
+  \begin{flushleft}
+    {\usebeamerfont{author}\insertauthor\par}
+    {\usebeamerfont{date}\insertdate}
+  \end{flushleft}
+}
+
+\begin{document}
+
+% Title slide without headline/footer
+{
+  \setbeamertemplate{headline}{}
+  \setbeamertemplate{footline}{}
+  \begin{frame}
+    \titlepage
+  \end{frame}
+}
+
+\section{Facts II}
+
+\begin{frame}
+    \begin{figure}
+		\centering
+		\includegraphics[width=0.8\textwidth, trim=0.0cm 10.0cm 0.0cm 0.cm, clip]{1_fossil_fuels/oil-production-by-country-OPEC.png}
+	\end{figure}
+\end{frame}
+
+\begin{frame}{What is Fracking?}
+    \begin{center}
+        Hydraulic fracturing, or ``fracking'' is a new method of extracting oil and natural gas.
+    \end{center}
+    \pause
+    \begin{columns}
+        \begin{column}{0.55\textwidth}
+            \begin{itemize}
+                \item Injects high-pressure water, sand, and chemicals to break the ``shale'' rock and release trapped fossil fuels.
+            \end{itemize}
+            Concerns and challenges:
+                \begin{itemize}
+                    \item Groundwater contamination
+                    \item Induced seismic activity (earthquakes)
+                    \item High water usage and environmental impact
+                \end{itemize}
+        \end{column}
+        \begin{column}{0.43\textwidth}
+            \begin{figure}
+                \centering
+                \includegraphics[width=1.0\textwidth, trim=12.0cm 5.0cm 10.0cm 5.0cm, clip]{1_fossil_fuels/fracking_dyagram.png}
+            \end{figure}
+        \end{column}
+    \end{columns}
+    
+    
+\end{frame}
+
+\begin{frame}{The U.S. Fracking Boom}
+    \begin{itemize}
+        \item Thanks to fracking, the U.S. has become the first oil and gas producer in the world.
+        \item Privately-owned atomistic companies $\rightarrow$ harder coordination $\rightarrow$ price-takers
+    \end{itemize}
+    \bigskip \pause
+    \begin{columns}
+        \begin{column}{0.65\textwidth}
+            \begin{quotation}
+            You want oil to live above 60 but below 90. And don't get me wrong, we are still printing money at 90, but gas gets up \$3.50 a gallon, and it starts to pinch. It hits 100, every product in America has to readjust its price. 78 a barrel, that's about perfect.
+            \end{quotation}
+            \begin{center}
+                Tommy Norris, \textit{Landman}
+            \end{center}
+        \end{column}
+        \begin{column}{0.3\textwidth}
+            \begin{figure}
+                \centering
+                \includegraphics[width=0.8\textwidth, trim=7.0cm 0.0cm 1.0cm 0.0cm, clip]{1_fossil_fuels/landman.jpg}
+            \end{figure}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\section{DDC Models}
+
+\begin{frame}{Dynamic Discrete-Choice Models}
+Previously: fossil fuel extraction decision.
+\begin{itemize}
+    \item Continuous decisions: $Q_t^f \in [0, \bar{Q}]$.
+    \item Decisions are reassessed in every period.
+\end{itemize}
+
+\pause
+
+Fossil fuel extraction often involves...
+\begin{itemize}
+    \item Discrete choices: drill/not drill, close/not close etc.
+    \item Decisions that are long-lived.
+\end{itemize}
+
+Dynamic Discrete-Choice (DDC) models allow us to model these decisions, and study how they would have changed under \textbf{counterfactual} policies.
+\begin{itemize}
+    \item Time is discrete, and horizon is infinite $t=0,1,2,\dots$.
+    \item Uncertain future: prices, regulations etc.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Model Setup}
+
+At time $t$, decides whether to drill it today, or postpone drilling decision $
+a_t \in \{\text{Wait}, \text{Drill}, \text{Keep}\}
+$. %Drilling requires paying an upfront fixed cost $C$, and generates a declining natural gas output $q$.%\footnote{This example is based on Rust (1987)}      
+\\ \pause
+\begin{itemize}
+\item Time is discrete, infinite horizon: \(t = 0,1,2,\dots\)
+%\item State variable. In this case, natural gas price. $p_t$ $\rightarrow$ is \textbf{uncertain} to the owner.
+\item Owner pays an irreversible, sunk cost $C$ to start drilling. \textcolor{red}{Unobserved} by the econometrician.
+\item[$\rightarrow$] \textbf{Option Value} The value of keeping your options open, rather than committing.
+\end{itemize} \pause
+Once drilled, the well generates a per-period output $q_t = \alpha \cdot Q_t$. 
+\begin{itemize}
+    \item $\bar{Q}$ is the total reserves of the well, $Q_t = \bar{Q} - \sum_{\tau = 0}^{\tau=t-1} q_\tau$ are the remaining reserves at time $t$.
+    \item $\alpha$ parameter \textcolor{red}{Unobserved} by the econometrician.
+\end{itemize} \pause
+For notational purposes, group the unobserved parameters in a vector 
+\[
+\theta = \{\alpha, C\}
+\]
+\end{frame}
+
+\begin{frame}{State Variables}
+
+\begin{block}{State Variables $s_t$}
+  The variables observed by the decisionmaker at time $t$, represented by vector $s_t$
+\end{block}
+\vspace{-0.6cm}
+\pause
+\[
+\left.\begin{array}{l}
+  \text{Fuel prices } p_t \\
+  \text{Remaining reserves } Q_t \\
+  \varepsilon_{a,t} \text{ is an decision specific idiosyncratic shock. \quad}
+\end{array}\right\} \quad s_t = \{p_t, \; Q_t, \; \varepsilon_{a=wait,t}, \; \varepsilon_{a=drill,t}, \; \varepsilon_{a=keep,t}\}
+\]
+\pause
+Owner's per-period profit function $\pi(s_t, \theta, a_t)$ is a function of state space, parameters, and action:
+\begin{itemize}
+    \item $\pi(s_t, \theta, a_t = \text{Wait}) = 0 + \varepsilon_{a=wait,t}$
+    \item $\pi(s_t, \theta, a_t = \text{Drill}) = p_t \cdot \alpha \cdot Q_t - C + \varepsilon_{a=drill,t}$
+    \item $\pi(s_t, \theta, a_t = \text{Keep}) = p_t \cdot \alpha \cdot Q_t + \varepsilon_{a=keep,t}$
+\end{itemize}
+\end{frame}
+
+
+%------------------------------------------------
+
+\begin{frame}{Who Observes What, at period $t$?}
+%\vspace{-1cm}
+\begin{table}
+  \centering
+  \resizebox{0.9\textwidth}{!}{%
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{>{\centering\arraybackslash}m{2cm}>{\centering\arraybackslash}m{2.5cm}>{\centering\arraybackslash}p{4cm}>{\centering\arraybackslash}p{4cm}}
+    & & \multicolumn{2}{c}{\textbf{Econometrician}} \\
+    \cmidrule(lr){3-4}
+    & & \textbf{Observes} & \textbf{Does Not Observe} \\
+    \midrule
+    \multirow{3}{*}{\textbf{Owner}}
+    & Observes
+    & $a_t, \; p_t, \; Q_t$
+    & $\alpha, \; C, \; \varepsilon_{a,t} \; \forall a$ \\[0.5em]
+    \pause
+    & \multirow{2}{*}{Does Not Observe}
+    & $a_{\tau}, \; p_{\tau}, \; Q_{\tau}$
+    & $\varepsilon_{a,\tau} \; \forall a$ \\
+    & & $(\tau = t+1, \; t+2, \; \ldots)$ & $(\tau = t+1, \; t+2, \; \ldots)$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+    
+\end{frame}
+
+%------------------------------------------------
+
+
+
+\begin{frame}{Dealing with Uncertain State Variables}
+
+Owner observes $s_t = (p_t, Q_t, \varepsilon_{at})$ and $\theta$, takes action $a_t$ that maximizes the sum of discounted profits.
+\[
+\pi(s_t, \theta, a_t) \; + \; \sum_{\tau = t+1}^{\infty} \beta^\tau \; \pi(s_\tau, \theta, a_\tau)
+\] \pause
+\textbf{Problem:} At $t$, owner does not know future state variables $s_{\tau}$ $\rightarrow$ Requires additional assumptions
+  \begin{enumerate}
+    \item The state variable $p_t$ evolves according to a \textbf{Markov process}:
+    \(
+      x_{t+1} \sim P(x' \mid x_t,\, a_t)
+    \)
+    \item $\varepsilon_{a,t}$ shocks do not directly influence tomorrow's state.
+    \(
+      s_{t+1} \perp \varepsilon_t
+    \) (Conditional independence).
+    \item The state variable $Q_t$ evolves as stated in the model: $Q_t = \bar{Q} - \sum_{tau=0}^{\tau = t-1} q_tau$
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{The Decisionmaking Process}
+  
+At $t$, owner observes present state variables $s_t$, but does not know the value of future state variables $s_{\tau}$
+\begin{enumerate}
+  \item Owner uses $s_t$ to form expectations about future state variables $s_{t+1},s_{t+2}, ...$  \pause
+  \item Owner uses these expectations to compute the \alert{expected} sum of discounted profits:
+  \[
+  \Pi_t (s_t, \theta, a_t) \; = \; \pi(s_t, \theta, a_t) \; + \;
+  \sum_{\tau = t+1}^{\infty} \beta^\tau \;
+  \alert{\mathbb{E}}\left[
+  \pi(s_\tau, \theta, a_\tau)
+  \right]
+  \]
+  \begin{itemize}
+    \item[$\rightarrow$] The expected sum of discounted profits $\Pi_t$ is a function of $s_t, \theta, a_t$ $\rightarrow$ All observed by owner at $t$!
+  \end{itemize} \pause
+  \item Owner chooses action $a_t^*$ that maximizes the expected sum of discounted profits.
+\end{enumerate}
+
+\end{frame}
+
+\begin{frame}{Tradeoffs}
+\vspace{-0.5cm}
+Which are the tradeoffs involved in choosing $a_t^*$, to maximize $\Pi_t (s_t, \theta, a_t)$?
+\pause
+\bigskip
+\begin{table}
+    \centering
+    \begin{tabular}{ccc}
+      %\hline
+      \textbf{ } & \textbf{Advantage} & \textbf{Disadvantage} \\
+      \hline
+      $a_t^* = \text{Drill}$ & Earn profits $\pi(s_t, \theta, a_t = Drill)$ & Give up \textbf{option value}, Pay sunk cost $C$ \\
+      %\hline 
+      \pause
+      $a_t^* = \text{Wait}$ & Retain \textbf{option value} & Give up profits $\pi(s_t, \theta, a_t = Drill)$ \\
+      \hline
+    \end{tabular}
+  \end{table}
+\pause 
+\bigskip
+\begin{block}{Optimal Stopping Problem}
+  The problem of choosing when to take an irreversible action -given that waiting preserves the option value but is costly- to maximize an expected payoff.
+\end{block}
+
+\end{frame}
+
+\section{Estimation I - State Variables}
+
+\begin{frame}{How Does the Data Look?}
+  \begin{center}
+  \renewcommand{\arraystretch}{0.8}
+\begin{tabular}{ccccccc}
+\toprule
+\textbf{Field} & \textbf{Period} & \textbf{Price} &
+\textbf{Action} & \textbf{Output} & \textbf{Initial} & \textbf{Remaining} \\
+\textbf{ID} & $t$ & $p_t$ & $a_t$ & $q_t$ & \textbf{Reserves} $\bar{Q}$ & \textbf{Reserves} $Q_t$ \\
+\midrule
+    1 & 0 & 3.2 & Wait   & 0 & 2200 & 2200   \\
+    1 & 1 & 3.8 & Wait   & 0 & 2200 & 2200  \\
+    1 & 2 & 4.5 & \alert{Drill}  & 120 & 2200 & 2200   \\
+    1 & 3 & 4.1 & Keep  & 98 & 2200 & 2080    \\
+    ... & ... & ... & ...  & ... & ... & ...    \\
+\midrule
+    2 & 0 & 3.2 & \alert{Drill}  & 200 & 5030 & 5030    \\
+    2 & 1 & 3.8 & Keep  & 163 & 5030 & 4830  \\
+    ... & ... & ... & ...  & ... & ... & ...    \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+
+\begin{frame}{Who Observes What, at period $t$?}
+%\vspace{-1cm}
+\begin{table}
+  \centering
+  \resizebox{0.9\textwidth}{!}{%
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{>{\centering\arraybackslash}m{2cm}>{\centering\arraybackslash}m{2.5cm}>{\centering\arraybackslash}p{4cm}>{\centering\arraybackslash}p{4cm}}
+    & & \multicolumn{2}{c}{\textbf{Econometrician}} \\
+    \cmidrule(lr){3-4}
+    & & \textbf{Observes} & \textbf{Does Not Observe} \\
+    \midrule
+    \multirow{3}{*}{\textbf{Owner}}
+    & Observes
+    & $a_t, \; p_t, \; Q_t$
+    & $\alpha, \; C, \; \varepsilon_{a,t} \; \forall a$ \\[0.5em]
+    & \multirow{2}{*}{Does Not Observe}
+    & $a_{\tau}, \; p_{\tau}, \; Q_{\tau}$
+    & $\varepsilon_{a,\tau} \; \forall a$ \\
+    & & $(\tau = t+1, \; t+2, \; \ldots)$ & $(\tau = t+1, \; t+2, \; \ldots)$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+\bigskip \pause
+    \begin{itemize}
+      \item[$\rightarrow$] Our purpose is to obtain parameter \textbf{estimates} \alert{$\hat{\alpha}$}, \alert{$\hat{C}$}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Estimating the Evolution of State Variables}
+  \begin{block}{Markov Process}
+    State variable at $p_t$ only depends on the state variable value at $p_{t-1}$, irregardless of $p_{t-2}, p_{t-3}, ...$.
+  \end{block} \bigskip
+  \begin{columns}
+    \begin{column}{0.35\textwidth}
+      \begin{enumerate}
+        \item Aggregate state variable data.
+        \item For each price $p_t$, obtain previous price $p_{t-1}$.
+        \item Discretize prices $p_t, \; p_{t-1}$ into $B=2$ bins.
+        \begin{itemize}
+          \item If $p_t \leq 70 \quad \rightarrow \quad b_t = low$
+          \item If $p_t > 70 \quad \rightarrow \quad b_t = high$
+        \end{itemize}
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.65\textwidth}
+      \only<1>{
+        \begin{center}
+    \renewcommand{\arraystretch}{0.8}
+    \begin{tabular}{cc}
+      \toprule
+      \textbf{Period} & \textbf{Price} \\
+      $t$             & $p_t$          \\
+      \midrule
+      2002 & 70  \\
+      2003 & 72  \\
+      2004 & 83  \\
+      2005 & 65  \\
+      ...  & ... \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+      }
+      \only<2>{
+        \begin{center}
+        \renewcommand{\arraystretch}{0.8}
+        \begin{tabular}{ccc}
+          \toprule
+          \textbf{Period} & \textbf{Price} & \textbf{Previous Price} \\
+          $t$             & $p_t$          & $p_{t-1}$               \\
+          \midrule
+          2002 & 70 & NA  \\
+          2003 & 72 & 70  \\
+          2004 & 83 & 72  \\
+          2005 & 65 & 83  \\
+          ...  & ... & ... \\
+          \bottomrule
+        \end{tabular}
+      \end{center}
+      }
+      \only<3->{
+        \begin{center}
+        \renewcommand{\arraystretch}{0.8}
+        \begin{tabular}{ccccc}
+          \toprule
+          \textbf{Period} & \textbf{Price} & \textbf{Previous Price} & \textbf{Bin} & \textbf{Previous Bin} \\
+          $t$    & $p_t$            & $p_{t-1}$          & $B_t$           & $B_{t-1}$           \\
+          \midrule
+          2002 & 70 & NA & Low         & NA   \\
+          2003 & 72 & 70 & High         & Low   \\
+          2004 & 83 & 72 & High & High \\
+          2005 & 65 & 83 & Low & High \\
+          ... & ... & ... & ... & ... \\
+          \bottomrule
+        \end{tabular}
+      \end{center}
+      }
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+\begin{frame}{Transition Matrix}
+  \begin{center}
+    A $B \times B$ \textbf{transition matrix} $T$
+    describes the probabilities of moving between states in a Markov process.
+  \end{center} \medskip \pause
+  \begin{columns}
+    \begin{column}{0.2\textwidth}
+      \begin{center}
+        \renewcommand{\arraystretch}{0.8}
+        \begin{tabular}{cc}
+        \hline
+        \textbf{Previous Bin} & \textbf{Bin} \\
+        $B_{t-1}$ & $B_t$ \\
+        \hline
+        NA   & Low  \\
+        Low  & High \\
+        High & High \\
+        High & Low  \\
+        ...  & ...  \\
+        \hline
+        \end{tabular}
+      \end{center}
+    \end{column} \pause
+    \begin{column}{0.01\textwidth}
+      $\rightarrow$
+    \end{column}
+    \begin{column}{0.35\textwidth}
+      \begin{table}[h]
+      \centering
+      \begin{tabular}{ccc}
+           & $\text{Low}_{t}$ & $\text{High}_{t}$ \\
+          \hline
+          $\text{Low}_{t-1}$ & $\frac{0}{1}$ & $\frac{1}{2}$ \\
+          %\hline
+          $\text{High}_{t-1}$ & $\frac{1}{1}$ & $\frac{1}{2}$ \\
+          \hline
+      \end{tabular}
+      %\caption{Transition Matrix $T$}
+      %\label{tab:my_table}
+      \end{table}
+      \bigskip
+      \begin{center}
+          Element $T_{ij}$ represents the probability of landing in bin $j$, when ``coming from'' bin $i$.
+        \end{center}
+    \end{column}
+    \begin{column}{0.01\textwidth}
+      $\rightarrow$
+    \end{column}
+    \begin{column}{0.3\textwidth}
+      \begin{table}[h]
+      \centering
+      \begin{tabular}{ccc}
+      & $\text{Low}_{t-1}$ & $\text{High}_{t-1}$ \\
+      \hline
+      $\text{Low}_{t}$ & $0$ & $1$ \\
+      %\hline
+      $\text{High}_{t}$ & $0.5$ & $0.5$ \\
+      \hline
+      \end{tabular}
+      %\caption{Transition Matrix $T$}
+      %\label{tab:my_table}
+      \end{table}
+      \bigskip
+      \begin{center}
+          Transposed version $T'$ becomes useful for parameter estimation.
+        \end{center}
+    \end{column}
+  \end{columns}        
+\end{frame}
+
+%------------------------------------------------
+
+\section{Estimation II - NFXP}
+
+\begin{frame}{Outline}
+
+The \textbf{Nested Fixed Point (NFXP)} estimator for dynamic discrete-choice models consist of\dots
+
+\begin{enumerate}
+  \item Inner loop:
+  \begin{itemize}
+    \item Takes a guess of parameters $\theta'$ $\rightarrow$ Computes per-period profits.
+    \item Per-period profits + Transpose of the state variable \alert{transition matrix} $\rightarrow$  Owner behaviour.
+    \item Predicts owner behaviour for the guess parameter.
+  \end{itemize}
+  \item Outer loop:
+  \begin{itemize}
+    \item Compares the prediced owner behaviour with the actual behaviour.
+    \item Ties a new guess parameter $\theta''$ to better match prediced and actual behaviour.
+  \end{itemize}
+\end{enumerate}
+
+\end{frame}
+
+\begin{frame}{Value Function}
+
+\textbf{The Value Function / Bellman Equation} represents the expected cumulative discounted reward the onwer can obtain at state $s_t$, following a choice $a_t$
+\[
+V(s_t, \theta) =
+\max_{a_t} \left\{
+\pi(s_t, \theta, a_t) + \alert{\varepsilon_{a,t}}
++ \beta E[V(s_{t+1}, \theta)|s_t,a_t]
+\right\}
+\]
+\pause
+
+\textbf{Choice-specific Value Function} represents the expected future value of taking a specific action $a_t$ in state $s_t$, before the realization of choice-specific shocks $\varepsilon_{at}$
+\[
+v(s_t, \theta, a_t) =
+\pi(s_t, \theta, a_t)
++
+\beta E[V(s_{t+1}, \theta)|s_{t}, a_t]
+\]
+\[\downarrow\]
+\[
+V(s_t, \theta) =
+\max_a \{ v(s_t, \theta, a_t) + \alert{\varepsilon_{a,t}} \}
+\]
+
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Logit Structure}
+\begin{block}{Key Assumption}
+  \vspace{-0.4cm}
+  \[
+  \varepsilon_{a,t} \sim \text{i.i.d. Type I Extreme Value}
+  \]
+\end{block}
+This yields a closed-form value function\footnote{\(\gamma \approx 0.577\) is Euler's constant.}
+\[
+V(s_t, \theta) =
+\max_a \{ v(s_t, \theta, a_t) + \varepsilon_{a,t} \}
+\quad \rightarrow \quad
+V(s_t, \theta) =
+\log \left(
+\sum_{a}
+\exp(v(s_t, \theta, a_t))
+\right)
++ \gamma
+\]
+
+\textbf{Conditional Choice probabilities} (CPP) become multinomial logit:
+
+\[
+P(a_t|s_t) =
+\frac{\exp(v(s_t, \theta, a_t))}
+{\sum_{a_t} \exp(v(s_t, \theta, a_t))}
+\]
+
+\end{frame}
+
+%------------------------------------------------
+
+\begin{frame}{Inner Loop - Value Function Iteration}
+  \begin{enumerate}
+    \item Select candidate values $\theta' = (\alpha', C')$, a level of reserves $Q'$ $\rightarrow$ Compute $\pi (b, Q, \theta', a)$
+    \item Start from choice-specific, candidate value functions:
+    \[
+    v(Q, \theta', a=\text{wait}) = \left(\begin{smallmatrix} w'_{low} \\ w'_{high} \end{smallmatrix}\right)
+    \quad
+    v(Q, \theta', a=\text{drill}) = \left(\begin{smallmatrix} d'_{low} \\ d'_{high} \end{smallmatrix}\right)
+    \quad
+    v(Q, \theta', a=\text{keep}) = \left(\begin{smallmatrix} k'_{low} \\ k'_{high} \end{smallmatrix}\right)
+    \]
+    \item Iterate the value function e.g.
+    \[
+    V(Q, \theta', a=\text{wait}) =
+    \left(\begin{smallmatrix} W'_{low} \\ W'_{high} \end{smallmatrix}\right)
+    =
+    \left(\begin{smallmatrix} 
+        \log \left( \exp(w'_{low}) \;+\; \exp(d'_{low}) \right) \;+\; \gamma \\
+        \log \left( \exp(w'_{high}) \;+\; \exp(d'_{high}) \right) \;+\; \gamma
+    \end{smallmatrix}\right)
+    \]
+    \item Re-estimate the choice-specific candidate value function e.g.
+    \[
+    v(Q, \theta', a=\text{wait}) 
+    =
+    \left(\begin{smallmatrix} w''_{low} \\ w''_{high} \end{smallmatrix}\right)
+    =
+    \left(\begin{smallmatrix} \pi (b = low, Q, \theta', a) \\ \pi (b = high, Q, \theta', a)\end{smallmatrix}\right)
+    +
+    \beta \cdot  
+    \left(\begin{smallmatrix}
+    0 & 1 \\
+    0.5 & 0.5
+    \end{smallmatrix}\right)
+    \left(\begin{smallmatrix} W'_{low} \\ W'_{high} \end{smallmatrix}\right)
+    \]
+    \item[$\rightarrow$] Iterate steps 3 and 4 until choice-specific value functions reach convergence: $w_{low}'''' \approx w_{low}'''$ 
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Outer Loop - Maximize Likelihood}
+  \begin{enumerate}
+    \item Use the choice specific value function estimates to compute conditional choice probabilities:
+    \[
+    \text{Waiting probability:} \quad
+    P(a=wait | b=low, Q, \theta') = \frac{exp(w_{low}'''')}{exp(w_{low}'''') \;+\; exp(d_{low}'''')}
+    \] \pause \vspace{-0.6cm}
+    \item Find the discrepancy between the conditional choice probability and the actual decision:
+    \begin{table}[h]
+      \renewcommand{\arraystretch}{0.8}
+      \resizebox{0.7\textwidth}{!}{%
+      \begin{tabular}{ccccccccc}
+      \midrule
+      \textbf{Field} & \textbf{Period} & \textbf{Price} & \textbf{Bin} &
+      \textbf{Action} & \textbf{Remaining} & \textbf{Waiting} & \textbf{Drilling} & \textbf{Log} \\
+      \textbf{ID} $i$ & $t$ & $p_t$ & \textbf{$b$} & $a_t$ & \textbf{Reserves} $Q_t$ & \textbf{Probability} & \textbf{Probability} & \textbf{Likelihood} $LL_{it}$ \\
+      \midrule
+      %... & ... & ... & ... & ...  & ... & ... & ... & ... \\
+                                  1 & 1 & 38 & low & Wait   & 2200 & 0.65 & 0.35 & log(0.65) \\
+                                  1 & 2 & 45 & low & \alert{Drill}  & 2200 & 0.96 & 0.04 & log(0.04) \\
+                                  ... & ... & ... & ... & ...  & ... & ... & ... & ... \\
+      \midrule
+      \end{tabular}%
+                  }
+    \end{table} \pause
+    \item Compute the log-likelihood discrepancy, for candidate parameter $\theta'$:
+    \(
+    LL(\theta') = \sum_n LL_{it} 
+    \)
+    \item Try a new candidate value $\theta''$ that reduces the discrepancy.
+    $\rightarrow$ Iterate until convergence in $\hat{\theta}$.
+  \end{enumerate}
+\end{frame}
+
+%------------------------------------------------
+
+\section{Conclusion}
+
+\begin{frame}{Key Takeaways}
+
+\begin{itemize}
+\item Dynamic discrete choice models capture forward-looking behavior
+\item Rust (1987) provides a tractable framework
+\item Extreme value errors give closed-form choice probabilities
+\item Estimation requires solving a dynamic program
+\end{itemize}
+
+Important concepts:
+
+\begin{itemize}
+\item Bellman equation
+\item value function iteration
+\item Nested Fixed Point estimator
+\item CCP estimators
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Instructions for Presenting Herrnstadt, Kellog, Lewis}
+\vspace{-0.3cm}
+What to emphasize:
+\begin{itemize}
+  \item Section 2: Institutional Background.
+  \item Section 4: Evidence of Bunching
+  \item Section 5:
+  \begin{itemize}
+    \item Discuss why we need to estimate a model.
+    \item Explain per-period profit function equation (2) in detail.
+    \item Explain value function equation (6) in detail.
+    \item Identify clearly: the state space variables, and the parameters the authors estimate.
+  \end{itemize}
+  \item Section 6: Explain Figure (9 - a) and Table IV in detail.
+\end{itemize}
+\pause
+What to skim through:
+\begin{itemize}
+  \item Section 5.1: Production function estimation.
+  \item Section 7: Skip completely.
+\end{itemize}
+  
+\end{frame}
+
+\end{document}
+

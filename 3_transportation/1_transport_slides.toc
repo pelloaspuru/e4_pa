@@ -1,0 +1,8 @@
+\babel@toc {english}{}\relax 
+\beamer@sectionintoc {1}{Intro}{2}{0}{1}
+\beamer@sectionintoc {2}{Market Failures}{10}{0}{2}
+\beamer@sectionintoc {3}{Policies}{28}{0}{3}
+\beamer@sectionintoc {4}{Multinomial Logit}{39}{0}{4}
+\beamer@sectionintoc {5}{Nested Logit}{73}{0}{5}
+\beamer@sectionintoc {6}{Random Coefficients}{103}{0}{6}
+\beamer@sectionintoc {7}{BLP}{127}{0}{7}

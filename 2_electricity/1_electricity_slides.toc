@@ -1,0 +1,7 @@
+\babel@toc {english}{}\relax 
+\beamer@sectionintoc {1}{Intro}{2}{0}{1}
+\beamer@sectionintoc {2}{Generation}{12}{0}{2}
+\beamer@sectionintoc {3}{Renewables}{57}{0}{3}
+\beamer@sectionintoc {4}{Transmission}{70}{0}{4}
+\beamer@sectionintoc {5}{Retail}{89}{0}{5}
+\beamer@sectionintoc {6}{Local Impacts}{91}{0}{6}

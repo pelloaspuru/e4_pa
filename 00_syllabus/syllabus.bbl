@@ -1,0 +1,1886 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/global//global/global/global}
+    \entry{Abuin2025GlobalPowerDecarbonization}{report}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=631e2093ecd19af99dfab63b4f256329}{%
+           family={Abuin},
+           familyi={A\bibinitperiod},
+           given={Constanza},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{institution}{1}{%
+        {Harvard University}%
+      }
+      \strng{namehash}{631e2093ecd19af99dfab63b4f256329}
+      \strng{fullhash}{631e2093ecd19af99dfab63b4f256329}
+      \strng{fullhashraw}{631e2093ecd19af99dfab63b4f256329}
+      \strng{bibnamehash}{631e2093ecd19af99dfab63b4f256329}
+      \strng{authorbibnamehash}{631e2093ecd19af99dfab63b4f256329}
+      \strng{authornamehash}{631e2093ecd19af99dfab63b4f256329}
+      \strng{authorfullhash}{631e2093ecd19af99dfab63b4f256329}
+      \strng{authorfullhashraw}{631e2093ecd19af99dfab63b4f256329}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Power Decarbonization in a Global Energy Market: The Climate Effect of U.S. LNG Exports}
+      \field{type}{techreport}
+      \field{year}{2025}
+      \verb{urlraw}
+      \verb https://constanzaabuin.github.io/assets/pdf/Abuin-GlobalPowerDecarbonization.pdf
+      \endverb
+      \verb{url}
+      \verb https://constanzaabuin.github.io/assets/pdf/Abuin-GlobalPowerDecarbonization.pdf
+      \endverb
+    \endentry
+    \entry{ale2025colluding}{article}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=e58dc836f187fd2e66629acfe66211ba}{%
+           family={Alé-Chilet},
+           familyi={A\bibinithyphendelim C\bibinitperiod},
+           given={Jorge},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=5df3bf7c899737f565a61c06205f8781}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Cuicui},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=bcdd73174e26b44169c10e9083e72469}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Jing},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e5e0cd5c4e90256773706af16f5444e9}{%
+           family={Reynaert},
+           familyi={R\bibinitperiod},
+           given={Mathias},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Oxford University Press UK}%
+      }
+      \strng{namehash}{01dd043b5ff7651f3223959f7cd0dab2}
+      \strng{fullhash}{dfe5f86b3d14739901e409dee4647a64}
+      \strng{fullhashraw}{dfe5f86b3d14739901e409dee4647a64}
+      \strng{bibnamehash}{01dd043b5ff7651f3223959f7cd0dab2}
+      \strng{authorbibnamehash}{01dd043b5ff7651f3223959f7cd0dab2}
+      \strng{authornamehash}{01dd043b5ff7651f3223959f7cd0dab2}
+      \strng{authorfullhash}{dfe5f86b3d14739901e409dee4647a64}
+      \strng{authorfullhashraw}{dfe5f86b3d14739901e409dee4647a64}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Review of Economic Studies}
+      \field{title}{Colluding against environmental regulation}
+      \field{year}{2025}
+      \field{pages}{rdaf024}
+      \range{pages}{-1}
+    \endentry
+    \entry{AlmagroEtAl2024OptimalUrbanTransport}{article}{}{}
+      \name{author}{5}{}{%
+        {{un=0,uniquepart=base,hash=aa6f436c3e26f2d998760c0eee9d4214}{%
+           family={Almagro},
+           familyi={A\bibinitperiod},
+           given={Milena},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9d9c7ebdb71fa2f63f4bbc0ef97f6edb}{%
+           family={Barbieri},
+           familyi={B\bibinitperiod},
+           given={Felipe},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=516a39187a20f91d566b63a465a5c0a7}{%
+           family={Castillo},
+           familyi={C\bibinitperiod},
+           given={Juan\bibnamedelima Camilo},
+           giveni={J\bibinitperiod\bibinitdelim C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9be6128c2c79e6fd594b1632f2581d76}{%
+           family={Hickok},
+           familyi={H\bibinitperiod},
+           given={Nathaniel\bibnamedelima G.},
+           giveni={N\bibinitperiod\bibinitdelim G\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d00fb58e86bb95a6a846418f2dca46c2}{%
+           family={Salz},
+           familyi={S\bibinitperiod},
+           given={Tobias},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{939c4456ad8c40c7ebe9ea85aad4a900}
+      \strng{fullhash}{b11a01363c2ca31b0fef192a36ee6e7e}
+      \strng{fullhashraw}{b11a01363c2ca31b0fef192a36ee6e7e}
+      \strng{bibnamehash}{939c4456ad8c40c7ebe9ea85aad4a900}
+      \strng{authorbibnamehash}{939c4456ad8c40c7ebe9ea85aad4a900}
+      \strng{authornamehash}{939c4456ad8c40c7ebe9ea85aad4a900}
+      \strng{authorfullhash}{b11a01363c2ca31b0fef192a36ee6e7e}
+      \strng{authorfullhashraw}{b11a01363c2ca31b0fef192a36ee6e7e}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Optimal Urban Transportation Policy: Evidence from Chicago}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://m-almagro.github.io/transport_tech.pdf
+      \endverb
+      \verb{url}
+      \verb https://m-almagro.github.io/transport_tech.pdf
+      \endverb
+    \endentry
+    \entry{asker2024two}{report}{}{}
+      \name{author}{5}{}{%
+        {{un=0,uniquepart=base,hash=cee66fcfb9b3feb652f129ee6448a3e6}{%
+           family={Asker},
+           familyi={A\bibinitperiod},
+           given={John},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c5a4479df7cf7db935e6023bf5709beb}{%
+           family={Collard-Wexler},
+           familyi={C\bibinithyphendelim W\bibinitperiod},
+           given={Allan},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=337fc2c001a0635396f2f04ee58e79cb}{%
+           family={De\bibnamedelima Canniere},
+           familyi={D\bibinitperiod\bibinitdelim C\bibinitperiod},
+           given={Charlotte},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=6b6484be91e90eabe4370d73c2f8e67d}{%
+           family={De\bibnamedelima Loecker},
+           familyi={D\bibinitperiod\bibinitdelim L\bibinitperiod},
+           given={Jan},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=ce0ec66050ee6c4a577a1eec8af3b1b6}{%
+           family={Knittel},
+           familyi={K\bibinitperiod},
+           given={Christopher\bibnamedelima R},
+           giveni={C\bibinitperiod\bibinitdelim R\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{institution}{1}{%
+        {National Bureau of Economic Research}%
+      }
+      \strng{namehash}{e9b0860645b40c694376310a161422f6}
+      \strng{fullhash}{f74e5d56fefaf4c41e1798d2523ffebb}
+      \strng{fullhashraw}{f74e5d56fefaf4c41e1798d2523ffebb}
+      \strng{bibnamehash}{e9b0860645b40c694376310a161422f6}
+      \strng{authorbibnamehash}{e9b0860645b40c694376310a161422f6}
+      \strng{authornamehash}{e9b0860645b40c694376310a161422f6}
+      \strng{authorfullhash}{f74e5d56fefaf4c41e1798d2523ffebb}
+      \strng{authorfullhashraw}{f74e5d56fefaf4c41e1798d2523ffebb}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Two wrongs can sometimes make a right: The environmental benefits of market power in oil}
+      \field{type}{techreport}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://www.nber.org/system/files/working_papers/w33115/w33115.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.nber.org/system/files/working_papers/w33115/w33115.pdf
+      \endverb
+    \endentry
+    \entry{aspelund_russo_additionality2023}{unpublished}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=e67a2983294aca2c0ea7a93b2930e41f}{%
+           family={Aspelund},
+           familyi={A\bibinitperiod},
+           given={Karl\bibnamedelima M.},
+           giveni={K\bibinitperiod\bibinitdelim M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=cb4d4657f88da2f979f0e147b10a536d}{%
+           family={Russo},
+           familyi={R\bibinitperiod},
+           given={Anna},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{institution}{1}{%
+        {Massachusetts Institute of Technology / Harvard University}%
+      }
+      \strng{namehash}{16413a4466012b6fe99f2313fc7e2a51}
+      \strng{fullhash}{16413a4466012b6fe99f2313fc7e2a51}
+      \strng{fullhashraw}{16413a4466012b6fe99f2313fc7e2a51}
+      \strng{bibnamehash}{16413a4466012b6fe99f2313fc7e2a51}
+      \strng{authorbibnamehash}{16413a4466012b6fe99f2313fc7e2a51}
+      \strng{authornamehash}{16413a4466012b6fe99f2313fc7e2a51}
+      \strng{authorfullhash}{16413a4466012b6fe99f2313fc7e2a51}
+      \strng{authorfullhashraw}{16413a4466012b6fe99f2313fc7e2a51}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Market mechanisms aim to deliver environmental services at low cost, but this objective is undermined when participants’ conservation actions are not marginal to the incentive. We investigate this potential market failure using detailed data from the U.S. Conservation Reserve Program and develop a model of bidding and land use to quantify the implications for environmental market performance.}
+      \field{note}{Manuscript, available online}
+      \field{title}{Additionality and Asymmetric Information in Environmental Markets: Evidence from Conservation Auctions}
+      \field{year}{2023}
+      \verb{urlraw}
+      \verb https://annarusso.github.io/papers/aspelund_russo_crp.pdf
+      \endverb
+      \verb{url}
+      \verb https://annarusso.github.io/papers/aspelund_russo_crp.pdf
+      \endverb
+    \endentry
+    \entry{coastal_cities_2025}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=e2190cab1d5cec21b5b237b687051b07}{%
+           family={Balboni},
+           familyi={B\bibinitperiod},
+           given={Clare},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{e2190cab1d5cec21b5b237b687051b07}
+      \strng{fullhash}{e2190cab1d5cec21b5b237b687051b07}
+      \strng{fullhashraw}{e2190cab1d5cec21b5b237b687051b07}
+      \strng{bibnamehash}{e2190cab1d5cec21b5b237b687051b07}
+      \strng{authorbibnamehash}{e2190cab1d5cec21b5b237b687051b07}
+      \strng{authornamehash}{e2190cab1d5cec21b5b237b687051b07}
+      \strng{authorfullhash}{e2190cab1d5cec21b5b237b687051b07}
+      \strng{authorfullhashraw}{e2190cab1d5cec21b5b237b687051b07}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{American Economic Review}
+      \field{month}{1}
+      \field{number}{1}
+      \field{title}{In Harm's Way? Infrastructure Investments and the Persistence of Coastal Cities}
+      \field{volume}{115}
+      \field{year}{2025}
+      \field{pages}{77\bibrangedash 116}
+      \range{pages}{40}
+      \verb{doi}
+      \verb 10.1257/aer.20191943
+      \endverb
+      \verb{urlraw}
+      \verb https://www.aeaweb.org/articles?id=10.1257/aer.20191943
+      \endverb
+      \verb{url}
+      \verb https://www.aeaweb.org/articles?id=10.1257/aer.20191943
+      \endverb
+    \endentry
+    \entry{Barahona2020Vintage}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=7170a6e3fdbd740b89bd8c1062063aae}{%
+           family={Barahona},
+           familyi={B\bibinitperiod},
+           given={Nano},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8af233d7b6c87bbcc472ae48ab490179}{%
+           family={Gallego},
+           familyi={G\bibinitperiod},
+           given={Francisco\bibnamedelima A.},
+           giveni={F\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3007e4c795b82db12d8e23f9ad051e7c}{%
+           family={Montero},
+           familyi={M\bibinitperiod},
+           given={Juan-Pablo},
+           giveni={J\bibinithyphendelim P\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{11f7406181003668e76d2b1eed2ec873}
+      \strng{fullhash}{11f7406181003668e76d2b1eed2ec873}
+      \strng{fullhashraw}{11f7406181003668e76d2b1eed2ec873}
+      \strng{bibnamehash}{11f7406181003668e76d2b1eed2ec873}
+      \strng{authorbibnamehash}{11f7406181003668e76d2b1eed2ec873}
+      \strng{authornamehash}{11f7406181003668e76d2b1eed2ec873}
+      \strng{authorfullhash}{11f7406181003668e76d2b1eed2ec873}
+      \strng{authorfullhashraw}{11f7406181003668e76d2b1eed2ec873}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Review of Economic Studies}
+      \field{number}{4}
+      \field{title}{Vintage-Specific Driving Restrictions}
+      \field{volume}{87}
+      \field{year}{2020}
+      \field{pages}{1646\bibrangedash 1682}
+      \range{pages}{37}
+      \verb{doi}
+      \verb 10.1093/restud/rdz031
+      \endverb
+      \verb{urlraw}
+      \verb https://academic.oup.com/restud/article-abstract/87/4/1646/5498158?redirectedFrom=fulltext&login=false
+      \endverb
+      \verb{url}
+      \verb https://academic.oup.com/restud/article-abstract/87/4/1646/5498158?redirectedFrom=fulltext&login=false
+      \endverb
+    \endentry
+    \entry{borenstein2015electricity}{report}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=6bbf98960262c8700be69e1f4e4bba8d}{%
+           family={Borenstein},
+           familyi={B\bibinitperiod},
+           given={Severin},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b389678c2fcdbe75a3fefd71ba982556}{%
+           family={Bushnell},
+           familyi={B\bibinitperiod},
+           given={James},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{institution}{1}{%
+        {National Bureau of Economic Research}%
+      }
+      \strng{namehash}{78c98cee5f1e00924d845ebead86a8a0}
+      \strng{fullhash}{78c98cee5f1e00924d845ebead86a8a0}
+      \strng{fullhashraw}{78c98cee5f1e00924d845ebead86a8a0}
+      \strng{bibnamehash}{78c98cee5f1e00924d845ebead86a8a0}
+      \strng{authorbibnamehash}{78c98cee5f1e00924d845ebead86a8a0}
+      \strng{authornamehash}{78c98cee5f1e00924d845ebead86a8a0}
+      \strng{authorfullhash}{78c98cee5f1e00924d845ebead86a8a0}
+      \strng{authorfullhashraw}{78c98cee5f1e00924d845ebead86a8a0}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{4}
+      \field{number}{21113}
+      \field{title}{The {U.S.} Electricity Industry After 20 Years of Restructuring}
+      \field{type}{Working Paper}
+      \field{year}{2015}
+      \verb{doi}
+      \verb 10.3386/w21113
+      \endverb
+      \verb{urlraw}
+      \verb https://www.nber.org/system/files/working_papers/w21113/w21113.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.nber.org/system/files/working_papers/w21113/w21113.pdf
+      \endverb
+    \endentry
+    \entry{BrancaccioKalouptsidiPapageorgiou2023}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=107eebc1c88afcecdb852bd04adb018a}{%
+           family={Brancaccio},
+           familyi={B\bibinitperiod},
+           given={Giulia},
+           giveni={G\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8648440ee1f5aec807f1fe8b2545bbe1}{%
+           family={Kalouptsidi},
+           familyi={K\bibinitperiod},
+           given={Myrto},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0c954a2147b4c17c0f967e3c677ea134}{%
+           family={Papageorgiou},
+           familyi={P\bibinitperiod},
+           given={Theodore},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{36dd63afd5c72dca7014cffae8c92a1b}
+      \strng{fullhash}{36dd63afd5c72dca7014cffae8c92a1b}
+      \strng{fullhashraw}{36dd63afd5c72dca7014cffae8c92a1b}
+      \strng{bibnamehash}{36dd63afd5c72dca7014cffae8c92a1b}
+      \strng{authorbibnamehash}{36dd63afd5c72dca7014cffae8c92a1b}
+      \strng{authornamehash}{36dd63afd5c72dca7014cffae8c92a1b}
+      \strng{authorfullhash}{36dd63afd5c72dca7014cffae8c92a1b}
+      \strng{authorfullhashraw}{36dd63afd5c72dca7014cffae8c92a1b}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Review of International Economics}
+      \field{number}{2}
+      \field{title}{The impact of oil prices on world trade}
+      \field{volume}{31}
+      \field{year}{2023}
+      \field{pages}{444\bibrangedash 463}
+      \range{pages}{20}
+      \verb{doi}
+      \verb 10.1111/roie.12632
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1111/roie.12632
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1111/roie.12632
+      \endverb
+    \endentry
+    \entry{BurligPreonasWoerman2026}{report}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=7f186f2032297561be915c3753076119}{%
+           family={Burlig},
+           familyi={B\bibinitperiod},
+           given={Fiona},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9445ed65431fd1a058f5a2bbe6d4a43e}{%
+           family={Preonas},
+           familyi={P\bibinitperiod},
+           given={Louis},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f43a88d10295b0b6469d906c1e00b906}{%
+           family={Woerman},
+           familyi={W\bibinitperiod},
+           given={Matt},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{fc433a0377eb5a840de6668ce81a637a}
+      \strng{fullhash}{fc433a0377eb5a840de6668ce81a637a}
+      \strng{fullhashraw}{fc433a0377eb5a840de6668ce81a637a}
+      \strng{bibnamehash}{fc433a0377eb5a840de6668ce81a637a}
+      \strng{authorbibnamehash}{fc433a0377eb5a840de6668ce81a637a}
+      \strng{authornamehash}{fc433a0377eb5a840de6668ce81a637a}
+      \strng{authorfullhash}{fc433a0377eb5a840de6668ce81a637a}
+      \strng{authorfullhashraw}{fc433a0377eb5a840de6668ce81a637a}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Groundwater and Crop Choice in the Short and Long Run}
+      \field{type}{techreport}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://static1.squarespace.com/static/5727ad5320c647e75d038f64/t/69822c86ce19171d746c9f37/1770138816132/bpw_water_paper_with_appendix.pdf
+      \endverb
+      \verb{url}
+      \verb https://static1.squarespace.com/static/5727ad5320c647e75d038f64/t/69822c86ce19171d746c9f37/1770138816132/bpw_water_paper_with_appendix.pdf
+      \endverb
+    \endentry
+    \entry{batteries_2025}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=ec909ab93864b4b64c25d129e4bd887d}{%
+           family={Butters},
+           familyi={B\bibinitperiod},
+           given={R.\bibnamedelimi Andrew},
+           giveni={R\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=67c30d1e9cca169477f70063b5c253de}{%
+           family={Dorsey},
+           familyi={D\bibinitperiod},
+           given={Jackson},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0a50529a83288b6963d0a8cc885b0069}{%
+           family={Gowrisankaran},
+           familyi={G\bibinitperiod},
+           given={Gautam},
+           giveni={G\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{67e2e44e23d610782b1ae78dd8fa2125}
+      \strng{fullhash}{67e2e44e23d610782b1ae78dd8fa2125}
+      \strng{fullhashraw}{67e2e44e23d610782b1ae78dd8fa2125}
+      \strng{bibnamehash}{67e2e44e23d610782b1ae78dd8fa2125}
+      \strng{authorbibnamehash}{67e2e44e23d610782b1ae78dd8fa2125}
+      \strng{authornamehash}{67e2e44e23d610782b1ae78dd8fa2125}
+      \strng{authorfullhash}{67e2e44e23d610782b1ae78dd8fa2125}
+      \strng{authorfullhashraw}{67e2e44e23d610782b1ae78dd8fa2125}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Renewable energy and battery storage are seen as complementary technologies that can together facilitate reductions in carbon emissions. We develop and estimate a framework to calculate the equilibrium effects of large-scale battery storage. Using data from California, we find that the first storage unit breaks even by 2024 without subsidies when the renewable energy share reaches 50\%. Equilibrium effects are important: the first 5000 MWh of storage capacity would reduce wholesale electricity prices by 5.6\%, but an increase from 25,000 to 50,000 MWh would only reduce these prices by 2.6\%. Large-scale batteries will reduce revenues to both dispatchable generators and renewable energy sources. The equilibrium effects lead battery adoption to be virtually non-existent until 2030, without a storage mandate or subsidy. A 30\% capital cost subsidy—such as the one in the U.S. Inflation Reduction Act—achieves 5000 MWh of battery capacity by 2024, similar to the level required under California's storage mandate.}
+      \field{journaltitle}{Econometrica}
+      \field{number}{3}
+      \field{title}{Soaking up the Sun: Battery Investment, Renewable Energy, and Market Equilibrium}
+      \field{volume}{93}
+      \field{year}{2025}
+      \field{pages}{891\bibrangedash 927}
+      \range{pages}{37}
+      \verb{doi}
+      \verb https://doi.org/10.3982/ECTA20411
+      \endverb
+      \verb{eprint}
+      \verb https://onlinelibrary.wiley.com/doi/pdf/10.3982/ECTA20411
+      \endverb
+      \verb{urlraw}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.3982/ECTA20411
+      \endverb
+      \verb{url}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.3982/ECTA20411
+      \endverb
+      \keyw{Energy storage,solar PV,renewable energy,dynamic programming,electricity markets}
+    \endentry
+    \entry{castro2022climate}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=57f7f1b367cd16e9a17b8a4707827468}{%
+           family={Castro-Vincenzi},
+           familyi={C\bibinithyphendelim V\bibinitperiod},
+           given={Juanma},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{57f7f1b367cd16e9a17b8a4707827468}
+      \strng{fullhash}{57f7f1b367cd16e9a17b8a4707827468}
+      \strng{fullhashraw}{57f7f1b367cd16e9a17b8a4707827468}
+      \strng{bibnamehash}{57f7f1b367cd16e9a17b8a4707827468}
+      \strng{authorbibnamehash}{57f7f1b367cd16e9a17b8a4707827468}
+      \strng{authornamehash}{57f7f1b367cd16e9a17b8a4707827468}
+      \strng{authorfullhash}{57f7f1b367cd16e9a17b8a4707827468}
+      \strng{authorfullhashraw}{57f7f1b367cd16e9a17b8a4707827468}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Princeton University manuscript}
+      \field{title}{Climate hazards and resilience in the global car industry}
+      \field{year}{2022}
+    \endentry
+    \entry{ChenRyanXu2025}{report}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=c0676cf2a6400f670dbb6da0799b00ac}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Qiaoyi},
+           giveni={Q\bibinitperiod},
+           givenun=0}}%
+        {{un=1,uniquepart=given,hash=31a9f17ad26097dc163742971236ea11}{%
+           family={Ryan},
+           familyi={R\bibinitperiod},
+           given={Nicholas},
+           giveni={N\bibinitperiod},
+           givenun=1}}%
+        {{un=0,uniquepart=base,hash=03af682fcf3010d60dcc3f6d0622bf78}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Daniel},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{institution}{1}{%
+        {National Bureau of Economic Research}%
+      }
+      \strng{namehash}{8174ab8d8e2568126b6b3b63dd196c03}
+      \strng{fullhash}{8174ab8d8e2568126b6b3b63dd196c03}
+      \strng{fullhashraw}{8174ab8d8e2568126b6b3b63dd196c03}
+      \strng{bibnamehash}{8174ab8d8e2568126b6b3b63dd196c03}
+      \strng{authorbibnamehash}{8174ab8d8e2568126b6b3b63dd196c03}
+      \strng{authornamehash}{8174ab8d8e2568126b6b3b63dd196c03}
+      \strng{authorfullhash}{8174ab8d8e2568126b6b3b63dd196c03}
+      \strng{authorfullhashraw}{8174ab8d8e2568126b6b3b63dd196c03}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{number}{33636}
+      \field{title}{Firm Selection and Growth in Carbon Offset Markets: Evidence from the Clean Development Mechanism}
+      \field{type}{Working Paper}
+      \field{year}{2025}
+      \verb{doi}
+      \verb 10.3386/w33636
+      \endverb
+      \verb{urlraw}
+      \verb https://www.nber.org/papers/w33636
+      \endverb
+      \verb{url}
+      \verb https://www.nber.org/papers/w33636
+      \endverb
+    \endentry
+    \entry{Cicala2022Imperfect}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=8f598c97c990f6aee569012286de586a}{%
+           family={Cicala},
+           familyi={C\bibinitperiod},
+           given={Steve},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{8f598c97c990f6aee569012286de586a}
+      \strng{fullhash}{8f598c97c990f6aee569012286de586a}
+      \strng{fullhashraw}{8f598c97c990f6aee569012286de586a}
+      \strng{bibnamehash}{8f598c97c990f6aee569012286de586a}
+      \strng{authorbibnamehash}{8f598c97c990f6aee569012286de586a}
+      \strng{authornamehash}{8f598c97c990f6aee569012286de586a}
+      \strng{authorfullhash}{8f598c97c990f6aee569012286de586a}
+      \strng{authorfullhashraw}{8f598c97c990f6aee569012286de586a}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{American Economic Review}
+      \field{number}{2}
+      \field{title}{Imperfect Markets versus Imperfect Regulation in US Electricity Generation}
+      \field{volume}{112}
+      \field{year}{2022}
+      \field{pages}{409\bibrangedash 441}
+      \range{pages}{33}
+      \verb{doi}
+      \verb 10.1257/aer.20172034
+      \endverb
+      \verb{urlraw}
+      \verb https://www.stevecicala.com/papers/elec_gov_v_mkt/elec_gov_v_mkt_draft_2.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.stevecicala.com/papers/elec_gov_v_mkt/elec_gov_v_mkt_draft_2.pdf
+      \endverb
+    \endentry
+    \entry{CollardWexlerDeLoecker2015}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=e836d4f0de0f41fbd72d6a5e99d4d1ea}{%
+           family={Collard‐Wexler},
+           familyi={C\bibinithyphendelim W\bibinitperiod},
+           given={Allan},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=6b6484be91e90eabe4370d73c2f8e67d}{%
+           family={De\bibnamedelima Loecker},
+           familyi={D\bibinitperiod\bibinitdelim L\bibinitperiod},
+           given={Jan},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{663f81bf79fe0f630b27af4dc88ba232}
+      \strng{fullhash}{663f81bf79fe0f630b27af4dc88ba232}
+      \strng{fullhashraw}{663f81bf79fe0f630b27af4dc88ba232}
+      \strng{bibnamehash}{663f81bf79fe0f630b27af4dc88ba232}
+      \strng{authorbibnamehash}{663f81bf79fe0f630b27af4dc88ba232}
+      \strng{authornamehash}{663f81bf79fe0f630b27af4dc88ba232}
+      \strng{authorfullhash}{663f81bf79fe0f630b27af4dc88ba232}
+      \strng{authorfullhashraw}{663f81bf79fe0f630b27af4dc88ba232}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{American Economic Review}
+      \field{number}{1}
+      \field{title}{Reallocation and Technology: Evidence from the US Steel Industry}
+      \field{volume}{105}
+      \field{year}{2015}
+      \field{pages}{131\bibrangedash 171}
+      \range{pages}{41}
+      \verb{doi}
+      \verb 10.1257/aer.20130090
+      \endverb
+      \verb{urlraw}
+      \verb https://www.aeaweb.org/articles?id=10.1257/aer.20130090
+      \endverb
+      \verb{url}
+      \verb https://www.aeaweb.org/articles?id=10.1257/aer.20130090
+      \endverb
+    \endentry
+    \entry{decanniere2024pump}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=d662c5309a73a217e28039e51829ccd4}{%
+           family={De\bibnamedelima Cannière},
+           familyi={D\bibinitperiod\bibinitdelim C\bibinitperiod},
+           given={Charlotte},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{d662c5309a73a217e28039e51829ccd4}
+      \strng{fullhash}{d662c5309a73a217e28039e51829ccd4}
+      \strng{fullhashraw}{d662c5309a73a217e28039e51829ccd4}
+      \strng{bibnamehash}{d662c5309a73a217e28039e51829ccd4}
+      \strng{authorbibnamehash}{d662c5309a73a217e28039e51829ccd4}
+      \strng{authornamehash}{d662c5309a73a217e28039e51829ccd4}
+      \strng{authorfullhash}{d662c5309a73a217e28039e51829ccd4}
+      \strng{authorfullhashraw}{d662c5309a73a217e28039e51829ccd4}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{This paper explores the interaction between market power and the energy transition in the global upstream oil industry, building and estimating a dynamic structural model of global oil production in a cartel–fringe setting.}
+      \field{month}{11}
+      \field{note}{Unpublished manuscript / working paper}
+      \field{title}{Pump it? Market Power and the Energy Transition in the Global Oil Market}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://drive.google.com/file/d/1fUcyAJij-UZWJKVtANOwPNJ1T6PYrnP-/view
+      \endverb
+      \verb{url}
+      \verb https://drive.google.com/file/d/1fUcyAJij-UZWJKVtANOwPNJ1T6PYrnP-/view
+      \endverb
+    \endentry
+    \entry{dominguez2021}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=f76b224ab353b2a4d29b4aa1b7f29dc0}{%
+           family={Dominguez-Iino},
+           familyi={D\bibinithyphendelim I\bibinitperiod},
+           given={Tomas},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{f76b224ab353b2a4d29b4aa1b7f29dc0}
+      \strng{fullhash}{f76b224ab353b2a4d29b4aa1b7f29dc0}
+      \strng{fullhashraw}{f76b224ab353b2a4d29b4aa1b7f29dc0}
+      \strng{bibnamehash}{f76b224ab353b2a4d29b4aa1b7f29dc0}
+      \strng{authorbibnamehash}{f76b224ab353b2a4d29b4aa1b7f29dc0}
+      \strng{authornamehash}{f76b224ab353b2a4d29b4aa1b7f29dc0}
+      \strng{authorfullhash}{f76b224ab353b2a4d29b4aa1b7f29dc0}
+      \strng{authorfullhashraw}{f76b224ab353b2a4d29b4aa1b7f29dc0}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Efficiency and redistribution in environmental policy: An equilibrium analysis of agricultural supply chains}
+      \field{year}{2021}
+    \endentry
+    \entry{DominguezIino2020}{inbook}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=f89a2220ead7fb8f28601016305cfaf5}{%
+           family={Domínguez-Iino},
+           familyi={D\bibinithyphendelim I\bibinitperiod},
+           given={Tomás},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+      }
+      \name{editor}{1}{}{%
+        {{hash=5e0ca71db05e5c7da19339b2c8608841}{%
+           family={Zimmermann},
+           familyi={Z\bibinitperiod},
+           given={Klaus\bibnamedelima F.},
+           giveni={K\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Cham}%
+      }
+      \list{publisher}{1}{%
+        {Springer International Publishing}%
+      }
+      \strng{namehash}{f89a2220ead7fb8f28601016305cfaf5}
+      \strng{fullhash}{f89a2220ead7fb8f28601016305cfaf5}
+      \strng{fullhashraw}{f89a2220ead7fb8f28601016305cfaf5}
+      \strng{bibnamehash}{f89a2220ead7fb8f28601016305cfaf5}
+      \strng{authorbibnamehash}{f89a2220ead7fb8f28601016305cfaf5}
+      \strng{authornamehash}{f89a2220ead7fb8f28601016305cfaf5}
+      \strng{authorfullhash}{f89a2220ead7fb8f28601016305cfaf5}
+      \strng{authorfullhashraw}{f89a2220ead7fb8f28601016305cfaf5}
+      \strng{editorbibnamehash}{5e0ca71db05e5c7da19339b2c8608841}
+      \strng{editornamehash}{5e0ca71db05e5c7da19339b2c8608841}
+      \strng{editorfullhash}{5e0ca71db05e5c7da19339b2c8608841}
+      \strng{editorfullhashraw}{5e0ca71db05e5c7da19339b2c8608841}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{This chapter reviews the two-way interaction between the spatial distribution of economic activity and environmental outcomes, with an emphasis on implications for environmental policy. Recent studies in both of these directions are reviewed, highlighting key questions in the literature and promising avenues for future research.}
+      \field{booktitle}{Handbook of Labor, Human Resources and Population Economics}
+      \field{isbn}{978-3-319-57365-6}
+      \field{title}{Spatial Economics and Environmental Policies}
+      \field{year}{2020}
+      \field{pages}{1\bibrangedash 16}
+      \range{pages}{16}
+      \verb{doi}
+      \verb 10.1007/978-3-319-57365-6_416-1
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1007/978-3-319-57365-6_416-1
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1007/978-3-319-57365-6_416-1
+      \endverb
+    \endentry
+    \entry{donaldson2018railroads}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=ebaa25e63560bd4b55d707322b3b0128}{%
+           family={Donaldson},
+           familyi={D\bibinitperiod},
+           given={Dave},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{ebaa25e63560bd4b55d707322b3b0128}
+      \strng{fullhash}{ebaa25e63560bd4b55d707322b3b0128}
+      \strng{fullhashraw}{ebaa25e63560bd4b55d707322b3b0128}
+      \strng{bibnamehash}{ebaa25e63560bd4b55d707322b3b0128}
+      \strng{authorbibnamehash}{ebaa25e63560bd4b55d707322b3b0128}
+      \strng{authornamehash}{ebaa25e63560bd4b55d707322b3b0128}
+      \strng{authorfullhash}{ebaa25e63560bd4b55d707322b3b0128}
+      \strng{authorfullhashraw}{ebaa25e63560bd4b55d707322b3b0128}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{American Economic Review}
+      \field{number}{4-5}
+      \field{title}{Railroads of the Raj: Estimating the Impact of Transportation Infrastructure}
+      \field{volume}{108}
+      \field{year}{2018}
+      \field{pages}{899\bibrangedash 934}
+      \range{pages}{36}
+      \verb{doi}
+      \verb 10.1257/aer.20101199
+      \endverb
+      \verb{urlraw}
+      \verb https://www.aeaweb.org/articles?id=10.1257/aer.20101199
+      \endverb
+      \verb{url}
+      \verb https://www.aeaweb.org/articles?id=10.1257/aer.20101199
+      \endverb
+    \endentry
+    \entry{DorseyLangerMcRae2025}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=67c30d1e9cca169477f70063b5c253de}{%
+           family={Dorsey},
+           familyi={D\bibinitperiod},
+           given={Jackson},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3f8badf93fe4bc59c9effe1c55217a06}{%
+           family={Langer},
+           familyi={L\bibinitperiod},
+           given={Ashley},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=969aee82c82eebd5b4fbb877c2ae4d93}{%
+           family={McRae},
+           familyi={M\bibinitperiod},
+           given={Shaun},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{bf89629f5bf795d2e0d22932f78f1853}
+      \strng{fullhash}{bf89629f5bf795d2e0d22932f78f1853}
+      \strng{fullhashraw}{bf89629f5bf795d2e0d22932f78f1853}
+      \strng{bibnamehash}{bf89629f5bf795d2e0d22932f78f1853}
+      \strng{authorbibnamehash}{bf89629f5bf795d2e0d22932f78f1853}
+      \strng{authornamehash}{bf89629f5bf795d2e0d22932f78f1853}
+      \strng{authorfullhash}{bf89629f5bf795d2e0d22932f78f1853}
+      \strng{authorfullhashraw}{bf89629f5bf795d2e0d22932f78f1853}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{American Economic Journal: Economic Policy}
+      \field{number}{1}
+      \field{title}{Fueling Alternatives: Gas Station Choice and the Implications for Electric Charging}
+      \field{volume}{17}
+      \field{year}{2025}
+      \field{pages}{362\bibrangedash 400}
+      \range{pages}{39}
+      \verb{doi}
+      \verb 10.1257/pol.20220130
+      \endverb
+      \verb{urlraw}
+      \verb https://www.aeaweb.org/articles?id=10.1257/pol.20220130
+      \endverb
+      \verb{url}
+      \verb https://www.aeaweb.org/articles?id=10.1257/pol.20220130
+      \endverb
+    \endentry
+    \entry{DurrmeyerMartinez2024}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=7e1fb336b458e9e1c21cde05e6225b94}{%
+           family={Durrmeyer},
+           familyi={D\bibinitperiod},
+           given={Isis},
+           giveni={I\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fd837d10514c0e860ad42bd005457bc3}{%
+           family={Martínez},
+           familyi={M\bibinitperiod},
+           given={Nicolás},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{f3197b095984dccf63dda4dc874f77df}
+      \strng{fullhash}{f3197b095984dccf63dda4dc874f77df}
+      \strng{fullhashraw}{f3197b095984dccf63dda4dc874f77df}
+      \strng{bibnamehash}{f3197b095984dccf63dda4dc874f77df}
+      \strng{authorbibnamehash}{f3197b095984dccf63dda4dc874f77df}
+      \strng{authornamehash}{f3197b095984dccf63dda4dc874f77df}
+      \strng{authorfullhash}{f3197b095984dccf63dda4dc874f77df}
+      \strng{authorfullhashraw}{f3197b095984dccf63dda4dc874f77df}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{The Welfare Consequences of Urban Traffic Regulations}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://12a5c9a2-f0cc-6121-aa88-3e629e8e5116.filesusr.com/ugd/23918f_d90a7ca8aca44626a013ae39573d8732.pdf
+      \endverb
+      \verb{url}
+      \verb https://12a5c9a2-f0cc-6121-aa88-3e629e8e5116.filesusr.com/ugd/23918f_d90a7ca8aca44626a013ae39573d8732.pdf
+      \endverb
+    \endentry
+    \entry{Elliott2024InvestmentEmissions}{report}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=a1049d4fe4f8753a60fc15eae2e183be}{%
+           family={Elliott},
+           familyi={E\bibinitperiod},
+           given={Jonathan\bibnamedelima T.},
+           giveni={J\bibinitperiod\bibinitdelim T\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{a1049d4fe4f8753a60fc15eae2e183be}
+      \strng{fullhash}{a1049d4fe4f8753a60fc15eae2e183be}
+      \strng{fullhashraw}{a1049d4fe4f8753a60fc15eae2e183be}
+      \strng{bibnamehash}{a1049d4fe4f8753a60fc15eae2e183be}
+      \strng{authorbibnamehash}{a1049d4fe4f8753a60fc15eae2e183be}
+      \strng{authornamehash}{a1049d4fe4f8753a60fc15eae2e183be}
+      \strng{authorfullhash}{a1049d4fe4f8753a60fc15eae2e183be}
+      \strng{authorfullhashraw}{a1049d4fe4f8753a60fc15eae2e183be}
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Investment, Emissions, and Reliability in Electricity Markets}
+      \field{type}{techreport}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://www.jonathantelliott.com/files/electricity_investment.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.jonathantelliott.com/files/electricity_investment.pdf
+      \endverb
+    \endentry
+    \entry{FABRA2023106963}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=5597685f001b1cf1e7bda981ae455e71}{%
+           family={Fabra},
+           familyi={F\bibinitperiod},
+           given={Natalia},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{5597685f001b1cf1e7bda981ae455e71}
+      \strng{fullhash}{5597685f001b1cf1e7bda981ae455e71}
+      \strng{fullhashraw}{5597685f001b1cf1e7bda981ae455e71}
+      \strng{bibnamehash}{5597685f001b1cf1e7bda981ae455e71}
+      \strng{authorbibnamehash}{5597685f001b1cf1e7bda981ae455e71}
+      \strng{authornamehash}{5597685f001b1cf1e7bda981ae455e71}
+      \strng{authorfullhash}{5597685f001b1cf1e7bda981ae455e71}
+      \strng{authorfullhashraw}{5597685f001b1cf1e7bda981ae455e71}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{The surge in gas prices due to the Ukrainian war has sparked a European energy crisis, triggering discussions about overhauling electricity markets. The European Commission (EC) proposes maintaining short-term electricity markets, fostering long-term Power Purchase Agreements (PPAs) and Contracts-for-Differences (CfDs), and permitting Member States to regulate retail prices during emergencies. This paper proposes a market design aligning with the EC’s plan while introducing additional elements to address its limitations. Notably, it advocates an enhanced reliance on CfDs tailored to the attributes of the generation technologies. This approach seeks to strike a balance by exposing technologies to short-term price signals while allocating investment risks efficiently.}
+      \field{issn}{0140-9883}
+      \field{journaltitle}{Energy Economics}
+      \field{title}{Reforming European electricity markets: Lessons from the energy crisis}
+      \field{volume}{126}
+      \field{year}{2023}
+      \field{pages}{106963}
+      \range{pages}{1}
+      \verb{doi}
+      \verb https://doi.org/10.1016/j.eneco.2023.106963
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S0140988323004619
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S0140988323004619
+      \endverb
+      \keyw{Electricity,Energy crisis,Energy transition,Market design}
+    \endentry
+    \entry{FABRA2024105212}{article}{}{}
+      \name{author}{4}{ul=2}{%
+        {{un=0,uniquepart=base,hash=5597685f001b1cf1e7bda981ae455e71}{%
+           family={Fabra},
+           familyi={F\bibinitperiod},
+           given={Natalia},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a1240f9bf4fbe060c1e2de588f4afbc2}{%
+           family={Gutiérrez},
+           familyi={G\bibinitperiod},
+           given={Eduardo},
+           giveni={E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fe73aba56e1a5e9e6c75e20c68426e8c}{%
+           family={Lacuesta},
+           familyi={L\bibinitperiod},
+           given={Aitor},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3eec1b27c4fed58f742af5e84f636966}{%
+           family={Ramos},
+           familyi={R\bibinitperiod},
+           given={Roberto},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{66a5794b887e3b9533b7d72e216d6f6b}
+      \strng{fullhash}{866d4d5daf259eda9e03f1e4b257ca72}
+      \strng{fullhashraw}{866d4d5daf259eda9e03f1e4b257ca72}
+      \strng{bibnamehash}{66a5794b887e3b9533b7d72e216d6f6b}
+      \strng{authorbibnamehash}{66a5794b887e3b9533b7d72e216d6f6b}
+      \strng{authornamehash}{66a5794b887e3b9533b7d72e216d6f6b}
+      \strng{authorfullhash}{866d4d5daf259eda9e03f1e4b257ca72}
+      \strng{authorfullhashraw}{866d4d5daf259eda9e03f1e4b257ca72}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Globally, renewable energy projects often face local opposition despite the potential for job creation. Analyzing data from over 3,900 Spanish municipalities (2017–2021), we find that new jobs frequently do not remain in the host communities. Solar projects show stronger employment and unemployment multipliers compared to wind, reflecting differing task and skill requirements. Beyond the labor market impacts, residents benefit from the investments through greater public spending and increased per capita income. However, these effects are modest, particularly in the case of small to medium-sized plants.}
+      \field{issn}{0047-2727}
+      \field{journaltitle}{Journal of Public Economics}
+      \field{title}{Do renewable energy investments create local jobs?}
+      \field{volume}{239}
+      \field{year}{2024}
+      \field{pages}{105212}
+      \range{pages}{1}
+      \verb{doi}
+      \verb https://doi.org/10.1016/j.jpubeco.2024.105212
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S0047272724001488
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S0047272724001488
+      \endverb
+      \keyw{Renewable energy,Employment,Unemployment,NIMBY,Spatial effects}
+    \endentry
+    \entry{fabra2014}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=5597685f001b1cf1e7bda981ae455e71}{%
+           family={Fabra},
+           familyi={F\bibinitperiod},
+           given={Natalia},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c31f4ec54b326fa505168474a6b05c82}{%
+           family={Reguant},
+           familyi={R\bibinitperiod},
+           given={Mar},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {American Economic Association 2014 Broadway, Suite 305, Nashville, TN 37203}%
+      }
+      \strng{namehash}{3f4db50ae85c3921ea01cb192b8cc510}
+      \strng{fullhash}{3f4db50ae85c3921ea01cb192b8cc510}
+      \strng{fullhashraw}{3f4db50ae85c3921ea01cb192b8cc510}
+      \strng{bibnamehash}{3f4db50ae85c3921ea01cb192b8cc510}
+      \strng{authorbibnamehash}{3f4db50ae85c3921ea01cb192b8cc510}
+      \strng{authornamehash}{3f4db50ae85c3921ea01cb192b8cc510}
+      \strng{authorfullhash}{3f4db50ae85c3921ea01cb192b8cc510}
+      \strng{authorfullhashraw}{3f4db50ae85c3921ea01cb192b8cc510}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{American Economic Review}
+      \field{number}{9}
+      \field{title}{Pass-through of emissions costs in electricity markets}
+      \field{volume}{104}
+      \field{year}{2014}
+      \field{pages}{2872\bibrangedash 2899}
+      \range{pages}{28}
+    \endentry
+    \entry{FajgelbaumEtAl2023}{article}{}{}
+      \name{author}{5}{}{%
+        {{un=0,uniquepart=base,hash=7b078032683823f5b04a69f0c0110a90}{%
+           family={Fajgelbaum},
+           familyi={F\bibinitperiod},
+           given={Pablo\bibnamedelima D.},
+           giveni={P\bibinitperiod\bibinitdelim D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2bc0027e05656869527eeda5ff73ede9}{%
+           family={Gaubert},
+           familyi={G\bibinitperiod},
+           given={Cecile},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a7f9ffebc10eab7969c52b212ee0615c}{%
+           family={Gorton},
+           familyi={G\bibinitperiod},
+           given={Nicole},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f005e6c3ec9ffdba7b3f5b87092c5b6a}{%
+           family={Morales},
+           familyi={M\bibinitperiod},
+           given={Eduardo},
+           giveni={E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8d14ebb8e5545310e2916d361c886645}{%
+           family={Schaal},
+           familyi={S\bibinitperiod},
+           given={Edouard},
+           giveni={E\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{institution}{1}{%
+        {National Bureau of Economic Research}%
+      }
+      \strng{namehash}{8b06d4c883a05c58dae3dd143075e023}
+      \strng{fullhash}{239dc12e59bece34e04dd5e04c82b466}
+      \strng{fullhashraw}{239dc12e59bece34e04dd5e04c82b466}
+      \strng{bibnamehash}{8b06d4c883a05c58dae3dd143075e023}
+      \strng{authorbibnamehash}{8b06d4c883a05c58dae3dd143075e023}
+      \strng{authornamehash}{8b06d4c883a05c58dae3dd143075e023}
+      \strng{authorfullhash}{239dc12e59bece34e04dd5e04c82b466}
+      \strng{authorfullhashraw}{239dc12e59bece34e04dd5e04c82b466}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{number}{31438}
+      \field{title}{Political Preferences and Transport Infrastructure: Evidence from California’s High-Speed Rail}
+      \field{type}{Working Paper}
+      \field{year}{2023}
+      \verb{doi}
+      \verb 10.3386/w31438
+      \endverb
+      \verb{urlraw}
+      \verb https://www.nber.org/papers/w31438
+      \endverb
+      \verb{url}
+      \verb https://www.nber.org/papers/w31438
+      \endverb
+    \endentry
+    \entry{fowlie2016}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=6ba89dfd546ba8700ebff98453ece5d6}{%
+           family={Fowlie},
+           familyi={F\bibinitperiod},
+           given={Meredith},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c31f4ec54b326fa505168474a6b05c82}{%
+           family={Reguant},
+           familyi={R\bibinitperiod},
+           given={Mar},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=1,uniquepart=given,hash=c70d1aa54a7597a4643142d9cd3f9de6}{%
+           family={Ryan},
+           familyi={R\bibinitperiod},
+           given={Stephen\bibnamedelima P},
+           giveni={S\bibinitperiod\bibinitdelim P\bibinitperiod},
+           givenun=1}}%
+      }
+      \list{publisher}{1}{%
+        {University of Chicago Press Chicago, IL}%
+      }
+      \strng{namehash}{2ae12bdf446fb7a5b7b4f5e45b2a285b}
+      \strng{fullhash}{2ae12bdf446fb7a5b7b4f5e45b2a285b}
+      \strng{fullhashraw}{2ae12bdf446fb7a5b7b4f5e45b2a285b}
+      \strng{bibnamehash}{2ae12bdf446fb7a5b7b4f5e45b2a285b}
+      \strng{authorbibnamehash}{2ae12bdf446fb7a5b7b4f5e45b2a285b}
+      \strng{authornamehash}{2ae12bdf446fb7a5b7b4f5e45b2a285b}
+      \strng{authorfullhash}{2ae12bdf446fb7a5b7b4f5e45b2a285b}
+      \strng{authorfullhashraw}{2ae12bdf446fb7a5b7b4f5e45b2a285b}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Political Economy}
+      \field{number}{1}
+      \field{title}{Market-based emissions regulation and industry dynamics}
+      \field{volume}{124}
+      \field{year}{2016}
+      \field{pages}{249\bibrangedash 302}
+      \range{pages}{54}
+    \endentry
+    \entry{GERMESHAUSEN2025}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=a658f5b360290218bde5a057eff45897}{%
+           family={Germeshausen},
+           familyi={G\bibinitperiod},
+           given={Robert},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f2f9d78c732d34d0d27523c3c5f0d270}{%
+           family={Heim},
+           familyi={H\bibinitperiod},
+           given={Sven},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=1,uniquepart=given,hash=932e74a3a92ad40501a4d7c58bf541bd}{%
+           family={Wagner},
+           familyi={W\bibinitperiod},
+           given={Ulrich\bibnamedelima J.},
+           giveni={U\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=1}}%
+      }
+      \strng{namehash}{911eae3024252c85cbb4427b33cf05f7}
+      \strng{fullhash}{911eae3024252c85cbb4427b33cf05f7}
+      \strng{fullhashraw}{911eae3024252c85cbb4427b33cf05f7}
+      \strng{bibnamehash}{911eae3024252c85cbb4427b33cf05f7}
+      \strng{authorbibnamehash}{911eae3024252c85cbb4427b33cf05f7}
+      \strng{authornamehash}{911eae3024252c85cbb4427b33cf05f7}
+      \strng{authorfullhash}{911eae3024252c85cbb4427b33cf05f7}
+      \strng{authorfullhashraw}{911eae3024252c85cbb4427b33cf05f7}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{The rise of societal goals like climate change mitigation and energy security calls for rapid capacity growth in renewable electricity sources, yet citizens’ support is put to a test when such technologies emit negative local externalities. We estimate the impact of wind turbine deployment on granular measures of revealed preferences for renewable electricity in product and political markets. We address potentially endogenous siting of turbines with an IV design that exploits quasi-experimental variation in profitability induced by subsidies. We find that wind turbines significantly reduce citizens’ support locally, but this effect quickly fades with distance from the site. We assess policy instruments for enhancing citizens’ support for renewable energy in light of our results.}
+      \field{issn}{0047-2727}
+      \field{journaltitle}{Journal of Public Economics}
+      \field{title}{Support for renewable energy: The case of wind power}
+      \field{volume}{250}
+      \field{year}{2025}
+      \field{pages}{105468}
+      \range{pages}{1}
+      \verb{doi}
+      \verb https://doi.org/10.1016/j.jpubeco.2025.105468
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S0047272725001665
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S0047272725001665
+      \endverb
+      \keyw{Renewable energy,Wind power,Public support,Elections,Externalities}
+    \endentry
+    \entry{chile_grid_2023}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=72573b90bc6051666afe17cf96d105c7}{%
+           family={Gonzales},
+           familyi={G\bibinitperiod},
+           given={Luis\bibnamedelima E.},
+           giveni={L\bibinitperiod\bibinitdelim E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=dcb030a0310d826b129aa34d2e085b01}{%
+           family={Ito},
+           familyi={I\bibinitperiod},
+           given={Koichiro},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c31f4ec54b326fa505168474a6b05c82}{%
+           family={Reguant},
+           familyi={R\bibinitperiod},
+           given={Mar},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{3b06d03eefeb8002d49f78f2f76b6ac9}
+      \strng{fullhash}{3b06d03eefeb8002d49f78f2f76b6ac9}
+      \strng{fullhashraw}{3b06d03eefeb8002d49f78f2f76b6ac9}
+      \strng{bibnamehash}{3b06d03eefeb8002d49f78f2f76b6ac9}
+      \strng{authorbibnamehash}{3b06d03eefeb8002d49f78f2f76b6ac9}
+      \strng{authornamehash}{3b06d03eefeb8002d49f78f2f76b6ac9}
+      \strng{authorfullhash}{3b06d03eefeb8002d49f78f2f76b6ac9}
+      \strng{authorfullhashraw}{3b06d03eefeb8002d49f78f2f76b6ac9}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We study the investment effects of market integration on renewable energy expansion. Our theory highlights that market integration not only improves allocative efficiency by gains from trade but also incentivizes new investment in renewable power plants. To test our theoretical predictions, we examine how recent grid expansions in the Chilean electricity market changed electricity production, wholesale prices, generation costs, and renewable investments. We then build a structural model of power plant entry to quantify the impact of market integration with and without the investment effects. We find that the market integration in Chile increased solar generation by around 180\%, saved generation costs by 8\%, and reduced carbon emissions by 5\%. A substantial amount of renewable entry would not have occurred in the absence of market integration. Our findings suggest that ignoring these investment effects would substantially understate the benefits of market integration and its important role in expanding renewable energy.}
+      \field{journaltitle}{Econometrica}
+      \field{number}{5}
+      \field{title}{The Investment Effects of Market Integration: Evidence From Renewable Energy Expansion in Chile}
+      \field{volume}{91}
+      \field{year}{2023}
+      \field{pages}{1659\bibrangedash 1693}
+      \range{pages}{35}
+      \verb{doi}
+      \verb https://doi.org/10.3982/ECTA20769
+      \endverb
+      \verb{eprint}
+      \verb https://onlinelibrary.wiley.com/doi/pdf/10.3982/ECTA20769
+      \endverb
+      \verb{urlraw}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.3982/ECTA20769
+      \endverb
+      \verb{url}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.3982/ECTA20769
+      \endverb
+      \keyw{Renewable energy,market integration,wholesale electricity markets,transmission expansion}
+    \endentry
+    \entry{goodall2024}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=3a8898a59e4de14b4f10ef74fc5f73fd}{%
+           family={Goodall},
+           familyi={G\bibinitperiod},
+           given={Chris},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {London}%
+      }
+      \list{publisher}{1}{%
+        {Profile Books}%
+      }
+      \strng{namehash}{3a8898a59e4de14b4f10ef74fc5f73fd}
+      \strng{fullhash}{3a8898a59e4de14b4f10ef74fc5f73fd}
+      \strng{fullhashraw}{3a8898a59e4de14b4f10ef74fc5f73fd}
+      \strng{bibnamehash}{3a8898a59e4de14b4f10ef74fc5f73fd}
+      \strng{authorbibnamehash}{3a8898a59e4de14b4f10ef74fc5f73fd}
+      \strng{authornamehash}{3a8898a59e4de14b4f10ef74fc5f73fd}
+      \strng{authorfullhash}{3a8898a59e4de14b4f10ef74fc5f73fd}
+      \strng{authorfullhashraw}{3a8898a59e4de14b4f10ef74fc5f73fd}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{isbn}{9781800818965}
+      \field{pagetotal}{368}
+      \field{shorttitle}{Possible}
+      \field{title}{Possible: Ways To Net Zero}
+      \field{year}{2024}
+    \endentry
+    \entry{herrnstadt2024drilling}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=f7b2e8172bf47324ed121f5c2ae91bcd}{%
+           family={Herrnstadt},
+           familyi={H\bibinitperiod},
+           given={Evan},
+           giveni={E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=51d07a921854b9ed1bfd092d1e2876ba}{%
+           family={Kellogg},
+           familyi={K\bibinitperiod},
+           given={Ryan},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d09ea0c245704ca15ce98fe4d22d237a}{%
+           family={Lewis},
+           familyi={L\bibinitperiod},
+           given={Eric},
+           giveni={E\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Wiley Online Library}%
+      }
+      \strng{namehash}{ff08e8db828fb31ddec79668049cbd7d}
+      \strng{fullhash}{ff08e8db828fb31ddec79668049cbd7d}
+      \strng{fullhashraw}{ff08e8db828fb31ddec79668049cbd7d}
+      \strng{bibnamehash}{ff08e8db828fb31ddec79668049cbd7d}
+      \strng{authorbibnamehash}{ff08e8db828fb31ddec79668049cbd7d}
+      \strng{authornamehash}{ff08e8db828fb31ddec79668049cbd7d}
+      \strng{authorfullhash}{ff08e8db828fb31ddec79668049cbd7d}
+      \strng{authorfullhashraw}{ff08e8db828fb31ddec79668049cbd7d}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Econometrica}
+      \field{number}{1}
+      \field{title}{Drilling deadlines and oil and gas development}
+      \field{volume}{92}
+      \field{year}{2024}
+      \field{pages}{29\bibrangedash 60}
+      \range{pages}{32}
+      \verb{urlraw}
+      \verb https://www.econometricsociety.org/publications/econometrica/2024/01/01/Drilling-Deadlines-and-Oil-and-Gas-Development/file/ecta200636.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.econometricsociety.org/publications/econometrica/2024/01/01/Drilling-Deadlines-and-Oil-and-Gas-Development/file/ecta200636.pdf
+      \endverb
+    \endentry
+    \entry{palm_oil_2021}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=9d9e9a2c919322da945c856a6f11f8ad}{%
+           family={Hsiao},
+           familyi={H\bibinitperiod},
+           given={Allan},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{9d9e9a2c919322da945c856a6f11f8ad}
+      \strng{fullhash}{9d9e9a2c919322da945c856a6f11f8ad}
+      \strng{fullhashraw}{9d9e9a2c919322da945c856a6f11f8ad}
+      \strng{bibnamehash}{9d9e9a2c919322da945c856a6f11f8ad}
+      \strng{authorbibnamehash}{9d9e9a2c919322da945c856a6f11f8ad}
+      \strng{authornamehash}{9d9e9a2c919322da945c856a6f11f8ad}
+      \strng{authorfullhash}{9d9e9a2c919322da945c856a6f11f8ad}
+      \strng{authorfullhashraw}{9d9e9a2c919322da945c856a6f11f8ad}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Unpublished, Department of Economics, MIT}
+      \field{title}{Coordination and commitment in international climate action: evidence from palm oil}
+      \field{year}{2021}
+    \endentry
+    \entry{NBERw29235}{report}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=51d07a921854b9ed1bfd092d1e2876ba}{%
+           family={Kellogg},
+           familyi={K\bibinitperiod},
+           given={Ryan},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c31f4ec54b326fa505168474a6b05c82}{%
+           family={Reguant},
+           familyi={R\bibinitperiod},
+           given={Mar},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{institution}{1}{%
+        {National Bureau of Economic Research}%
+      }
+      \strng{namehash}{46ab4ca49a879a332b37596389ef7f15}
+      \strng{fullhash}{46ab4ca49a879a332b37596389ef7f15}
+      \strng{fullhashraw}{46ab4ca49a879a332b37596389ef7f15}
+      \strng{bibnamehash}{46ab4ca49a879a332b37596389ef7f15}
+      \strng{authorbibnamehash}{46ab4ca49a879a332b37596389ef7f15}
+      \strng{authornamehash}{46ab4ca49a879a332b37596389ef7f15}
+      \strng{authorfullhash}{46ab4ca49a879a332b37596389ef7f15}
+      \strng{authorfullhashraw}{46ab4ca49a879a332b37596389ef7f15}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{This paper discusses contributions that industrial organization economists have made to our understanding of energy markets and environmental regulation. We emphasize the substantive contributions of recent papers while also highlighting how this literature has adopted and sometimes augmented theoretical and empirical tools from industrial organization. Many of the topics examined by this literature—especially auctions, investment, productivity and innovation, and regulation—also apply to a variety of settings beyond energy and the environment. We also indicate areas where future research is likely to be fruitful, with an emphasis on how industrial organization economists can help inform energy and environmental policies.}
+      \field{month}{9}
+      \field{number}{29235}
+      \field{series}{Working Paper Series}
+      \field{title}{Energy and Environmental Markets, Industrial Organization, and Regulation}
+      \field{type}{Working Paper}
+      \field{year}{2021}
+      \verb{doi}
+      \verb 10.3386/w29235
+      \endverb
+      \verb{urlraw}
+      \verb http://www.nber.org/papers/w29235
+      \endverb
+      \verb{url}
+      \verb http://www.nber.org/papers/w29235
+      \endverb
+    \endentry
+    \entry{kwoka2008restructuring}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=e77217cab32766088887846f2669f13d}{%
+           family={Kwoka},
+           familyi={K\bibinitperiod},
+           given={John},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{e77217cab32766088887846f2669f13d}
+      \strng{fullhash}{e77217cab32766088887846f2669f13d}
+      \strng{fullhashraw}{e77217cab32766088887846f2669f13d}
+      \strng{bibnamehash}{e77217cab32766088887846f2669f13d}
+      \strng{authorbibnamehash}{e77217cab32766088887846f2669f13d}
+      \strng{authornamehash}{e77217cab32766088887846f2669f13d}
+      \strng{authorfullhash}{e77217cab32766088887846f2669f13d}
+      \strng{authorfullhashraw}{e77217cab32766088887846f2669f13d}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Review of Industrial Organization}
+      \field{month}{5}
+      \field{title}{Restructuring the {U.S.} Electric Power Sector: A Review of Recent Studies}
+      \field{volume}{32}
+      \field{year}{2008}
+      \field{pages}{165\bibrangedash 196}
+      \range{pages}{32}
+      \verb{doi}
+      \verb 10.1007/s11151-008-9171-2
+      \endverb
+      \verb{urlraw}
+      \verb https://link.springer.com/article/10.1007/s11151-008-9171-2
+      \endverb
+      \verb{url}
+      \verb https://link.springer.com/article/10.1007/s11151-008-9171-2
+      \endverb
+    \endentry
+    \entry{Li2023EVcompatibility}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=bcdd73174e26b44169c10e9083e72469}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Jing},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{bcdd73174e26b44169c10e9083e72469}
+      \strng{fullhash}{bcdd73174e26b44169c10e9083e72469}
+      \strng{fullhashraw}{bcdd73174e26b44169c10e9083e72469}
+      \strng{bibnamehash}{bcdd73174e26b44169c10e9083e72469}
+      \strng{authorbibnamehash}{bcdd73174e26b44169c10e9083e72469}
+      \strng{authornamehash}{bcdd73174e26b44169c10e9083e72469}
+      \strng{authorfullhash}{bcdd73174e26b44169c10e9083e72469}
+      \strng{authorfullhashraw}{bcdd73174e26b44169c10e9083e72469}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Compatibility and Investment in the U.S. Electric Vehicle Market}
+      \field{year}{2023}
+      \verb{urlraw}
+      \verb https://jingli-econ.github.io/documents/papers/li_evcompatibility.pdf
+      \endverb
+      \verb{url}
+      \verb https://jingli-econ.github.io/documents/papers/li_evcompatibility.pdf
+      \endverb
+    \endentry
+    \entry{paltseva_toews_troya-martinez_2025_geoeconomics}{unpublished}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=0148aa6b63e5222e4db8a4ed021defd4}{%
+           family={Paltseva},
+           familyi={P\bibinitperiod},
+           given={Elena},
+           giveni={E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=edffa2b7136cf0001a387d1fa3041f6b}{%
+           family={Toews},
+           familyi={T\bibinitperiod},
+           given={Gerhard},
+           giveni={G\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=47932a2d66c772af4d5f488ce5a2a390}{%
+           family={Troya-Martinez},
+           familyi={T\bibinithyphendelim M\bibinitperiod},
+           given={Marta},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{9e0ad3852ebec3302f5b04defb11c888}
+      \strng{fullhash}{9e0ad3852ebec3302f5b04defb11c888}
+      \strng{fullhashraw}{9e0ad3852ebec3302f5b04defb11c888}
+      \strng{bibnamehash}{9e0ad3852ebec3302f5b04defb11c888}
+      \strng{authorbibnamehash}{9e0ad3852ebec3302f5b04defb11c888}
+      \strng{authornamehash}{9e0ad3852ebec3302f5b04defb11c888}
+      \strng{authorfullhash}{9e0ad3852ebec3302f5b04defb11c888}
+      \strng{authorfullhashraw}{9e0ad3852ebec3302f5b04defb11c888}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Working draft of a research paper on how international contract enforcement dynamics affect backloading in contractual relationships.}
+      \field{note}{Draft working paper}
+      \field{title}{The Geoeconomics of Contract Enforcement: Coercion or Backloading}
+      \field{year}{2025}
+      \verb{urlraw}
+      \verb https://www.dropbox.com/scl/fi/2r9wgkhn5mjnfjpy2xhuk/Draft-backloading.pdf?dl=0
+      \endverb
+      \verb{url}
+      \verb https://www.dropbox.com/scl/fi/2r9wgkhn5mjnfjpy2xhuk/Draft-backloading.pdf?dl=0
+      \endverb
+    \endentry
+    \entry{Preonas2023}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=9445ed65431fd1a058f5a2bbe6d4a43e}{%
+           family={Preonas},
+           familyi={P\bibinitperiod},
+           given={Louis},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{9445ed65431fd1a058f5a2bbe6d4a43e}
+      \strng{fullhash}{9445ed65431fd1a058f5a2bbe6d4a43e}
+      \strng{fullhashraw}{9445ed65431fd1a058f5a2bbe6d4a43e}
+      \strng{bibnamehash}{9445ed65431fd1a058f5a2bbe6d4a43e}
+      \strng{authorbibnamehash}{9445ed65431fd1a058f5a2bbe6d4a43e}
+      \strng{authornamehash}{9445ed65431fd1a058f5a2bbe6d4a43e}
+      \strng{authorfullhash}{9445ed65431fd1a058f5a2bbe6d4a43e}
+      \strng{authorfullhashraw}{9445ed65431fd1a058f5a2bbe6d4a43e}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{The Review of Economic Studies}
+      \field{number}{4}
+      \field{title}{Market Power in Coal Shipping and Implications for U.S. Climate Policy}
+      \field{volume}{91}
+      \field{year}{2023}
+      \field{pages}{2508\bibrangedash 2537}
+      \range{pages}{30}
+      \verb{doi}
+      \verb 10.1093/restud/rdad090
+      \endverb
+      \verb{urlraw}
+      \verb https://academic.oup.com/restud/article-abstract/91/4/2508/7262564
+      \endverb
+      \verb{url}
+      \verb https://academic.oup.com/restud/article-abstract/91/4/2508/7262564
+      \endverb
+    \endentry
+    \entry{quentel2025gone}{unpublished}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=a31370ec0f754928dfca8c306ff19927}{%
+           family={Quentel},
+           familyi={Q\bibinitperiod},
+           given={Milan},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{institution}{1}{%
+        {Stanford University, Hoover Institution}%
+      }
+      \strng{namehash}{a31370ec0f754928dfca8c306ff19927}
+      \strng{fullhash}{a31370ec0f754928dfca8c306ff19927}
+      \strng{fullhashraw}{a31370ec0f754928dfca8c306ff19927}
+      \strng{bibnamehash}{a31370ec0f754928dfca8c306ff19927}
+      \strng{authorbibnamehash}{a31370ec0f754928dfca8c306ff19927}
+      \strng{authornamehash}{a31370ec0f754928dfca8c306ff19927}
+      \strng{authorfullhash}{a31370ec0f754928dfca8c306ff19927}
+      \strng{authorfullhashraw}{a31370ec0f754928dfca8c306ff19927}
+      \field{sortinit}{Q}
+      \field{sortinithash}{ce69a400a872ddd02ee7fdb3b38c6abd}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Working paper, March 21, 2025}
+      \field{title}{Gone with the Wind: Renewable Energy Infrastructure, Welfare, and Redistribution}
+      \field{year}{2025}
+    \endentry
+    \entry{Rafey2023WaterReallocation}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=891ad622826d4209eacc111dabb1612f}{%
+           family={Rafey},
+           familyi={R\bibinitperiod},
+           given={Will},
+           giveni={W\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{891ad622826d4209eacc111dabb1612f}
+      \strng{fullhash}{891ad622826d4209eacc111dabb1612f}
+      \strng{fullhashraw}{891ad622826d4209eacc111dabb1612f}
+      \strng{bibnamehash}{891ad622826d4209eacc111dabb1612f}
+      \strng{authorbibnamehash}{891ad622826d4209eacc111dabb1612f}
+      \strng{authornamehash}{891ad622826d4209eacc111dabb1612f}
+      \strng{authorfullhash}{891ad622826d4209eacc111dabb1612f}
+      \strng{authorfullhashraw}{891ad622826d4209eacc111dabb1612f}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{American Economic Review}
+      \field{number}{2}
+      \field{title}{Droughts, deluges, and (river) diversions: Valuing market-based water reallocation}
+      \field{volume}{113}
+      \field{year}{2023}
+      \field{pages}{430\bibrangedash 471}
+      \range{pages}{42}
+      \verb{doi}
+      \verb 10.1257/aer.20201434
+      \endverb
+      \verb{urlraw}
+      \verb https://www.aeaweb.org/articles?id=10.1257/aer.20201434
+      \endverb
+      \verb{url}
+      \verb https://www.aeaweb.org/articles?id=10.1257/aer.20201434
+      \endverb
+    \endentry
+    \entry{ReguantFabraWang2025}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=c31f4ec54b326fa505168474a6b05c82}{%
+           family={Reguant},
+           familyi={R\bibinitperiod},
+           given={Mar},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=5597685f001b1cf1e7bda981ae455e71}{%
+           family={Fabra},
+           familyi={F\bibinitperiod},
+           given={Natalia},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=5b6e8ffc4f539a91566f66fa9cad55ea}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Jingyuan},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{f043314f1493ac652d7a9d173fe29405}
+      \strng{fullhash}{f043314f1493ac652d7a9d173fe29405}
+      \strng{fullhashraw}{f043314f1493ac652d7a9d173fe29405}
+      \strng{bibnamehash}{f043314f1493ac652d7a9d173fe29405}
+      \strng{authorbibnamehash}{f043314f1493ac652d7a9d173fe29405}
+      \strng{authornamehash}{f043314f1493ac652d7a9d173fe29405}
+      \strng{authorfullhash}{f043314f1493ac652d7a9d173fe29405}
+      \strng{authorfullhashraw}{f043314f1493ac652d7a9d173fe29405}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{The Distributional Impacts of Time-Varying Electricity Pricing: A Novel Approach to Estimating Household Income}
+      \field{year}{2025}
+      \verb{urlraw}
+      \verb https://mreguant.github.io/papers/Distributional_Impacts_of_Real_Time_Pricing.pdf
+      \endverb
+      \verb{url}
+      \verb https://mreguant.github.io/papers/Distributional_Impacts_of_Real_Time_Pricing.pdf
+      \endverb
+    \endentry
+    \entry{ReguantWagner2025}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=c31f4ec54b326fa505168474a6b05c82}{%
+           family={Reguant},
+           familyi={R\bibinitperiod},
+           given={Mar},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=1,uniquepart=given,hash=2c610026b8cc64eb164451a9456d64f4}{%
+           family={Wagner},
+           familyi={W\bibinitperiod},
+           given={Mayra},
+           giveni={M\bibinitperiod},
+           givenun=1}}%
+      }
+      \list{institution}{1}{%
+        {National Bureau of Economic Research}%
+      }
+      \strng{namehash}{99684566edbf49f62b011802d3e5ca75}
+      \strng{fullhash}{99684566edbf49f62b011802d3e5ca75}
+      \strng{fullhashraw}{99684566edbf49f62b011802d3e5ca75}
+      \strng{bibnamehash}{99684566edbf49f62b011802d3e5ca75}
+      \strng{authorbibnamehash}{99684566edbf49f62b011802d3e5ca75}
+      \strng{authornamehash}{99684566edbf49f62b011802d3e5ca75}
+      \strng{authorfullhash}{99684566edbf49f62b011802d3e5ca75}
+      \strng{authorfullhashraw}{99684566edbf49f62b011802d3e5ca75}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{number}{34196}
+      \field{title}{Smart Power Limits: Designing Shortage Mechanisms for Extreme Events}
+      \field{type}{Working Paper}
+      \field{year}{2025}
+      \verb{urlraw}
+      \verb https://mreguant.github.io/papers/Rationing_Submission.pdf
+      \endverb
+      \verb{url}
+      \verb https://mreguant.github.io/papers/Rationing_Submission.pdf
+      \endverb
+    \endentry
+    \entry{vreugdenhil2024}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=84702d6975daf9eb803de888b0ee3e80}{%
+           family={Vreugdenhil},
+           familyi={V\bibinitperiod},
+           given={Nicholas},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{84702d6975daf9eb803de888b0ee3e80}
+      \strng{fullhash}{84702d6975daf9eb803de888b0ee3e80}
+      \strng{fullhashraw}{84702d6975daf9eb803de888b0ee3e80}
+      \strng{bibnamehash}{84702d6975daf9eb803de888b0ee3e80}
+      \strng{authorbibnamehash}{84702d6975daf9eb803de888b0ee3e80}
+      \strng{authornamehash}{84702d6975daf9eb803de888b0ee3e80}
+      \strng{authorfullhash}{84702d6975daf9eb803de888b0ee3e80}
+      \strng{authorfullhashraw}{84702d6975daf9eb803de888b0ee3e80}
+      \field{sortinit}{V}
+      \field{sortinithash}{afb52128e5b4dc4b843768c0113d673b}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Supply Side Climate Policies and Capital Reallocation: Evidence from the Offshore Oil and Gas Industry}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://nvreug.github.io/paper/oil_incomplete.pdf
+      \endverb
+      \verb{url}
+      \verb https://nvreug.github.io/paper/oil_incomplete.pdf
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

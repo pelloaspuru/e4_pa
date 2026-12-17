@@ -1,0 +1,8 @@
+\babel@toc {english}{}\relax 
+\beamer@sectionintoc {1}{Intro}{2}{0}{1}
+\beamer@sectionintoc {2}{Deforestation}{6}{0}{2}
+\beamer@sectionintoc {3}{AIDS Model}{11}{0}{3}
+\beamer@sectionintoc {4}{AIDS Estimation}{30}{0}{4}
+\beamer@sectionintoc {5}{CBAM}{36}{0}{5}
+\beamer@sectionintoc {6}{Adaptation}{53}{0}{6}
+\beamer@sectionintoc {7}{Critical Minerals}{73}{0}{7}

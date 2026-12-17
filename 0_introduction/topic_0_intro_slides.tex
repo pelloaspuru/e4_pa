@@ -1,0 +1,795 @@
+\documentclass[9pt,aspectratio=169]{beamer}
+
+% --- Theme ---
+\usetheme{Singapore}
+\setbeamertemplate{navigation symbols}{}   % no icons
+\setbeamertemplate{mini frames}{}          % no dots in headline
+\setbeamercovered{transparent}
+
+% --- Grayscale colors ---
+\definecolor{PelloGrayDark}{RGB}{60,60,60}
+\definecolor{PelloGray}{RGB}{120,120,120}
+\definecolor{PelloGrayLight}{RGB}{235,235,235}
+\definecolor{PelloGrayUltraLight}{RGB}{248,248,248}
+
+\usecolortheme[named=PelloGrayDark]{structure}
+
+% --- Blocks ---
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamercolor{block title}{fg=white,bg=PelloGrayDark}
+\setbeamercolor{block body}{fg=black,bg=PelloGrayLight}
+\setbeamercolor{block title example}{fg=white,bg=PelloGrayDark}
+\setbeamercolor{block body example}{fg=black,bg=PelloGrayLight}
+\setbeamercolor{section in head/foot}{fg=PelloGray,bg=PelloGrayLight}
+\setbeamercolor{subsection in head/foot}{fg=PelloGray,bg=PelloGrayLight}
+\setbeamercolor{frametitle}{fg=black}
+
+% --- Itemize bullets (optional; keep if you like the style) ---
+\setbeamertemplate{itemize item}{\raisebox{0.2em}{\scalebox{.6}{$\bullet$}}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.2em}{\scalebox{1}{$-$}}}
+
+% --- Footer: frame numbers ---
+\makeatletter
+\setbeamertemplate{footline}{%
+  \hfill\usebeamerfont{footline}\insertframenumber/\inserttotalframenumber\hspace{1em}\vspace{2pt}
+}
+\makeatother
+
+% --- Minimal packages (add more only when needed) ---
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\graphicspath{{C:/Users/Aspuru Pello/Desktop/2025_EEEE_PA}}
+%\graphicspath{{/Users/pelloaspuru/Desktop/2025_EEEE_PA}}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{comment}
+\linespread{1.7}   % 1.0 = normal, 1.2–1.5 common
+
+% --- Meta ---
+\title{Empirical Methods for Energy and Environmental Economics}
+\subtitle{Topic 0: Introduction and Motivation}
+\author{Pello Aspuru}
+%\institute{University of Vienna}
+\date{Spring Term, 2025/26}
+
+% --- Title page spacing + bottom-left author/date ---
+\setbeamertemplate{title page}{
+  \vspace{4.5em}
+  \begin{center}
+	{\usebeamerfont{title}\inserttitle\par}
+  	\vspace{0.5em} % <-- increase title–subtitle gap
+  {\usebeamerfont{subtitle}\insertsubtitle\par}
+  \end{center}
+  \vspace{7em}
+  \begin{flushleft}
+    {\usebeamerfont{author}\insertauthor\par}
+    {\usebeamerfont{date}\insertdate}
+  \end{flushleft}
+}
+
+\begin{document}
+
+% Title slide without headline/footer
+{
+  \setbeamertemplate{headline}{}
+  \setbeamertemplate{footline}{}
+  \begin{frame}
+    \titlepage
+  \end{frame}
+}
+
+\section{Introduction}
+
+\begin{frame}{Outline}
+This is a graduate course on empirical methods for energy and environmental economics.
+\begin{itemize}
+    \item Graduate: focused on reviewing frontier research.
+    \item Empirical: data-focused; limited theory to inform the empirical analysis.
+    \item Methods: will cover several IO model estimation techniques.
+    \item Energy and environmental economics: emphasis on the most polluting \textbf{sectors}, one by one.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Course Structure}
+  One topic for each of the main polluting sectors:
+  \begin{itemize}
+	\item Topic 0: Introduction (today).
+	\item Topic 1: Theoretical Foundations and Motivation. \pause
+	\item Topic 2: Fossil Fuel Extraction.
+	\item Topic 3: Current Issues in the Electricity Sector.
+	\item Topic 4: The Transportation Sector.
+	\item Topic 5: Land Use and Local Impacts.
+	\item Topic 6: Hard-to-Abate Sectors.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Course Objectives}
+	For each topic, the course lecture aims to
+	\begin{itemize}
+		\item Review basic economic theory concepts.
+		\item Present the main stylized facts.
+		\item Introduce the most common empirical methods in the literature. 
+	\end{itemize} \pause
+	After the course lecture, the student presentations aim to
+	\begin{itemize}
+		\item Learn about recent empirical papers on the topic.
+		\item Develop critical thinking towards your own research agenda:
+		\begin{itemize}
+			\item what are the weaknesses of the existing literature? 
+			\item what are the policy relevant questions that remain unanswered?
+		\end{itemize}
+	\end{itemize}
+\end{frame}
+
+\begin{frame}{Student Presentation Assignment}
+	\begin{itemize}
+	\item The course features 13 student presentations.
+    \item Students should group in teams of 2-3 people, and will be assigned a paper to present.
+    \begin{itemize}
+		\item Students should register their teams and presentation topic preferences in \href{https://docs.google.com/spreadsheets/d/1Obn_R6rkEbaiIr5zP0qdhMvYEag8tEUtWpikRcxtN7g/edit?usp=sharing}{this link}.
+	\end{itemize} \pause
+	\item Presentation features:
+	\begin{itemize}
+		\item Duration: 75 minutes without questions.
+		\item Content: motivation, data, empirical strategy, results, policy implications, conclusions
+		\item Discussion: weaknesses of the paper, further questions.
+		\item[$\rightarrow$] Each team-member should master the whole presentation, instructor will decide who presents what.
+	\end{itemize}
+	\item[$\star$] First presentations: March 18th-19th.
+    %\item Students should feel this form expressing their preferred papers.
+    %\item Moreover, students should register presentation topic preferences in \href{https://docs.google.com/spreadsheets/d/1EELY5wWKEA_pHf_HXenjt4S6EhgivH2ieC7nghsS0EE/edit?usp=sharing}{this link}.
+\end{itemize}	
+\end{frame}
+
+\begin{frame}{On the Use of Large Language Models}
+
+	You \textbf{should} use Large Language Models (LLMs) for brainstorming, generating presentation slides...
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.7\textwidth, trim=0.0cm 0.0cm 0.0cm 1.5cm, clip]{0_introduction/LLM_example.png}
+	\end{figure}
+	\pause
+	\begin{itemize}
+		\item The resulting slides should be an initial draft, not the final product. \pause
+		\item Whenever you don't understand a sentence in a paper, ask an LLM to explain it to you.
+		%\item[$\rightarrow$] Remember: if the task you are performing can be done by an LLM, you will be unemployed.
+	\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Course Prerequisites}
+	Compulsory: 
+    \begin{itemize}
+        \item A undergraduate-level course in econometrics, covering causal inference.
+        \item An undergraduate-level course in microeconomics.
+    \end{itemize}
+    Recommended: 
+    \begin{itemize}
+        \item A graduate-level course in empirical industrial organization.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Icebreaker Quiz}
+	\begin{itemize}
+		\item The purpose of this quiz is to assess your prior knowledge on energy and environmental economics.
+		\item Understanding you background will help me to tailor the lectures to your needs.
+		\item There are no stakes, as the quiz is not graded.
+		\item Just answer as best as you can!
+	\end{itemize}
+\end{frame}
+
+\begin{frame}{Task for This Week}
+
+	\begin{itemize}
+		\item Organize in groups of 2-3 people.
+		\item Take a look ath the paper list in the syllabus.
+		\item Record your group and your topic preferences in \href{https://docs.google.com/spreadsheets/d/1Obn_R6rkEbaiIr5zP0qdhMvYEag8tEUtWpikRcxtN7g/edit?usp=sharing}{this link}. \pause
+		\item Deadline for registering: March 11th.
+		\item First student presentations: March 18th-19th.
+	\end{itemize}
+\end{frame}
+
+\begin{frame}{Outline for This Session}
+	\begin{enumerate}
+		\item Reviewing the first and second welfare theorems.
+		\item Types of goods, externalities.
+		\item Market failures: when the second welfare theorem breaks.
+		\item Policies to reach efficient allocations: pigouvian taxes or quantity cap and trade schemes ?
+		\item The role of clean technologies.
+	\end{enumerate}
+\end{frame}
+
+\section{Welfare Theorems}
+
+\begin{frame}{The Exchange Economy Setup}
+
+Two consumers, indexed $i$, $-i$, each consuming a non-negative amount of oil $x_i \in \mathbb{R}_+$
+\begin{itemize}
+	\item $\Omega$ represents the \textbf{total amount} of oil in the economy.
+	\item A \textbf{feasible} allocation meets $\quad \sum_{i} x_i \leq  \Omega$
+    \item Utility function $u_i (x_i)$ maps oil consumption $x_i$ to utils: $\quad u_i (x_i) : \mathbb{R}_+ \to \mathbb{R}$
+    \item \textbf{Marginal} utility of oil is positive $u_i'(x_i) > 0$,  but decreasing: $u_i''(x_i) < 0$.
+\end{itemize}
+\medskip
+\pause
+An allocation $\{x_i\}$ is \textbf{Pareto Efficient} when no other allocation $\{y_i\}$\dots
+\begin{itemize}
+	\item Strictly improves at least one consumer's utility, $u_i(y_i) > u_{i}(x_i)$ for \textbf{some} $i$...
+	\item ...without making any other consumer worse off: $u_i(y_i) \ge u_i(x_i)$ for \textbf{all} $i$
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------
+
+\begin{frame}{Centralized and Decentralized Allocations}
+A Central \textbf{Planner} allocates oil consumption $\{x_i\}$ to maximize a $\{\alpha_i\}$ \textbf{weighted} sum of utilities:
+\vspace{-0.2cm}
+\[\max_{\{x_i, x_{-i}\}} \quad \alpha_i \, u_i(x_i) + \alpha_{-i} \, u_{-i}(x_{-i}) \quad \quad \text{s.t. } x_i + x_{-i} \leq \Omega
+	\quad \rightarrow \quad
+	\alpha_i \cdot u_i'(x_i) = \lambda
+	\quad \rightarrow \quad 
+	\alpha_i \; u_i'(x_i) = \alpha_{-i} \; u_{-i}'(x_{-i})
+\]
+\pause
+\vspace{-0.7cm}
+\begin{itemize}
+	\item $\lambda > 0$ is the Lagrange multiplier for the feasibility constraint: $ \; x_i \; + \; x_{-i} \; \leq \; \Omega$. 
+	\item The resulting allocation is \textbf{Pareto efficient}.
+	%The central planner uses all the oil available: $\sum_i x_i = \Omega$ $\quad \rightarrow \quad$ Pareto efficient allocation.
+	%\item Intuition: planner allocates more to more valuable consumers: $\quad \uparrow \alpha_i \quad \rightarrow \quad \downarrow u_i'(x_i)\quad \rightarrow \quad \uparrow x_i$.
+\end{itemize}
+\pause
+A \textbf{Competitive equilibrium} features an oil allocation $\{\omega_i\}$, a price $p$, and final consumption $\{x_i\}$ such:
+\vspace{-0.2cm}
+\[
+\forall i, \quad
+\max_{x_i} u_i(x_i) \quad \text{s.t. } p \cdot x_i \le p \cdot \omega_i \quad \rightarrow \quad  u_i'(x_i) = \lambda_i \;  p
+	\quad \rightarrow \quad
+	\lambda_{-i} \; u_i'(x_i) = \lambda_i \; u_{-i}'(x_{-i})
+\]
+\vspace{-0.8cm}
+\begin{itemize}
+	%\item Each consumer $i$ features an initial allocation $\omega_i$.
+	\item $\lambda_i$ is the Lagrange multiplier for budget constraint: $\quad \downarrow \omega_i \quad \rightarrow \quad \uparrow \lambda_i \quad \rightarrow \quad$ tighter constraint.
+	\item Clearing condition: all oil is allocated and consumed:
+	$
+	\sum_i \omega_i = \sum_i x_i = \Omega
+	$
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------
+
+
+\begin{frame}{First Welfare Theorem}
+
+\begin{block}{}
+	\begin{center}
+		Any competitive equilibrium allocation $(\{\omega_i\}, p, \{x_i\})$ is Pareto efficient.
+	\end{center}
+\end{block}
+
+\begin{columns}
+\column{0.45\textwidth}
+\begin{center}
+\textbf{Central Planner's FOC:}
+\[
+\alpha_i \; u_i'(x_i) = \alpha_{-i} \; u_{-i}'(x_{-i})
+\]	
+\end{center}
+\column{0.45\textwidth}
+\begin{center}
+	\textbf{Consumer's FOC:}
+\[
+\lambda_{-i} \; u_i'(x_i) = \lambda_{i} \; u_{-i}'(x_{-i})
+\]	
+\end{center}
+\end{columns}
+\vspace{1cm}
+\textbf{Key Insight} Both FOCs require the ratio of marginal utilities to be equated across consumers — the competitive equilibrium implicitly sets $\alpha_i \propto 1/\lambda_i$, so \emph{any} competitive equilibrium is Pareto efficient.
+
+\end{frame}
+
+% ------------------------------------------------
+
+\begin{frame}{Proof: First Welfare Theorem}
+
+\textbf{Claim.} If $(p,\{x_i\})$ is a Walrasian equilibrium (with $p>0$), then $\{x_i\}$ is Pareto efficient.
+
+\medskip
+\pause
+\textbf{Proof (by contradiction).} Suppose $\{x_i\}$ is \emph{not} Pareto efficient.  
+Then there exists a feasible allocation $\{y_i\}$ such that
+\[
+u_i(y_i)\ge u_i(x_i)\ \forall i,\qquad \text{and}\qquad u_j(y_j)>u_j(x_j)\ \text{for some }j.
+\]
+
+\medskip
+\pause
+By utility maximization at equilibrium prices, any bundle that gives (weakly) higher utility must be (weakly) more expensive:
+\[
+u_i(y_i)\ge u_i(x_i)\ \Rightarrow\ p\cdot y_i \ge p\cdot x_i \quad \forall i,
+\]
+and for the strictly better-off consumer $j$,
+\[
+u_j(y_j)>u_j(x_j)\ \Rightarrow\ p\cdot y_j > p\cdot x_j.
+\]
+
+\end{frame}
+
+
+\begin{frame}{Proof: First Welfare Theorem (cont.)}
+\pause
+Summing over consumers yields
+\[
+\sum_i p\cdot y_i \;>\; \sum_i p\cdot x_i.
+\]
+But market clearing implies $\sum_i x_i=\sum_i \omega_i$, and feasibility implies $\sum_i y_i\le \sum_i \omega_i$, hence
+\[
+p\cdot \sum_i y_i \;\le\; p\cdot \sum_i \omega_i \;=\; p\cdot \sum_i x_i,
+\]
+i.e.
+\[
+\sum_i p\cdot y_i \;\le\; \sum_i p\cdot x_i,
+\]
+a contradiction.
+
+\medskip
+\pause
+\hfill $\blacksquare$
+
+\end{frame}
+
+%------------------------------------------------
+
+\begin{frame}{Second Welfare Theorem}
+
+\begin{block}{}
+	\begin{center}
+		We can decentralize any Pareto efficient allocation as a competitive equilibrium, provided you can costlessly redistribute initial endowments $\omega_i$ via lump-sum transfers.
+	\end{center}
+\end{block}
+\pause
+\begin{enumerate}
+	\item For any Pareto efficient allocation $\{\alpha_i\}$, retrieve Lagrange multipliers $\lambda_i = 1/\alpha_i$.
+	\item Combine consumer FOCs + feasibility constraint to solve for the price $p$ and $\{x_i\}$.
+	\item Use budget constraints to obtain the required endowments $\omega_i$.
+\end{enumerate}
+\pause
+\textbf{Main Takeaway:} equality and efficiency are \textit{separable}.
+\begin{itemize}
+	\item Use lump-sum transfers to achieve the desired equality (For example, total equality if $\alpha_i = \alpha_{-i}$).
+	\item Use competitive markets to achieve Pareto efficiency.
+	\item[$\rightarrow$] No further government intervention required.
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+
+\section{Rivalry \& Excludability}
+
+%------------------------------------------------
+
+\begin{frame}{Rivalry and Excludability}
+\begin{center}
+	Do first and second welfare theorems apply to all economic goods? \pause
+\textbf{Depends on two properties:}
+\end{center} \pause
+\begin{itemize}
+    \item \textbf{Rivalry:} 
+    \begin{itemize}
+		\item A good is \textit{rival} if one person's consumption reduces the amount available for others.
+		\item A \textit{non-rival} good is produced once, but simultaneously consumed by many.
+	\end{itemize} \pause
+    \item \textbf{Excludability: }
+    \begin{itemize}
+		\item A good is \textit{excludable} if the producer can prevent non-payers from using it.
+		\item When a good is non excludable, free-riders use it without paying, there is no incentive to produce it.
+	\end{itemize} \pause
+	\medskip
+	\begin{block}{Externality}
+		A side-effect of an economic transaction that affects a third party who did not choose to be involved. %Negative externality: e.g., pollution from a factory affecting nearby residents. Positive externality: e.g., a neighbor's well-kept garden increasing your property value.
+	\end{block}
+	%\item[$\rightarrow$] Combining these two dimensions generates \textbf{four} types of goods.
+\end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{Four Types of Goods}
+
+\begin{center}
+\setlength{\tabcolsep}{20pt} % increase column spacing
+\begin{tabular}{ccc}
+ & \textbf{Rival} & \textbf{Non-rival} \\
+\hline
+\textbf{Excludable} 
+& \textbf{Private} \; Food
+& \textbf{Club} \; A concert \\
+\hline
+\textbf{Non-excludable}
+& \textbf{Open-Access} \; Groundwater
+& \textbf{Public} \; Clean air \\
+\end{tabular}
+\end{center} \pause
+
+\vspace{0.3cm}
+
+\begin{itemize}
+    \item \textbf{Private goods, Club Goods:} competitive equilibrium outcome is typically Pareto-efficient. \pause
+\end{itemize}
+\vspace{0.3cm}
+$\left.\begin{minipage}{0.65\textwidth}
+\begin{itemize}
+    \item \textbf{Public goods} are under-supplied.
+    \item \textbf{Open-access goods:} are over-used, tragedy of the commons.
+\end{itemize}
+\end{minipage}\right\}$ \parbox[c]{0.2\textwidth}{\center \vspace{-0.3cm} Competitive Eq. \\ \vspace{-0.1cm}not Pareto-Efficient}
+\medskip \pause
+\begin{block}{Market failure}
+		When the competitive equilibrium fails to reach a Pareto-efficient allocation.
+	\end{block}
+
+\end{frame}
+
+\begin{frame}{Taking Stock}
+	\begin{center}
+		Oil \\ \textbf{private good} \\
+		$\downarrow$ \\
+		Pollution \\ \textbf{negative externality} \\
+		$\downarrow$ \\
+		Clean Air \\ \textbf{Public Good}
+	\end{center}
+\end{frame}
+
+%------------------------------------------------
+
+\section{Market Failures}
+
+%------------------------------------------------
+
+\begin{frame}{Externalities and Market Failures}
+
+\textbf{Externality:} Consumer $i$'s utility depends on consumer $-i$'s consumption:	
+$
+\quad
+u_i = u_i(x_i, \alert{x_{-i}}) \quad \frac{\partial u_i}{\partial x_{-i}} \leq 0
+$
+\pause
+\\
+The \textbf{Central Planner} takes into account the negative externality, updates its allocation rule accordingly:
+\[
+\forall i, \quad
+\alpha_i \; \frac{\partial u_i}{\partial x_i} 
+=
+- \alpha_{-i} \; \frac{\partial u_{-i}}{\partial x_{i}}
+\]
+\vspace{-0.7cm}
+\begin{itemize}
+	\item The more harmful the externality, the lower the oil consumption: 
+	$
+	\quad
+	\downarrow \frac{\partial u_{-i}}{\partial x_i} 
+	\quad \rightarrow \quad 
+	\uparrow \frac{\partial u_i}{\partial x_i} 
+	\quad \rightarrow \quad 
+	\downarrow x_i
+	$
+	\item Non-binding feasibility constraint $\quad \rightarrow \quad$ Does not use all the oil $\quad \rightarrow \quad$ Pareto efficient.
+\end{itemize}
+\pause
+In the \textbf{Competitive equilibrium}, consumers ignore the externality, consume as much as they can:
+\vspace{-0.2cm}
+\[
+u_i'(x_i) = \lambda_i \; p
+\]
+\vspace{-0.9cm}
+\begin{itemize}
+	\item Binding budget constraints $\quad \rightarrow \quad$ Uses all oil $\quad \rightarrow \quad$ Pareto inefficient $\quad \rightarrow \quad$ \textbf{Market failure}.
+	%\item[$\star$] %$\quad \rightarrow \quad$ Further government intervention requried.
+\end{itemize} 
+\end{frame}
+
+\begin{frame}{What is the Biggest Market Failure Today?}
+Climate change mitigation effort is a \textbf{public good}. 
+\quad $\Longleftrightarrow$ \quad
+Carbon dioxide emissions are a \textbf{public bad}.
+\vspace{-0.5cm}
+	\begin{itemize}
+		\item \textbf{Non-rival} Those that mitigate (emmit) help (hurt) \textbf{everybody else}.
+		\item \textbf{Non-excludable} Those that mitigate (emmit) carbon dioxide don't charge (pay) a price for it. \pause
+		\item[$\rightarrow$] \textbf{Market failure} \quad mitigation is undersupplied \quad $\Longleftrightarrow$ \quad carbon dioxide is oversupplied.
+	\end{itemize}
+\medskip \pause
+\textbf{Next:} Let's take a look at the main emitters of carbon dioxide.
+\end{frame}
+
+\begin{frame}{}
+	
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.7\textwidth, trim=0.0cm 2.5cm 0.0cm 0.0cm, clip]{0_introduction/annual-co-emissions-by-region.png}
+	\end{figure}
+
+\end{frame}
+
+\begin{frame}{}
+	
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.7\textwidth, trim=0.0cm 2.5cm 0.0cm 0.0cm, clip]{0_introduction/co2-emissions-per-capita.png}
+	\end{figure}
+
+\end{frame}
+
+\begin{frame}{}
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.7\textwidth, trim=0.0cm 2.5cm 0.0cm 0.0cm, clip]{0_introduction/cumulative-co-emissions.png}
+	\end{figure}
+
+\end{frame}
+
+%------------------------------------------------
+
+\section{Policies}
+
+%------------------------------------------------
+
+\begin{frame}{Two Policy Instruments to Overcome Market Failures}
+
+\begin{center}
+	Can governments intervene to overcome the market failure, reach a Pareto optimal allocation?
+\end{center}
+For any central planner $\{\alpha_i\}$, use central planner FOCs to retrieve Pareto optimal consumption $\{x_i'\}$.
+\pause
+\textbf{Price instrument:} ``Pigouvian'' tax $\tau$, charges consumers for every unit of oil they consume.
+\begin{itemize}
+	\item Budget constraint \textbf{tightens}: $p \cdot x_i + \alert{\tau \cdot x_i} \le p \cdot \omega_i \quad \rightarrow \quad u_i'(x_i) = \lambda_i \; (p + \tau)$.
+	\item Set $\tau^{*}$ so that the consumer's FOC yields the optimal allocation: $u_i'(x_{i}') = \lambda_i \; (p + \tau^{*})$.
+\end{itemize}
+\pause
+
+\textbf{Quantity instrument:} ``cap and trade''.
+\begin{itemize}
+	\item Cap total oil consumption to $\Omega' = x_{i}' + x_{-i}' < \Omega$.
+	\item Assign each consumer an initial endowment such that $\omega_i = x_i'$, then let them trade.
+\end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{Which Policy Instrument is Better?}
+
+Under \textbf{full information}:
+\begin{itemize}
+    \item Government observes utility function $u_i(x_i, x_{-i})$, can retrieve optimal allocation $\{x_i'\}$.
+    \item \textbf{Equivalence result:} $\{x_{i}'\}$ can be implemented by either quantity controls or taxes.
+\end{itemize}
+\medskip
+\pause
+In reality, government \textbf{does not observe} $u_i(x_i, x_{-i})$. Quantity controls and taxes \textbf{no longer} equivalent:
+\begin{itemize}
+	\item Quantity controls: certain total consumption, uncertain marginal utility.
+	\item Pigouvian taxes: certain marginal utility, uncertain total consumption.
+\end{itemize}
+\medskip
+\pause
+\begin{block}{}
+	\begin{center}
+		%Tax and quantity controls are \textbf{no longer equivalent: 
+		Weitzman (1974), ``Prices v. Quantities'' studies the tradeoffs of policy instruments
+	\end{center}
+\end{block}
+\end{frame}
+
+%------------------------------------------------
+
+\begin{frame}{A Simplified Version of Weitzman (1974)}
+
+In reality, government \textbf{does not observe} $u_i(x_i, x_{-i})$.\footnote{For simplicity, consider $\alpha_i=1 \quad \forall i$.}
+
+\begin{itemize}
+	\item The \textbf{Marginal Benefit (MB)} of $i$ consuming an additional unit of oil is 
+	$
+	\quad
+	MB(x_i) = 
+	\frac{\partial u_i (x_i, x_{-i})}{\partial x_i}
+	$
+	\item The \textbf{Marginal Damage (MD)} of $i$ consuming an additional unit of oil is:
+	$
+	\quad
+	MD(x_i) = 
+	\frac{\partial u_{-i} (x_i, x_{-i})}{\partial x_i}
+	$
+\end{itemize}
+\medskip \pause
+Assume a linear approximation around $x_{i} > 0$:
+\begin{align*}
+MB(x_i) &= a + b \; x_i \quad \rightarrow \quad MB'(x_i) = b \\
+MD(x_i) &= c + d \; x_i \quad \rightarrow \quad MD'(x_i) = d
+\end{align*}
+\vspace{-0.7cm}
+\begin{block}{}
+	\begin{center}
+		Marginal benefits and damages are easier to approximate than utility functions.
+	\end{center}
+\end{block}
+
+\end{frame}
+
+%------------------------------------------------
+
+\begin{frame}{Weitzman Result: Slope Comparison}
+
+\textbf{Main Result} Relative performance of policy instruments depends on the slopes of MB and MD:
+\[
+MB'(x_i) = b, \quad MD'(x_i) = d
+\]
+\medskip
+\textbf{Decision Rule}
+\begin{itemize}
+    \item Relatively small externalities ($b > d$) %(MB steeper than MD)
+    $
+	\quad \rightarrow \quad
+    \text{Fixing total consumption not priority}
+	\quad \rightarrow \quad
+    \text{Tax}
+    $ \pause
+    \item Relatively large externalities ($d > b$) %(MD steeper than MB)
+    $
+	\quad \rightarrow \quad
+    \text{Fixing total consumption is priority}
+	\quad \rightarrow \quad
+    \text{Cap}
+    $
+\end{itemize}
+\medskip \pause
+
+\begin{block}{}
+		%\textbf{Intuition:}
+		The \textbf{steeper} curve should guide the policy tool choice.
+\end{block}
+
+\end{frame}
+
+\begin{frame}{Which Policy Tool is More Popular?}
+	
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.7\textwidth, trim=0.0cm 0.0cm 0.0cm 0.5cm, clip]{0_introduction/carbon-tax-trading-coverage.png}
+	\end{figure}
+
+\end{frame}
+
+\begin{frame}{Are We Implementing These Policies?}
+	
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.7\textwidth, trim=0.0cm 0.0cm 0.0cm 0.5cm, clip]{0_introduction/carbon-tax-trading-coverage-2.png}
+	\end{figure}
+
+\end{frame}
+
+%------------------------------------------------
+
+\section{Clean Tech}
+
+%------------------------------------------------
+
+\begin{frame}{A New Hope}
+	\begin{center}
+		Market \textbf{failure:} \quad mitigation is undersupplied \quad $\Longleftrightarrow$ \quad carbon dioxide is oversupplied.
+	\end{center}
+	How can we reach Pareto-optimal allocation?
+	\begin{itemize}
+		\item Gobal regulation: introduce pigouvian taxes or quantity cap and trade schemes. 
+		\begin{itemize}
+			\item Challenge: lack of a global authority.
+			\item Regulation is itself a public good, counties want to free-ride each other.
+		\end{itemize}
+		\pause
+		\item Technology: make emission reduction \textbf{profitable}.
+	\end{itemize}
+\end{frame}
+
+\begin{frame}{}
+	
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.4\textwidth, trim=0.0cm 0.0cm 0.0cm 0.5cm, clip]{0_introduction/The price of electricity from new power plants (2009 to 2024).png}
+	\end{figure}
+
+\end{frame}
+
+\begin{frame}{}
+	
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.55\textwidth, trim=0.0cm 5.0cm 0.0cm 0.5cm, clip]{0_introduction/solar-pv-prices-vs-cumulative-capacity.png}
+	\end{figure}
+
+\end{frame}
+
+\section{Conclusion}
+
+\begin{frame}{Concluding Remarks}
+	\begin{itemize}
+		\item Markets often fail to deliver efficient allocations, specially when public goods are involved.
+		\item Market failures require government interventions to achieve efficient allocations.
+		\begin{itemize}
+			\item Pigouvian taxes, for ``mild'' externalities.
+			\item Quantity cap and trade schemes, for ``accute'' externalities.
+		\end{itemize}
+		\item So far, we are failing to globally implement these policies.
+		\item In contrast, technological advances are doing most of the heavylifting.
+	\end{itemize}
+
+\begin{block}{}
+	In this course will learn about the most polluting sectors.
+\end{block}
+
+\end{frame}
+
+\begin{frame}{}
+	
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.55\textwidth, trim=0.0cm 2.0cm 0.0cm 0.cm, clip]{0_introduction/emissions-by-sector-pie-charts.png}
+	\end{figure}
+
+\end{frame}
+
+\begin{frame}{Global Greenhouse Gas Emissions by Sector and End Use, 2021}
+	\only<1>{
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.65\textwidth, trim=0.0cm 1.cm 0.0cm 3.cm, clip]{0_introduction/emissions_by_sector_1.png}
+	\end{figure}}
+	\only<2>{
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.65\textwidth, trim=0.0cm 1.cm 0.0cm 3.cm, clip]{0_introduction/emissions_by_sector_2.png}
+	\end{figure}}
+	\only<3>{
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.65\textwidth, trim=0.0cm 1.cm 0.0cm 3.cm, clip]{0_introduction/emissions_by_sector_3.png}
+	\end{figure}}
+	\only<4>{
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.65\textwidth, trim=0.0cm 1.cm 0.0cm 3.cm, clip]{0_introduction/emissions_by_sector_4.png}
+	\end{figure}}
+	\only<5>{
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.65\textwidth, trim=0.0cm 1.cm 0.0cm 3.cm, clip]{0_introduction/emissions_by_sector_5.png}
+	\end{figure}}
+	\only<6>{
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.65\textwidth, trim=0.0cm 1.cm 0.0cm 3.cm, clip]{0_introduction/emissions_by_sector_6.png}
+	\end{figure}}
+	\only<7>{
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.65\textwidth, trim=0.0cm 1.cm 0.0cm 3.cm, clip]{0_introduction/emissions_by_sector_7.png}
+	\end{figure}}
+\end{frame}
+
+\begin{frame}{Remember, Task for This Week}
+
+	\begin{itemize}
+		\item Organize in groups of 2-3 people.
+		\item Take a look ath the paper list in the syllabus.
+		\item Record your group and your topic preferences in \href{https://docs.google.com/spreadsheets/d/1Obn_R6rkEbaiIr5zP0qdhMvYEag8tEUtWpikRcxtN7g/edit?usp=sharing}{this link}. \pause
+		\item Deadline for registering: March 11th.
+		\item First student presentations: March 18th-19th.
+	\end{itemize}
+\end{frame}
+
+\end{document}
+

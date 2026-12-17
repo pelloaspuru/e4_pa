@@ -1,0 +1,1475 @@
+\documentclass[9pt,aspectratio=169]{beamer}
+
+% --- Theme ---
+\usetheme{Singapore}
+\setbeamertemplate{navigation symbols}{}   % no icons
+\setbeamertemplate{mini frames}{}          % no dots in headline
+\setbeamercovered{transparent}
+
+% --- Grayscale colors ---
+\definecolor{PelloGrayDark}{RGB}{60,60,60}
+\definecolor{PelloGray}{RGB}{120,120,120}
+\definecolor{PelloGrayLight}{RGB}{235,235,235}
+\definecolor{PelloGrayUltraLight}{RGB}{248,248,248}
+
+\usecolortheme[named=PelloGrayDark]{structure}
+
+% --- Blocks ---
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamercolor{block title}{fg=white,bg=PelloGrayDark}
+\setbeamercolor{block body}{fg=black,bg=PelloGrayLight}
+\setbeamercolor{block title example}{fg=white,bg=PelloGrayDark}
+\setbeamercolor{block body example}{fg=black,bg=PelloGrayLight}
+\setbeamercolor{section in head/foot}{fg=PelloGray,bg=PelloGrayLight}
+\setbeamercolor{subsection in head/foot}{fg=PelloGray,bg=PelloGrayLight}
+\setbeamercolor{frametitle}{fg=black}
+
+% --- Itemize bullets (optional; keep if you like the style) ---
+\setbeamertemplate{itemize item}{\raisebox{0.2em}{\scalebox{.6}{$\bullet$}}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.2em}{\scalebox{1}{$-$}}}
+
+% --- Footer: frame numbers ---
+\makeatletter
+\setbeamertemplate{footline}{%
+  \hfill\usebeamerfont{footline}\insertframenumber/\inserttotalframenumber\hspace{1em}\vspace{2pt}
+}
+\makeatother
+
+% --- Minimal packages (add more only when needed) ---
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\graphicspath{{C:/Users/Aspuru Pello/Desktop/2025_EEEE_PA}}
+%\graphicspath{{/Users/pelloaspuru/Desktop/2025_EEEE_PA}}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{makecell} % for jumping lines within cells in tables.
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{comment}
+\linespread{1.7}   % 1.0 = normal, 1.2–1.5 common
+
+% --- Meta ---
+\title{Empirical Methods for Energy and Environmental Economics}
+\subtitle{Topic 3: The Transportation Sector}
+\author{Pello Aspuru}
+%\institute{University of Vienna}
+\date{Spring Term, 2025/26}
+
+% --- Title page spacing + bottom-left author/date ---
+\setbeamertemplate{title page}{
+  \vspace{8em}
+  \begin{center}
+	{\usebeamerfont{title}\inserttitle\par}
+  	\vspace{1.5em} % <-- increase title–subtitle gap
+  {\usebeamerfont{subtitle}\insertsubtitle\par}
+  \end{center}
+  \vspace{4em}
+  \begin{flushleft}
+    {\usebeamerfont{author}\insertauthor\par}
+    {\usebeamerfont{date}\insertdate}
+  \end{flushleft}
+}
+
+\begin{document}
+
+% Title slide without headline/footer
+{
+  \setbeamertemplate{headline}{}
+  \setbeamertemplate{footline}{}
+  \begin{frame}
+    \titlepage
+  \end{frame}
+}
+
+\section{Intro}
+
+\begin{frame}{Global Greenhouse Gas Emissions by Sector and End Use, 2021}
+	\only<1>{
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.65\textwidth, trim=0.0cm 1.cm 0.0cm 3.cm, clip]{0_introduction/emissions_by_sector_1.png}
+	\end{figure}}
+	\only<2>{
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.65\textwidth, trim=0.0cm 1.cm 0.0cm 3.cm, clip]{0_introduction/emissions_by_sector_2.png}
+	\end{figure}}
+	\only<3>{
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.65\textwidth, trim=0.0cm 1.cm 0.0cm 3.cm, clip]{0_introduction/emissions_by_sector_3.png}
+	\end{figure}}
+\end{frame}
+
+\begin{frame}{Product Characteristics in the Transportation Sector}
+  \vspace{-5mm}
+  \begin{block}{}
+    \begin{center}
+     Transportation sector offers two main products: services and vehicles. 
+  \end{center}
+  \end{block}
+  \vspace{5mm}
+  \pause
+    Product type: Homogeneous or differentiated good?
+      \begin{itemize}
+        \item (Im)perfect substitutibility?
+      \end{itemize} \pause
+    Choice type: Discrete or continuous choice? \pause \\
+    Time horizon: Short-lived or long-lived decision?
+      \begin{itemize}
+        \item Sunk costs? Option value?
+      \end{itemize} 
+\end{frame}
+
+\begin{frame}{Product Characteristics - Summary Table}
+  \begin{table}
+    \centering
+    \resizebox{!}{!}{%
+      \begin{tabular}{ccc}
+        \textbf{} & \textbf{Mode Choice} & \textbf{Vehicle Purchase} \\
+        \hline
+        Product Type & Differentiated & Differentiated \\
+        Choice Type & Discrete & Discrete \\
+        Time Horizon & Short-lived & Long-lived \\
+        %Row 4, Col 1 & Row 4, Col 2 & Row 4, Col 3 \\
+        \hline
+      \end{tabular}%
+    }
+    %\caption{Your caption here}
+  \end{table}
+\end{frame}
+
+\section{Market Failures}
+
+\begin{frame}{Market Failures}
+  The transportation sector features a lot of market failures:
+  \begin{itemize}
+    \item Externalities.
+    \begin{itemize}
+      \item Environmental
+      \item Congestion
+      \item Noise 
+      \item Safety
+  \end{itemize}
+    \item Behavioural biases and internalities:
+    \begin{itemize}
+      \item The fuel efficiency gap.
+      \item Experience goods.
+    \end{itemize}
+    \item Complementarity and coordination failures.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Modes of Transportation and Externalities}
+    \begin{table}[h]
+    \centering
+    \resizebox{0.6\textwidth}{!}{%
+    \begin{tabular}{ccccc}
+    \textbf{Mode} & \textbf{Local Pollution} & \textbf{Global Pollution} & \textbf{Congestion} & \textbf{Noise} \\
+    \hline
+    Walk                & None & None      & None      & None      \\
+    Bicycle             & None & None      & None      & None      \\ \pause
+    Metro/Train         & None & Low       & Low       & Low       \\
+    Tram/BRT            & None & Low       & Low       & Low       \\
+    Bus                 & High & Low       & High      & High      \\ \pause
+    Motorbike           & High & High      & Low       & Very High \\
+    ICE\footnote{ICE: Internal Combustion Engine} car -- Gasoline & High & Very High & Very High & High      \\
+    ICE car -- Diesel    & Very High & High & Very High & High \\ \pause
+    BEV\footnote{Battery Electric Vehicle}                       & Low  & Low       & Very High & Low       \\
+    \hline
+    \end{tabular}%
+    }
+    \label{tab:transport_externalities}
+  \end{table}
+  \pause
+  \vspace{2mm}
+  \begin{itemize}
+    \item[$\rightarrow$] How to internalize these externalities?  
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Car Size and Safety}
+  \begin{center}
+    In the event of an accident, larger and heavier cars are safer for its occupants.
+  \end{center} \medskip \pause
+  \begin{columns}[T] % [T] aligns columns at the top
+    \begin{column}{0.65\textwidth}
+      % --- Left column content ---
+       \textbf{Negative externality}: bigger cars are more dangerous for other road users (e.g. occupants of opposite car, pedestrians).
+      \pause
+      \medskip
+      \medskip
+      \begin{block}{Vehicle Size Arms Race}
+        Individuals choose larger vehicles to increase their own safety, which exacerabates the safety risks for all road users, in turn incentivising them to also purchase larger vehicles.
+      \end{block}
+    \end{column}
+
+    %\hfill % optional horizontal spacing between columns
+
+    \begin{column}{0.3\textwidth}
+      % --- Right column content ---
+      \begin{figure}
+        \centering
+        \includegraphics[width=0.7\textwidth, trim=0.0cm 0.5cm 0.0cm 0.5cm, clip]{3_transportation/mini_car_evolution_2.png}
+        %\caption{Your caption here.}
+      \end{figure}
+    \end{column}
+
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The Fuel Efficiency Gap}
+\begin{block}{}
+    \begin{center}
+      The persistent underinvestment in energy-efficient technologies despite their cost-effectiveness.
+    \end{center}
+\end{block}
+Two cars $A$, $B$: Car $A$ is more fuel efficient $\textcolor{blue}{e_A} < \textcolor{blue}{e_B}$...\footnote{Fuel efficiency measured in fuel liters, per Km}
+but also more expensive $\textcolor{red}{p_A} > \textcolor{red}{p_B}$. \\
+\pause
+In year $t$, $d_t$ is distance driven, $c_t$ fuel cost. $\beta$ discount factor, and $T$ car lifetime. \pause
+\vspace{2mm}
+\[
+\textcolor{red}{p_A} \quad + \quad E \left(\sum_{t=1}^T \beta^{t-1} \cdot c_t \cdot \textcolor{blue}{e_A}  \cdot d_t^A\right) 
+\quad < \quad
+\textcolor{red}{p_B} \quad + \quad E \left(\sum_{t=1}^T \beta^{t-1} \cdot c_t \cdot \textcolor{blue}{e_B}  \cdot d_t^B\right)
+\pause
+\quad \rightarrow \quad \text{Buy Car B. Why?}
+\] \pause
+\vspace{-6mm}
+\begin{itemize}
+        \item Myopic discounting of future savings.
+        \item Imperfect information \& search costs.
+        %\item Principal--agent problems (e.g.\ landlord--tenant)
+        \item Liquidity constraints
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Experience Goods in Transportation}
+  \begin{block}{}
+    \begin{center}
+      A good whose quality can only be assessed \emph{after} consumption — not before purchase.
+    \end{center}
+  \end{block}
+  Information assymetry:
+  \begin{itemize}
+    \item The provider knows the quality of the transportation mode.
+    \item The consumer does not know it before experiencing it, realized afterwards.
+  \end{itemize}
+  Examples:
+  \begin{itemize}
+    \item Local initially oppose building a metro line, once they experience it want more.
+    \item Consumers reluctant to buy a BEV, once they do, they are more likely to recommend it to others.
+  \end{itemize} \pause
+  Adoption of experience goods is challenging, specially when they involve a \textbf{large sunk cost}.
+\end{frame}
+
+\begin{frame}{Complementary Goods and Coordination Failures}
+  Private transportation modes require \textbf{complementary} infrastructure goods.
+  \vspace{2mm}
+  \begin{table}
+    \centering
+    \small
+    \begin{tabular}{cccc}
+      \toprule
+      \textbf{Good} & \textbf{Example} & \textbf{Good type} & \textbf{Provider} \\
+      \midrule
+      Private vehicle & BEV, bicicle & Private good    & Private sector \\
+      Infrastructure       & Charging stations, biking lines & Public / club good & Public sector  \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \vspace{3mm} \pause
+  Market failures:
+  \begin{itemize}
+    \item Chicken and egg problem: vehicle demand depends on infrastructure availability, and vice versa.
+    \item Free-riding problem: One provider builds infrastructure but users from other brands also benefit.
+    \item Compatibility problem. Infrastructure is duplicated.
+  \end{itemize}
+\end{frame}
+
+\section{Policies}
+
+\begin{frame}{Transportation Policies}
+
+    \begin{block}{}
+      \begin{center}
+        How to address negative externalities? internalities? coordination failures?
+      \end{center}
+    \end{block}
+    \pause
+    \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+        \begin{center}
+        Supply side
+        \end{center}
+        \begin{itemize}
+          \item Infraestructure development.
+          \begin{itemize}
+            \item Build Public transport.
+            \item \textbf{Mandate Compatibility}: e.g. BEV charging.
+          \end{itemize}
+          \item Vehicle standards.
+          \begin{itemize}
+            \item Fuel efficiency
+            \item \textbf{Emissions}
+          \end{itemize} 
+          \item ICE Phaseout mandates.
+        \end{itemize}
+    \end{column} \pause
+    \begin{column}{0.5\textwidth}
+        \begin{center}
+        Demand side
+        \end{center}
+        \begin{itemize}
+          \item \textbf{Driving restrictions.}
+          \item \textbf{Congestion pricing.}
+          \item Subsidies/Tax credits.
+        \end{itemize}
+    \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Instructions to Read Almagro et al.\ 2024}
+  \footnotesize
+  \begin{block}{}
+    \begin{center}
+      Optimal combination of tolls, public transport prices, and frequencies in Chicago.
+    \end{center}
+  \end{block}
+  \textbf{What to emphasize:}
+  \begin{itemize}
+    \item Section 2: Background and Data
+    \begin{itemize}
+      \item 2.2: Data Description
+      \item 2.3: Summary statistics and descriptive results
+    \end{itemize}
+    \item Section 3: Model
+    \begin{itemize}
+      \item 3.2: The Social Planner's Problem
+      \item 3.3.1: Demand
+      \item 3.4: Costs and environmental externalities
+    \end{itemize}
+    \item Section 4: Estimation and Computation
+    \begin{itemize}
+      \item Table 1: Demand estimation results
+    \end{itemize}
+    \item Section 5: Optimal Policy Design
+  \end{itemize}
+  %\textbf{What to skim:}
+  %\begin{itemize}
+  %  \item Section 3.1: Setup and equilibrium definition
+  %\end{itemize}
+\end{frame}
+
+\begin{frame}{Instructions to Read Li 2023}
+  \footnotesize
+  \begin{block}{}
+    \begin{center}
+      Tradeoffs of compulsory charging station compatibility in the U.S..
+    \end{center}
+  \end{block}
+  What to emphasize:
+  \begin{itemize}
+    \item Section 2: The U.S. Electric Vehicle Industry.
+    \begin{itemize}
+      \item Section 2.2: Charging standards and compatibility policy, Figure 2
+    \end{itemize}
+    \item Section 3: Data and Descriptive Evidence.
+    \begin{itemize}
+      \item Section 3.2: Descriptive Evidence of the Impact of Subsidies.
+    \end{itemize}
+    \item Section 4: Model.
+    \begin{itemize}
+      \item Section 4.1: Consumer Demand.
+      \item Section 4.2: Car Manufacturer Investment.
+    \end{itemize}
+    \item Section 6: Compatible Charging Standards, Table 6.
+  \end{itemize}
+  What to skim through:
+  \begin{itemize}
+    \item Section 5.1: Zero Market Shares.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Instructions to Read Durrmeyer, Martinez 2024}
+  \footnotesize
+  \begin{block}{}
+    \begin{center}
+      Assessing welfare implications of driving restrictions and congestion pricing in Paris.
+    \end{center}
+  \end{block}
+  What to emphasize:
+  \begin{itemize}
+    \item Transportation mode demand estimation:
+    \begin{itemize}
+      \item Section 2.1: Transportation mode choice model. How does it differ from baseline nested logit?
+      \item Section 3.2: Functional mode assumptions, identification, and estimation.
+    \end{itemize}
+    \item Subsection 3.1: Overview of the data.
+    \item Subsection 3.4: Estimation results.
+    \item Subsection 4.3: Summary statistics and estimation results: Figure 1.
+    \item Subsection 5.3: Comparisson of simple instruments across policy levels: Figures 3, 4, and 5.
+    \item Subsection 5.5: Distributional effects: Table 16, Figure 9.
+  \end{itemize}
+  What to skim through:
+  \begin{itemize}
+    \item Section 2.3: equilibrium of the mode.
+    \item Section 5.4: Measuring the efficiency of simple instruments.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Instructions to Read Ale-Chilet et. al. 2026}
+  \begin{block}{}
+    \begin{center}
+      How oligopolistic car manufacturers collude to undermine the effectiveness of emissions standards.
+    \end{center}
+  \end{block}
+  What to emphasize:
+  \begin{itemize}
+    \item Section 4: Empirical context. Figure 1, Figure 3.
+    \item Section 5: Estimation.
+    \begin{itemize}
+      \item Section 5.1: Demand.
+      \item Section 5.2: Supply.
+    \end{itemize}
+    \item Section 7: Welfare and policy implictions.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Tools for Policy Evaluation}
+  Analysing transportation policies entails questions such as:
+  \begin{itemize}
+    \item How many people will switch to driving if public transport price increases?
+    \item Will a new metro line replace biking commutes or driving commutes?
+    \item How will drivers react to a congestion charge?
+  \end{itemize} \pause
+  Evidence-based answers to the previous questions require:
+  \begin{enumerate}
+    \item  Accurate estimation of consumer \textbf{demand for transportation modes}.
+    \item Accounting for \textbf{equilibrium effects}: congestion, network density etc.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Modelling Transportation Demand I}
+  Model modes of transportation demand accurately, taking into account the following features:
+  \begin{itemize}
+    \item A \textbf{discrete} choice among finite alternatives (e.g. drive, bike, public transport, etc.)
+    \item Modes are a \textbf{differentiated} product in several dimensions:
+    \begin{enumerate}
+      \item[$\rightarrow$] Price, commuting time, and other characteristics (e.g. comfort, safety, etc.)
+    \end{enumerate}
+    \item The choice is \textbf{short-lived}, can be re-evaluated.
+    \begin{itemize}
+      \item[$\star$] Debatable for vehicle purchase decisions, which are long-lived and involve significant investment.
+    \end{itemize}
+  \end{itemize}
+  
+  %Ultimate purpose: find own price and cross price elasticities of demand for transportation modes.
+\end{frame}
+
+\begin{frame}{Basic Setup}
+  \begin{itemize}
+    \item An individual $n$ gets to choose a transporation mode $i \in C_n$, which yields a utility $U_{ni}$. 
+    \item Vector $x_{ni}$ represents mode $i$'s $K$ characteristics (e.g. price, commuting time, etc.).
+    \item Estimate the \textbf{probability} that individual $n$ chooses
+        alternative $i$ from choice set $C_n$:
+        \[
+          P_{ni} \quad = \quad \Pr\bigl(U_{ni} > U_{nj},\; \forall j \neq i\bigr) \quad \in \quad [0,1]
+        \]
+  \end{itemize}
+  Four tools:
+  \begin{itemize}
+    \item Multinomial Logit (MNL)
+    \item Nested Logit
+    \item Random Coefficients
+    \item BLP
+  \end{itemize}
+\end{frame}
+
+\section{Multinomial Logit}
+
+\begin{frame}{Random Utility Framework}
+  The utility function features two elements:
+        \(
+          \quad U_{ni} = V_{ni} + \varepsilon_{ni}
+        \) 
+  \vspace{-1mm} \pause
+  \begin{itemize}
+    \item $V_{ni}$ — The systematic, observed utility, which depends on $x_{ni}$ the characteristics of alternative $i$. Usually features a linear specification:
+      \[
+      V_{ni} = \boldsymbol{\beta}^\top \mathbf{x}_{ni}
+      = \beta_1 x_{ni1} + \beta_2 x_{ni2} + \cdots + \beta_K x_{niK}
+      \] \pause
+  \item $\varepsilon_{ni}$ — The unobserved, \textbf{random} utility draw, representing unobserved attributes, taste variation, measurement error.
+  \end{itemize} \pause
+  \textbf{Utility Maximisation:} Individual $n$ chooses alternative $i$ if and only if:
+        \[
+          U_{ni} \geq U_{nj} \quad \forall\, j \in C_n
+        \]
+\end{frame}
+
+\begin{frame}{Deriving the Multinomial Logit}
+  $P_{ni}$ is the probability that commuter $n$ chooses mode $i$, can be represented as:
+  \begin{align*}
+          P_{ni} = \Pr(U_{ni} > U_{nj},\, \forall j \neq i) 
+                 = \Pr(V_{ni} + \varepsilon_{ni} > V_{nj} + \varepsilon_{nj},\, \forall j \neq i)
+                 = \Pr(\varepsilon_{nj} - \varepsilon_{ni} < V_{ni} - V_{nj},\, \forall j \neq i)
+  \end{align*} \pause
+  Assume that random shocks are independly drawn from an identical distribution (iid): $\varepsilon_{ni} \sim \varepsilon$, then:
+  \begin{align*}
+      P_{ni} = \Pr(\varepsilon_{nj} - \varepsilon_{ni} < V_{ni} - V_{nj},\, \forall j \neq i) 
+      = \int_{-\infty}^{+\infty} \prod_{j \neq i}
+         F(\varepsilon + V_{ni} - V_{nj})\, f(\varepsilon)\, d\varepsilon
+  \end{align*} \pause
+  Assume next that $\varepsilon$ follows an extreme-value type 1 distribution (EVT1), then:
+  \begin{align*}
+  P_{ni} = \int_{-\infty}^{+\infty} \prod_{j \neq i}
+                    F(\varepsilon + V_{ni} - V_{nj})\, f(\varepsilon)\, d\varepsilon
+         = \frac{e^{V_{ni}}}{\sum_{j} e^{V_{nj}}}
+  \end{align*}
+\end{frame}
+
+
+\begin{frame}{Independence of Irrelevant Alternatives (IIA)}
+    \textbf{Definition.} For any two alternatives $i, j$ in choice set $C_n$, the ratio of their choice probabilities depends \emph{only} on the attributes of $i$ and $j$:
+    \vspace{2mm}
+    \begin{equation*}
+        \frac{P_{ni}}{P_{nj}} = \frac{e^{V_{ni}} / \sum_k e^{V_{nk}}}{e^{V_{nj}} / \sum_k e^{V_{nk}}} = \frac{e^{V_{ni}}}{e^{V_{nj}}} = e^{V_{ni} - V_{nj}}
+    \end{equation*}
+    \vspace{1mm}
+    \pause
+    The ratio is \textbf{independent} of:
+    \begin{itemize}
+        \item the existence of any other alternative $k \in C_n$
+        \item the attributes of any other alternative $k \in C_n$
+    \end{itemize}
+    \vspace{2mm}
+    \pause
+    Hence the name: \emph{irrelevant} alternatives don't affect the relative odds between $i$ and $j$. \\
+    \pause
+    \begin{itemize}
+      \item[$\rightarrow$] This feature will become a \textbf{major limitation} of Multinomial Logit for transportation policymaking.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Estimating the Multinomial Logit - Understanding the Data}
+
+  \begin{columns}
+  \begin{column}{0.2\textwidth}
+    \footnotesize
+    \onslide<1->{
+    \begin{table}
+      \centering
+      \begin{tabular}{cc}
+        \toprule
+        \textbf{ID $n$} & \textbf{Mode $i$} \\
+        \midrule
+        001 & Bike \\
+        002 & Car \\
+        003 & Car \\
+        004 & Car \\
+        ... & ... \\
+        \bottomrule
+      \end{tabular}
+    \end{table}}
+  \end{column}
+  \begin{column}{0.3\textwidth}
+    \footnotesize
+    \onslide<2->{
+    \begin{table}
+      \centering
+      \begin{tabular}{ccc}
+        \toprule
+        \textbf{ID $n$} & \textbf{Mode $i$} & \textbf{Choice $y_{ni}$} \\
+        \midrule
+        001 & Car  & 0 \\
+        001 & Bike & 1 \\
+        002 & Car  & 1 \\
+        002 & Bike & 0 \\
+        003 & Car  & 1 \\
+        003 & Bike & 0 \\
+        004 & Car  & 1 \\
+        004 & Bike & 0 \\
+        ... & ...  & ... \\
+        \bottomrule
+      \end{tabular}
+    \end{table}}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+    \footnotesize
+    \onslide<3->{
+    \begin{table}
+      \centering
+      \begin{tabular}{ccccc}
+        \toprule
+        \textbf{ID $n$} & \textbf{Mode $i$} & \textbf{Choice $y_{ni}$} & \textbf{Price $x_{ni1}$} & \textbf{Time $x_{ni2}$} \\
+        \midrule
+        001 & Car  & 0 & 15.00 & 30 \\
+        001 & Bike & 1 & 5.00  & 45 \\
+        002 & Car  & 1 & 12.00 & 25 \\
+        002 & Bike & 0 & 4.50  & 50 \\
+        003 & Car  & 1 & 18.00 & 35 \\
+        003 & Bike & 0 & 6.00  & 40 \\
+        004 & Car  & 1 & 10.00 & 20 \\
+        004 & Bike & 0 & 3.50  & 55 \\
+        ...  & ... & ... & ... & ... \\
+        \bottomrule
+      \end{tabular}
+    \end{table}}
+  \end{column}
+\end{columns}
+
+\end{frame} 
+
+\begin{frame}{Estimating the Multinomial Logit - Maximum Likelihood}
+
+ % \begin{block}{}
+ %   \begin{center}
+ %     Objective: get parameter estimates of systematic utility: $\boldsymbol{\beta}$
+ %   \end{center}
+ % \end{block}
+  \begin{enumerate}
+    \item Take a guess $\boldsymbol{\beta}'$.
+    \item For individual $n$, compute the systematic utility, for all $i$ transport modes: $V_{ni} (\boldsymbol{\beta}') = \boldsymbol{\beta}'^{\top} x_{ni} $. \pause
+    \item Use the systematic utilities to obtain estimated probabilities $P_{ni}(\boldsymbol{\beta}') = \frac{e^{V_{ni}}}{\sum_j e^{V_{nj}}}$.
+    \item Loss function $l_{ni}(\boldsymbol{\beta}')$ compares $P_{ni}(\boldsymbol{\beta}')$ with actual choices $y_{ni}$:
+    \(
+    l_{ni}(\boldsymbol{\beta}') = y_{ni} \cdot  ln(P_{ni}(\boldsymbol{\beta}'))
+    \)
+    \pause
+    %\vspace{-1mm}
+    \begin{itemize}
+      \item If predicted probability matches actual behaviour: $P_{ni}(\boldsymbol{\beta}') \approx 1 \quad \rightarrow \quad y_{ni} = 1 \quad \rightarrow \quad l_{ni}(\boldsymbol{\beta}') \approx 0$
+      \item If model fails to match: $P_{ni}(\boldsymbol{\beta}') \approx 0 \quad \rightarrow \quad y_{ni} = 1 \quad \rightarrow \quad l_{ni}(\boldsymbol{\beta}') < 0$ 
+    \end{itemize} \pause
+    \item Log-likelihood $\mathcal{L}(\boldsymbol{\beta}')$ function aggregates all loss functions across choices and individuals:
+    \[
+          \mathcal{L}(\boldsymbol{\beta}')
+          = \sum_{n=1}^{N} \sum_{i \in C} l_{ni}(\boldsymbol{\beta}') 
+        \]
+    \item[$\rightarrow$] Goal: find the $\boldsymbol{\beta}'$ that maximizes $\mathcal{L}(\boldsymbol{\beta}')$.
+  \end{enumerate}
+  \end{frame}
+
+\begin{frame}{Maximum Likelihood - Understanding the Data}
+    Take $\boldsymbol{\beta}' = [-0.03, -0.07]$ \\ 
+\vspace{2mm}
+\pause
+\begin{table}
+\scriptsize
+\centering
+\begin{tabular}{cccccccc}
+\toprule
+\textbf{ID $n$} & \textbf{Mode $i$} & \textbf{Choice $y_{ni}$} & \textbf{Price $x_{ni1}$} & \textbf{Time $x_{ni2}$} & \onslide<3->{\textbf{$V_{ni} (\boldsymbol{\beta}')$}} & \onslide<4->{\textbf{$P_{ni} (\boldsymbol{\beta}')$}} & \onslide<5->{\textbf{$l_{ni} (\boldsymbol{\beta}')$}} \\
+\midrule
+            001 & Car  & 0 & 15.00 & 30 & \onslide<3->{-2.55} & \onslide<4->{0.401} & \onslide<5->{0}       \\
+            001 & Bike & 1 & 5.00  & 45 & \onslide<3->{-3.30} & \onslide<4->{0.599} & \onslide<5->{-0.512}  \\
+            002 & Car  & 1 & 12.00 & 25 & \onslide<3->{-2.11} & \onslide<4->{0.624} & \onslide<5->{-0.472}  \\
+            002 & Bike & 0 & 4.50  & 50 & \onslide<3->{-3.64} & \onslide<4->{0.376} & \onslide<5->{0}       \\
+            003 & Car  & 1 & 18.00 & 35 & \onslide<3->{-2.99} & \onslide<4->{0.483} & \onslide<5->{-0.728}  \\
+            003 & Bike & 0 & 6.00  & 40 & \onslide<3->{-2.98} & \onslide<4->{0.517} & \onslide<5->{0}       \\
+            %004 & Car  & 1 & 10.00 & 20 & \onslide<3->{-1.70} & \onslide<4->{0.834} & \onslide<5->{-0.181}  \\
+            %004 & Bike & 0 & 3.50  & 55 & \onslide<3->{-3.95} & \onslide<4->{0.166} & \onslide<5->{0}       \\
+            ...  & ...  & ... & ... & ... & \onslide<3->{...} & \onslide<4->{...} & \onslide<5->{...}      \\
+\bottomrule
+\end{tabular}
+\end{table} 
+\vspace{2mm}
+\onslide<6->{
+\vspace{2mm}
+    The resulting log-likelihood is $\mathcal{L}(\boldsymbol{\beta}') = -0.512 -0.472 -0.728 ...$} 
+\end{frame}
+
+\begin{frame}{Policy Analyisis -- Introducing a New Transportation Mode}
+  \begin{block}{}
+    \begin{center}
+      Once $\boldsymbol{\beta}$ is estimated, use our model to introduce \textbf{walking} as a new mode.
+    \end{center}
+  \end{block}
+  \medskip
+  \pause
+  \begin{table}
+      \centering
+      \small
+      \begin{tabular}{cccccc}
+        \toprule
+        \textbf{ID $n$} & \textbf{Mode $i$} & \textbf{Choice $y_ni$} & \textbf{Price $x_{ni1}$} & \textbf{Time $x_{ni2}$}  & \textbf{$P_{ni}$} \\
+        \midrule
+        001 & Car  & 0 & 15.00 & 30 & 0.25 \\
+        001 & Bike & 1 & 5.00  & 45 & 0.75 \\
+        001 & Walk  & -- & 0 & 65 & -- \\
+        %001 & Walk  & 1 & 12.00 & 25 \\
+        %002 & Bike & 0 & 4.50  & 50 \\
+        %003 & Car  & 1 & 18.00 & 35 \\
+        %003 & Bike & 0 & 6.00  & 40 \\
+        %004 & Car  & 1 & 10.00 & 20 \\
+        %004 & Bike & 0 & 3.50  & 55 \\
+        %...  & ... & ... & ... & ... & ... \\
+        ...  & ... & ... & ... & ... & ... \\
+        \bottomrule
+      \end{tabular}
+    \end{table}
+    \medskip
+  \begin{enumerate}
+    \item Add the features of the new transport mode. \pause
+    \item Recompute choice probabilities of choosing each mode: $P_{ni}$.
+    \begin{itemize}
+      \item Car and bike choice probabilities shrink, to make ``room'' for the probability of walking $P_{n,i=walk}$.
+    \end{itemize}
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Recomputing Choice Probabilities}
+Before introducing walking as the new transport mode, \emph{relative odds} are: 
+\[P^{before}_{n,i=car}/P^{before}_{n,i=bike} \quad \quad P^{before}_{n,i=car} + P^{before}_{n,i=bike} = 1 \]
+\pause
+After introducing walking, with probability $P_{n,i=walk}$, original \emph{relative odds} should still hold: 
+\[
+P^{after}_{n,i=car}/P^{after}_{n,i=bike} = P^{before}_{n,i=car}/P^{before}_{n,i=bike} \quad \quad 
+P^{after}_{n,i=car} + P^{after}_{n,i=bike} + P_{n,i=walk} = 1
+\]
+\pause
+The remaining $1-P_{n,i=walk}$ is \textbf{proportionally} split among original alternatives:
+\begin{equation*}
+    P_{n,i=bike}^{\text{after}} = (1-P_{n,i=walk}) \cdot P_{n,i=bike}^{\text{before}} 
+    \quad \quad
+    P_{n,i=car}^{\text{after}} = (1-P_{n,i=walk}) \cdot P_{n,i=car}^{\text{before}} 
+\end{equation*}
+\vspace{-4mm}
+\pause
+\begin{block}{Proportional Substitution}
+    The property that adding/removing an alternative pulls share \emph{proportionally} from all others. \\
+    \textbf{The problem.} treats all existing alternatives as \emph{equally close substitutes} to the new one.
+\end{block}
+\end{frame}
+
+\begin{frame}{Proportional Substitution - Example}
+  \begin{itemize}
+    \item Once $\boldsymbol{\beta}$ is estimated, use our model to introduce \textbf{walking} as a new mode.
+    %\item Suppose we want to introduce another mode of transport: walking.
+    \onslide<2->{
+    \item You would expect that the new walking mode would (imperfectly) replace biking, not for driving.}
+    \onslide<3->{
+    \item Still, the introduction of "walking" \textbf{unrealistically} reduces the probability of driving.}
+  \end{itemize}
+  \begin{columns}
+    \begin{column}{0.3\textwidth}
+      \onslide<1->{
+      \begin{table}
+      \centering
+      \resizebox{\textwidth}{!}{%
+      \begin{tabular}{cccccc}
+        \toprule
+        \textbf{ID} & \textbf{Mode} & \textbf{Choice} & \textbf{Price} & \textbf{Time}  & \textbf{$P_{ni}$} \\
+        \midrule
+        001 & Car  & 0 & 15.00 & 30 & 0.25 \\
+        001 & Bike & 1 & 5.00  & 45 & 0.75 \\
+        001 & Walk  & -- & 0 & 65 & -- \\
+        %001 & Walk  & 1 & 12.00 & 25 \\
+        %002 & Bike & 0 & 4.50  & 50 \\
+        %003 & Car  & 1 & 18.00 & 35 \\
+        %003 & Bike & 0 & 6.00  & 40 \\
+        %004 & Car  & 1 & 10.00 & 20 \\
+        %004 & Bike & 0 & 3.50  & 55 \\
+        %...  & ... & ... & ... & ... & ... \\
+        ...  & ... & ... & ... & ... & ... \\
+        \bottomrule
+      \end{tabular}}
+    \end{table}}
+    \end{column}
+    \begin{column}{0.3\textwidth}
+      \onslide<2->{
+      \begin{table}
+      \centering
+      \resizebox{\textwidth}{!}{%
+      \begin{tabular}{cccccc}
+        \toprule
+        \textbf{ID} & \textbf{Mode} & \textbf{Choice} & \textbf{Price} & \textbf{Time}  & \textbf{$P_{ni}$} \\
+        \midrule
+        001 & Car  & 0 & 15.00 & 30 & 0.25 \\
+        001 & Bike & 1 & 5.00  & 45 & \textcolor{green}{0.50} \\
+        001 & Walk  & -- & 0 & 65 & \textcolor{orange}{0.25} \\
+        %002 & Bike & 0 & 4.50  & 50 \\
+        %003 & Car  & 1 & 18.00 & 35 \\
+        %003 & Bike & 0 & 6.00  & 40 \\
+        %004 & Car  & 1 & 10.00 & 20 \\
+        %004 & Bike & 0 & 3.50  & 55 \\
+        ...  & ... & ... & ... & ... & ... \\
+        \bottomrule
+      \end{tabular}}
+    \end{table}}
+    \end{column}
+    \begin{column}{0.3\textwidth}
+      \onslide<3->{
+      \begin{table}
+      \centering
+      \resizebox{\textwidth}{!}{%
+      \begin{tabular}{cccccc}
+        \toprule
+        \textbf{ID} & \textbf{Mode} & \textbf{Choice} & \textbf{Price} & \textbf{Time}  & \textbf{$P_{ni}$} \\
+        \midrule
+        001 & Car  & 0 & 15.00 & 30 & \textcolor{red}{0.19} \\
+        001 & Bike & 1 & 5.00  & 45 & 0.56 \\
+        001 & Walk  & -- & 0 & 65 & \textcolor{orange}{0.25} \\
+        %002 & Bike & 0 & 4.50  & 50 \\
+        %003 & Car  & 1 & 18.00 & 35 \\
+        %003 & Bike & 0 & 6.00  & 40 \\
+        %004 & Car  & 1 & 10.00 & 20 \\
+        %004 & Bike & 0 & 3.50  & 55 \\
+        ...  & ... & ... & ... & ... & ... \\
+        \bottomrule
+      \end{tabular}}
+    \end{table}}
+    \end{column}
+  \end{columns}
+  
+\end{frame}
+
+\section{Nested Logit}
+
+\begin{frame}{Nested Logit - Motivation}
+    \textbf{MNL weakness:} Proportional subsitution yields unrealistic substitution parameters. \\
+    %\vspace{3mm}
+    \pause
+    \textbf{Nested logit} limits proportional substitution to modes that share simmilar unobserved attributes:
+    \vspace{2mm}
+    \begin{itemize}
+      \item Finite number of $L$ nests, indexed by $\ell$.
+      \item Each nest $\ell$ gathers simmilar modes of transport, represented in subset $B_\ell$.
+    \end{itemize}
+    \vspace{3mm}
+    \pause
+    \textbf{Example:} Walking and biking share unobserved attributes: no fuel, active mobility, weather-exposed. % Driving is qualitatively different: motorized, sheltered, fast, requires license.
+    \begin{itemize}
+        \item $L=2$ nests
+        \item Nest $B_1$ (\emph{ICE}): \{Car\}
+        \item Nest $B_2$ (\emph{Non-ICE}): \{Bike, Walk\}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Nested Logit - Illustration}
+    \begin{center}
+    \begin{tikzpicture}[
+        level 1/.style={sibling distance=40mm, level distance=12mm},
+        level 2/.style={sibling distance=20mm, level distance=12mm},
+        every node/.style={draw, rounded corners, minimum width=18mm, minimum height=7mm, font=\small}
+    ]
+        \node {Choice}
+            child {node {ICE}
+                child {node {Car}}
+            }
+            child {node {Non-ICE}
+                child {node {Bike}}
+                child {node {Walk}}
+            };
+    \end{tikzpicture}
+    \end{center}
+    \vspace{3mm}
+    \pause
+    IIA holds \textbf{within} each nest, but not \textbf{across} nests. \\
+    \vspace{2mm}
+    \pause
+    $\rightarrow$ Adding \emph{Walk} pulls share primarily from \emph{Bike} (same nest), not from \emph{Car} (different nest).
+\end{frame}
+
+\begin{frame}{Random Utility Framework - Nested Logit}
+The utility function still features two elements:
+\(
+\quad U_{ni} = V_{ni} + \varepsilon_{ni}
+\) 
+\pause
+\begin{itemize}
+\item $V_{ni}$ — The systematic, observed utility, unchanged from MNL: 
+\[
+V_{ni} = \boldsymbol{\beta}^\top \mathbf{x}_{ni}
+= \beta_1 x_{ni1} + \beta_2 x_{ni2} + \cdots + \beta_K x_{niK}
+\] \pause 
+\vspace{-9mm}
+\item $\varepsilon_{ni}$ — The unobserved utility:
+\begin{itemize}
+  \item Multinomial logit: draws were all independent/uncorrelated.
+  \item Nested logit: draws within each nest $\ell$ are \textbf{correlated}.
+\end{itemize}
+\end{itemize}
+\vspace{2mm} \pause
+\begin{block}{Nesting parameter $\lambda_\ell \in (0,1]$}
+    $1-\lambda_\ell$ represents the correlation between all the  $\varepsilon_{ni}$, in the same nest $\ell$.
+\end{block}
+\end{frame}
+
+\begin{frame}{Nested Logit - From Utility to Choice Probability}
+    $P_{ni}$ The probability that individual $n$ chooses mode $i$ decomposes into two elements:
+    \vspace{-1mm}
+    \begin{equation*}
+        P_{ni} = P_{ni \mid B_\ell} \cdot P_{n B_\ell}
+    \end{equation*}
+    \vspace{-4mm}
+    \begin{itemize}
+      \item \textbf{Within-nest probability} (looks like standard logit):
+          \begin{equation*}
+              P_{ni \mid B_\ell} = \frac{e^{V_{ni} / \lambda_\ell}}{\sum_{j \in B_\ell} e^{V_{nj} / \lambda_\ell}}
+          \end{equation*} \vspace{-3mm} \pause
+      \item \textbf{Between-nest probability:}
+          \begin{equation*}
+              P_{n B_\ell} = \frac{\left(\sum_{j \in B_\ell} e^{V_{nj} / \lambda_\ell}\right)^{\lambda_\ell}}{\sum_{m} \left(\sum_{j \in B_m} e^{V_{nj} / \lambda_m}\right)^{\lambda_m}}
+          \end{equation*}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{The Nesting Parameter $\lambda_\ell$}
+  \[
+  P_{ni \mid B_\ell} = \frac{e^{V_{ni} / \lambda_\ell}}{\sum_{j \in B_\ell} e^{V_{nj} / \lambda_\ell}}
+  \quad \quad \quad
+  P_{n B_\ell} = \frac{\left(\sum_{j \in B_\ell} e^{V_{nj} / \lambda_\ell}\right)^{\lambda_\ell}}{\sum_{m} \left(\sum_{j \in B_m} e^{V_{nj} / \lambda_m}\right)^{\lambda_m}}
+  \]
+  \vspace{8mm}
+   % $\lambda_\ell \in (0, 1]$ measures the \textbf{degree of independence} of alternatives within nest $B_\ell$. \\
+    \vspace{0mm}
+    \pause
+    \begin{itemize}
+        \item $\lambda_\ell = 1$: alternatives in $B_\ell$ are \emph{independent} $\rightarrow$ collapses to standard MNL.
+        \vspace{2mm}
+        \pause
+        \item $\lambda_\ell \to 0$: alternatives in $B_\ell$ are \emph{perfect substitutes} (highly correlated unobserved utility).
+        \vspace{2mm}
+        \pause
+        \item $1 - \lambda_\ell$ measures within-nest correlation of unobserved utility.
+    \end{itemize}
+    \vspace{3mm}
+    \pause
+    % For our example, we'd expect $\lambda_{\text{Non-ICE}} < 1$ (Bike and Walk share unobservables), and $\lambda_{\text{ICE}} = 1$ trivially (singleton nest).
+\end{frame}
+
+\begin{frame}{Nested Logit - Substitution Pattern}
+    \textbf{Within-nest substitution} (Bike $\leftrightarrow$ Walk): \\
+    \vspace{1mm}
+    Governed by $\lambda_{\text{Non-ICE}}$. Lower $\lambda$ $\Rightarrow$ stronger substitution within the nest. \\
+    \vspace{4mm}
+    \pause
+    \textbf{Cross-nest substitution} (Car $\leftrightarrow$ Bike or Walk): \\
+    \vspace{1mm}
+    Goes through the between-nest probability $P_{n B_\ell}$ and is \emph{weaker} than within-nest substitution. \\
+    \vspace{4mm}
+    \pause
+    \textbf{Result.} Introducing Walk pulls share predominantly from Bike, leaving Car's probability nearly unchanged — matching intuition.
+\end{frame}
+
+\begin{frame}{Nested Logit - Revisiting the Example}
+    \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \begin{center}
+        \textbf{MNL prediction}
+        \begin{table}
+        \footnotesize
+        \centering
+        \resizebox{0.8\textwidth}{!}{%
+        \begin{tabular}{cccc}
+        \toprule
+        \textbf{Mode} & \textbf{Before} & \textbf{After} & \textbf{Change} \\
+        \midrule
+        Car  & 0.25 & \textcolor{red}{0.19} & $-0.06$ \\
+        Bike & 0.75 & 0.56 & $-0.19$ \\
+        Walk & --   & 0.25 & $+0.25$ \\
+        \bottomrule
+        \end{tabular}}
+        \end{table}
+        \vspace{2mm}
+        Car's share drops proportionally — \emph{unrealistic}.
+        \end{center}
+    \end{column}
+    \pause
+    \begin{column}{0.5\textwidth}
+        \begin{center}
+          \textbf{Nested Logit prediction}
+        \begin{table}
+        \footnotesize
+        \centering
+        \resizebox{0.8\textwidth}{!}{%
+        \begin{tabular}{cccc}
+        \toprule
+        \textbf{Mode} & \textbf{Before} & \textbf{After} & \textbf{Change} \\
+        \midrule
+        Car  & 0.25 & \textcolor{green}{0.24} & $-0.01$ \\
+        Bike & 0.75 & 0.51 & $-0.24$ \\
+        Walk & --   & 0.25 & $+0.25$ \\
+        \bottomrule
+        \end{tabular}}
+        \end{table}
+        \vspace{2mm}
+        Walk's share comes \emph{mostly from Bike}.
+        \end{center}
+    \end{column}
+    \end{columns}
+    \vspace{4mm}
+    \pause
+    \begin{center}
+        $\rightarrow$ Nested Logit captures the substitution pattern that IIA forced MNL to miss.
+    \end{center}
+\end{frame}
+
+\begin{frame}{Nested Logit - Caveats}
+    \begin{itemize}
+        \item \textbf{Nest structure must be specified} ex ante. Different nestings can give different results.
+        \vspace{2mm}
+        \pause
+        \item \textbf{IIA still holds within each nest.} If Bike and Walk themselves have differential substitutes (e.g., e-bikes), one nest is not enough.
+        \vspace{2mm}
+        \pause
+        \item \textbf{Only one level of correlation.} For richer patterns, use multi-level nested logit, cross-nested logit, or mixed logit.
+        \vspace{2mm}
+        \pause
+        %\item \textbf{Estimation.} Still has a closed-form likelihood (member of the GEV family), so estimation is tractable — unlike probit or mixed logit.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Taking Stock}
+  We discussed two models to estimate travel mode choice, with utility functions $U_{ni} = \beta^\top x_{ni} + \varepsilon_{ni}$
+  \begin{itemize}
+    \item \textbf{Multinomial logit}: workhorse model for discrete choice, imposes IIA.
+    \item \textbf{Nested logit}: relaxes IIA by grouping alternatives into nests with correlated unobserved utility.
+  \end{itemize}
+  \pause
+  \medskip
+  We will build on these models to capture even richer substitution patterns:
+  \begin{itemize}
+      \item \textbf{Random coefficients logit} relaxes IIA without nests, by allowing individual-specific tastes $\boldsymbol{\beta}_n$:
+      \[
+      U_{ni} = \beta^\top x_{ni} + \varepsilon_{ni} \quad \rightarrow \quad V_{ni} = \beta_{\textcolor{red}{n}}^\top x_{ni} + \varepsilon_{ni}
+      \] \pause
+      \item \textbf{BLP} is a special case of random coefficients logit, estimable from market-level share data:
+      \[
+      U_{ni} = V_{ni} + \varepsilon_{ni} \quad \rightarrow \quad
+      U_{njt} = \beta_{\textcolor{red}{n}}^\top x_{jt} + \alpha_{\textcolor{red}{n}} p_{jt} + \textcolor{red}{\xi_{jt}} + \varepsilon_{njt}
+      \]
+  \end{itemize}
+\end{frame}
+
+\section{Random Coefficients}
+
+\begin{frame}{Random Coefficients - Motivation}
+    \textbf{MNL/Nested logit limitation:} 
+    \begin{enumerate}
+      \item Defining nests is an \emph{arbitrary} decision.
+      \item Coefficients $\boldsymbol{\beta}$ are assumed \emph{identical across all individuals}.
+    \end{enumerate}
+    %\vspace{3mm}
+    %\textbf{But:} preferences vary. Some commuters are highly price-sensitive, others care mostly about time. \\
+    \vspace{3mm}
+    \pause
+    \textbf{Random coefficients logit} (a.k.a. \emph{mixed logit}) lets each individual have its own $\boldsymbol{\beta}_n$ utility parameters:
+    \vspace{2mm}
+    \begin{itemize}
+        %\item Each individual $n$ has their own $\boldsymbol{\beta}_n$. For example: some commuters are highly price-sensitive.
+        \item[$\rightarrow$] $\boldsymbol{\beta}_n$ is drawn from a distribution $f(\boldsymbol{\beta} \mid \boldsymbol{\theta})$ in the population.
+        %\item We estimate the parameters $\boldsymbol{\theta}$ of that distribution (e.g., mean and variance).
+    \end{itemize}
+    \vspace{3mm}
+    \pause
+    \textbf{Example:} Price Coefficient $\beta_{n,\text{price}} \sim \mathcal{N}(\mu_p, \sigma_p^2)$:
+    \begin{itemize}
+      \item All commuters dislike price ($\mu_p < 0$), 
+      \item Some dislike price more than others: ($\sigma_p > 0$).
+    \end{itemize}
+    
+    
+\end{frame}
+
+\begin{frame}{Random Utility Framework - Random Coefficients}
+The utility function still features two elements:
+\(
+\quad U_{ni} = V_{ni} + \varepsilon_{ni}
+\) 
+\pause
+\begin{itemize}
+\item $V_{ni}$ — Systematic utility, now with \textbf{individual-specific} coefficients:
+\[
+V_{ni} = \boldsymbol{\beta}_n^\top \mathbf{x}_{ni}
+= \beta_{n1} x_{ni1} + \beta_{n2} x_{ni2} + \cdots + \beta_{nK} x_{niK}
+\] \pause 
+\vspace{-9mm}
+\item $\varepsilon_{ni}$ — Unobserved utility, back to i.i.d. Extreme Value (as in standard MNL).
+\end{itemize}
+\vspace{2mm} \pause
+\begin{block}{Distribution of coefficients}
+    $\boldsymbol{\beta}_n \sim f(\boldsymbol{\beta} \mid \boldsymbol{\theta})$, where $\boldsymbol{\theta}$ collects the parameters of the distribution (e.g., $\boldsymbol{\theta} = (\boldsymbol{\mu}, \boldsymbol{\Sigma})$ for a normal distribution).
+\end{block}
+\end{frame}
+
+\begin{frame}{From Randomm Utility to Choice Probability}
+    \textbf{Conditional on} individual $n$'s coefficients $\boldsymbol{\beta}_n$, choice probability is multinomial logit:
+    \begin{equation*}
+        P_{ni}(\boldsymbol{\beta}_n) = \frac{e^{\boldsymbol{\beta}_n^\top \mathbf{x}_{ni}}}{\sum_{j \in C_n} e^{\boldsymbol{\beta}_n^\top \mathbf{x}_{nj}}}
+    \end{equation*}
+    \vspace{-4mm}
+    \begin{itemize}
+      \item[$\rightarrow$] Challenge:  We don't observe $\boldsymbol{\beta}_n$.
+    \end{itemize}
+    \vspace{2mm}
+    \pause
+    \textbf{Unconditional} choice probability \emph{integrates out} the distribution of coefficients $f(\boldsymbol{\beta} \mid \boldsymbol{\theta})$:
+    \begin{equation*}
+        P_{ni}(\boldsymbol{\theta}) = \int L_{ni}(\boldsymbol{\beta}) \, f(\boldsymbol{\beta} \mid \boldsymbol{\theta}) \, d\boldsymbol{\beta}
+    \end{equation*}
+    \vspace{-4mm}
+    \pause
+    \begin{block}{}
+      $P_{ni}(\boldsymbol{\theta})$ is a \textbf{weighted average} of standard logit probabilities $P_{ni}(\boldsymbol{\beta}_n)$, weighted by density $f(\boldsymbol{\beta} \mid \boldsymbol{\theta})$.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Why "Random" or "Mixed" Logit?}
+  \vspace{-0mm}
+  The name reflects two layers of randomness:
+    \[
+    U_{ni} = \boldsymbol{\beta}_n^\top \mathbf{x}_{ni} + \varepsilon_{ni}
+    \]
+    \vspace{-6mm}
+    \begin{itemize}
+        \item \textbf{Random or Mixed coefficients $\boldsymbol{\beta}_n$:}  are also random, drawn from distribution $f(\boldsymbol{\beta} \mid \boldsymbol{\theta})$.
+        \item \textbf{Logit shocks $\varepsilon_{ni}$:} are Extreme Value Type 1 errors.
+    \end{itemize}
+    \vspace{2mm}
+    \pause
+    \textbf{Common choices for} $f(\boldsymbol{\beta} \mid \boldsymbol{\theta})$:
+    \begin{itemize}
+        \item \emph{Normal:} $\boldsymbol{\beta}_n \sim \mathcal{N}(\boldsymbol{\mu}, \boldsymbol{\Sigma})$ — flexible but allows wrong-signed coefficients.
+        \pause
+        \item \emph{Log-normal:} ensures sign restrictions (e.g., price coefficient strictly negative).
+        \pause
+        \item \emph{Discrete (latent class):} $\boldsymbol{\beta}_n$ takes one of $K$ values with probabilities $\pi_1, \ldots, \pi_K$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Estimation - Simulated Maximum Likelihood}
+%  \begin{center}
+%    Before, $P_{ni}$ featured a closed form solution. \pause 
+%  Now, integral $P_{ni}(\boldsymbol{\theta}) = \int L_{ni}(\boldsymbol{\beta}) \, f(\boldsymbol{\beta} \mid \boldsymbol{\theta}) \, d\boldsymbol{\beta}$ \textbf{does not}.
+%  \end{center}
+%  \vspace{3mm}
+%  \pause
+  \textbf{Solution:} simulate. For each individual $n$:
+    \begin{enumerate}
+        \item Choose candidate parameters $\boldsymbol{\theta}$, which determine distribution $f(\boldsymbol{\beta} \mid \boldsymbol{\theta})$.
+        \item From distribution $f(\boldsymbol{\beta} \mid \boldsymbol{\theta})$, draw $R$ values $\boldsymbol{\beta}_n^{(1)}, \ldots, \boldsymbol{\beta}_n^{(R)}$ .
+        \pause
+        \item For each draw, compute the standard logit probability: $P_{ni} (\boldsymbol{\beta}_n^{(1)}), ... P_{ni} (\boldsymbol{\beta}_n^{(R)})$.
+        \pause
+        \item Integrate out $f(\boldsymbol{\beta} \mid \boldsymbol{\theta})$ by averaging all logit probabilities:
+        $\hat{P}_{ni}(\boldsymbol{\theta}) = \frac{1}{R} \sum_{r=1}^{R} P_{ni}(\boldsymbol{\beta}_n^{(r)})$
+        \item Discrepancy between the log of the predicted probability \& actual choice: $\ln \hat{P}_{ni}(\boldsymbol{\theta}) \cdot y_{ni}$.
+        \item Aggregate discrepancies across $i$ modes of transportation: $\sum_i \ln \hat{P}_{ni}(\boldsymbol{\theta}) \cdot y_{ni}$.
+    \end{enumerate}
+    \vspace{2mm}
+    \pause
+    Iterate the process to find the $\boldsymbol{\theta}$ that maximizes the simulated log-likelihoodn for all $n$ individuals:
+    \begin{equation*}
+        \hat{\boldsymbol{\theta}} = \arg\max_{\boldsymbol{\theta}} \sum_n \sum_i \ln \hat{P}_{ni}(\boldsymbol{\theta}) \cdot y_{ni}
+    \end{equation*}
+\end{frame}
+
+\begin{frame}{Does mixed logit satisfy IIA?}
+    \begin{enumerate}
+      \item \textbf{Conditional on} $\boldsymbol{\beta}_n$: yes — it's just a logit. 
+      \item \textbf{Unconditionally:} no. Integrating over $\boldsymbol{\beta}_n$ induces correlation across alternatives:
+        \begin{equation*}
+            \frac{P_{ni}(\boldsymbol{\theta})}{P_{nj}(\boldsymbol{\theta})} \neq \frac{e^{V_{ni}}}{e^{V_{nj}}} \quad \text{(in general)}
+        \end{equation*}
+    \end{enumerate}
+    \textbf{Why?} Two alternatives that share attributes (e.g., Bike and Walk both have low price) will have correlated probabilities for individuals with extreme draws of $\beta_{n,\text{price}}$. \\
+    \vspace{3mm}
+    \pause
+    $\rightarrow$ Mixed logit captures realistic substitution patterns \emph{without} requiring an explicit nest structure.
+\end{frame}
+
+\begin{frame}{Random Coefficients - Conclusion}
+    \begin{itemize}
+        \item \textbf{Distributional assumption matters.} Different choices of $f(\boldsymbol{\beta})$ can give different results.
+        \vspace{2mm}
+        \pause
+        \item \textbf{Computational cost.} Simulation with many draws and many parameters is expensive.
+        \vspace{2mm}
+        \pause
+        \item \textbf{Identification.} Variance parameters $\boldsymbol{\Sigma}$ are harder to pin down than means; often need rich variation in choice sets across individuals.
+        \vspace{2mm}
+        \pause
+        %\item \textbf{Foundation for BLP.} Adding aggregate market shares and instruments for endogenous prices yields the Berry-Levinsohn-Pakes (1995) demand system used widely in IO.
+    \end{itemize}
+\end{frame}
+
+\section{BLP}
+
+\begin{frame}{Berry-Levinsohn-Pakes (BLP) - Motivation}
+    \textbf{So far:} discrete choice models estimated on \emph{individual-level} data — we observe individual choices $y_{ni}$. \\
+    %\vspace{3mm}
+    \pause
+    \textbf{But often we only observe:}
+    \begin{itemize}
+        \item No record of who bought what.
+        \item Aggregate \textbf{market shares} $s_j$ for each product $j$.
+        \item Product characteristics $\mathbf{x}_j$ (price, attributes).
+    \end{itemize}
+    \vspace{3mm}
+    \pause
+    \textbf{Example:} Car market data (Berry, Levinsohn \& Pakes, 1995):
+    \begin{itemize}
+        \item Sales of each model in each year — yes.
+        \item Which household bought which car — no.
+    \end{itemize}
+    \vspace{3mm}
+    \pause
+    \textbf{BLP:} estimate a random coefficients logit \emph{from aggregate data}, while handling \textbf{endogenous prices}.
+\end{frame}
+
+\begin{frame}{Understanding the Data Limitations}
+
+  \begin{columns}
+  \begin{column}{0.5\textwidth}
+    \scriptsize
+    \onslide<1->{
+    \begin{center}
+      Individual-level data
+    \end{center}
+    \begin{table}
+      \centering
+      \begin{tabular}{ccccc}
+        \toprule
+        \textbf{$n$} & \textbf{Country} & \textbf{Manufacturer} & \textbf{Model} & \textbf{Price} \\
+        \midrule
+        001 & Austria  & Tesla & Model Y & 32 \\
+        002 & Austria & Tesla & Model X  & 45 \\
+        003 & Austria  & Tesla & Model X & 48 \\
+        004 & Austria & Tesla & Model Y  & 39 \\
+        005 & Austria  & BYD & Seagul & 23 \\
+        ...  & ... & ... & ... & ... \\
+        001 & Norway  & Tesla & Model S & 98 \\
+        002 & Norway & Tesla & Model Y  & 55 \\
+        ...  & ... & ... & ... & ... \\
+        \bottomrule
+      \end{tabular}
+    \end{table}}
+  \end{column}
+  \begin{column}{0.55\textwidth}
+    \scriptsize
+    \onslide<2->{
+      \begin{center}
+      Market-share data
+    \end{center}
+    \begin{table}
+      \centering
+      \begin{tabular}{ccccc}
+        \toprule
+        \textbf{Country} & \textbf{Manufacturer} & \textbf{Model} & \textbf{Sales} & \textbf{Price} \\
+        \midrule
+        Austria & Tesla  & Model 3 & 1800 & 30 \\
+        Austria & Tesla & Model Y & 3200  & 45 \\
+        Austria & Tesla  & Model S & 700 & 85 \\
+        Austria & BYD & Seagul & 4500  & 25 \\
+        ...  & ... & ... & ... & ... \\
+        Norway & Tesla  & Model 3 & 3210 & 35 \\
+        Norway & Tesla & Model Y & 1000  & 48 \\
+        Norway & Tesla  & Model S & 1200 & 93 \\
+        ...  & ... & ... & ... & ... \\
+        \bottomrule
+      \end{tabular}
+    \end{table}}
+  \end{column}
+\end{columns}
+
+\end{frame} 
+
+
+\begin{frame}{Two Challenges}
+    \textbf{Challenge 1: Aggregation.} \\
+    \vspace{1mm}
+    \begin{itemize}
+      \item Individual choice probabilities must be aggregated into market shares.
+      \item New term in utility function: unobserved product attribute.
+    \end{itemize}
+    
+    %— and we need to invert the mapping from parameters to shares. \\
+    \vspace{4mm}
+    \pause
+    \textbf{Challenge 2: Endogenous prices.}
+    \begin{itemize}
+      \item Firms may set their products' price depending on their unobserved attributes.
+      \item[$\rightarrow$] OLS-style estimation yields biased price coefficients.
+    \end{itemize}
+    \pause
+    \textbf{BLP's contribution:} a unified framework that addresses both.
+\end{frame}
+
+\begin{frame}{Revisiting the Random Utility Framework}
+The utility of consumer $n$ for product $j$ (e.g. Car model) in market $t$ (e.g. Country):
+\[
+U_{njt} = \boldsymbol{\beta}_n^\top \mathbf{x}_{jt} + \alpha_n p_{jt} + \xi_{jt} + \varepsilon_{njt}
+\]
+\pause
+\vspace{-4mm}
+\begin{itemize}
+    \item $\mathbf{x}_{jt}$ — \textbf{observed} product characteristics, linear specification.
+    \item $p_{jt}$ — price (separated out because it's endogenous).
+    \pause
+    \item $\xi_{jt}$ — \textbf{unobserved} product characteristic. Same for everyone, varies by product $\times$ market.
+    %\item $\boldsymbol{\beta}_n, \alpha_n$ — individual-specific coefficients (as in mixed logit).
+    \item $\varepsilon_{njt}$ — i.i.d. Extreme Value, as usual.
+\end{itemize}
+\vspace{2mm} \pause
+\begin{block}{Endogeneity}
+    Likely correlation between unobserved quality and prices: $\text{Cov}(p_{jt}, \xi_{jt}) \neq 0$.
+\end{block}
+\end{frame}
+
+\begin{frame}{Decomposing Random Utility}
+    Split utility into a part \emph{common to everyone} and a part \emph{individual-specific}:
+    \vspace{2mm}
+    \begin{equation*}
+        U_{njt} 
+        \quad
+        =
+        \quad 
+        \underbrace{\boldsymbol{\beta}^\top \mathbf{x}_{jt} 
+        + \alpha p_{jt} + \xi_{jt}}_{\delta_{jt} \text{ — mean utility}}
+        \quad  
+        + 
+        \quad
+        \underbrace{\mu_{njt}(\boldsymbol{\theta}_2)}_{\text{individual deviation}} 
+        \quad
+        + 
+        \quad 
+        \varepsilon_{njt}
+    \end{equation*}
+    \vspace{1mm}
+    \pause
+    \begin{itemize}
+        \item $\delta_{jt}$ — \textbf{mean utility} of product $j$ in market $t$, common across consumers.
+        \pause
+        \item $\mu_{njt}(\boldsymbol{\theta}_2)$ — individual draw, from a distribution with parameters $\boldsymbol{\theta}_2$.
+        \item $\varepsilon_{njt}$ — i.i.d. Extreme Value Type 1 draw, as usual.
+    \end{itemize}
+    \vspace{3mm}
+    \pause
+    $\rightarrow$ Consumer heterogeneity is represented by the coefficient distribution $f(\boldsymbol{\beta}_n, \alpha_n \mid \boldsymbol{\theta}_2)$.
+\end{frame}
+
+\begin{frame}{From Utility to Market Shares}
+    Starting from individual utility:
+    $$
+    U_{njt} = \delta_{jt} + \mu_{njt}(\boldsymbol{\theta}_2) + \varepsilon_{njt}
+    $$
+    \pause
+    \\
+    \textbf{Step 1.} Condition on $(\boldsymbol{\beta}_n, \alpha_n)$. Integrate out $\varepsilon_{njt}$ (EVT1) to reach standard logit expression:
+    \begin{equation*}
+        P_{njt}\mid \boldsymbol{\beta}_n, \alpha_n 
+        = \frac{e^{\delta_{jt} + \mu_{njt}}}{\sum_{k} e^{\delta_{kt} + \mu_{nkt}}}
+    \end{equation*}
+    \pause
+    \textbf{Step 2.} Integrate out the random coefficients to obtain product $j$ market $t$ shares:
+    \begin{equation*}
+        s_{jt}(\boldsymbol{\delta}_t, \boldsymbol{\theta}_2) = \int \frac{e^{\delta_{jt} + \mu_{njt}}}{\sum_{k} e^{\delta_{kt} + \mu_{nkt}}} \, f(\boldsymbol{\beta}_n, \alpha_n \mid \boldsymbol{\theta}_2) \, d\boldsymbol{\beta}_n \, d\alpha_n
+    \end{equation*}
+    \pause
+    \textbf{Step 3.} Comparing theoretical and observed market shares generates a system of $j \times t$ equations:
+    \begin{equation*}
+        s_{jt}(\boldsymbol{\delta}_{jt}, \boldsymbol{\theta}_2) 
+        = 
+        s_{jt}^{obs}\ quad \forall j \times t
+    \end{equation*}
+\end{frame}
+
+\begin{frame}{The Berry Inversion}
+    For any guess of $\boldsymbol{\theta}_2$, there exists a \emph{unique} vector of mean utilities $\boldsymbol{\delta}_{jt}$ that matches observed shares:
+    \begin{equation*}
+        s_{jt}(\boldsymbol{\delta}_{jt}, \boldsymbol{\theta}_2) = s_{jt}^{\text{obs}} \quad \forall j
+        \quad \Longrightarrow \quad
+        \boldsymbol{\delta}_{jt} = s^{-1}\big(\mathbf{s}_t^{\text{obs}}, \boldsymbol{\theta}_2\big)
+    \end{equation*}
+    \pause
+    \textbf{How to compute it:} BLP (1995) show the following iteration is a contraction mapping:
+    \begin{equation*}
+        \boldsymbol{\delta}_t^{(h+1)} = \boldsymbol{\delta}_t^{(h)} + \ln\big(\mathbf{s}_t^{\text{obs}}\big) - \ln\big(\mathbf{s}_t(\boldsymbol{\delta}_t^{(h)}, \boldsymbol{\theta}_2)\big)
+    \end{equation*}
+    Iterate until convergence $\rightarrow$ recovers $\boldsymbol{\delta}_{jt}$ numerically.
+\end{frame}
+
+\begin{frame}{Handling Endogenous Prices}
+    Once we have $\delta_{jt}$, recall:
+    \begin{equation*}
+        \delta_{jt} = \boldsymbol{\beta}^\top \mathbf{x}_{jt} + \alpha p_{jt} + \xi_{jt}
+    \end{equation*}
+    \vspace{1mm}
+    \pause
+    This looks like a linear regression — but $p_{jt}$ is correlated with $\xi_{jt}$. \\
+    \vspace{3mm}
+    \pause
+    \textbf{Solution: instrumental variables.} Use instruments $\mathbf{z}_{jt}$ such that:
+    \begin{equation*}
+        \mathbb{E}[\xi_{jt} \mid \mathbf{z}_{jt}] = 0
+    \end{equation*}
+    \pause
+    \textbf{Common BLP instruments:}
+    \begin{itemize}
+        \item Characteristics of \emph{rival} products (BLP instruments).
+        \pause
+        \item Cost shifters (input prices, exchange rates).
+        \pause
+        \item Hausman instruments (prices in other markets).
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{The BLP Estimation Algorithm}
+    \textbf{Outer loop} — search over $\boldsymbol{\theta}_2$ (random coefficient parameters):
+    \vspace{2mm}
+    \begin{enumerate}
+        \item Guess $\boldsymbol{\theta}_2$.
+        \pause
+        \item \textbf{Inner loop:} Finds consistent $\beta, \alpha$, for a given $\boldsymbol{\theta}_2$ 
+        \begin{enumerate}
+          \item Find $\boldsymbol{\delta}_t$ using Berry inversion contraction mapping: $\boldsymbol{\delta}_t^{(h+1)} = \boldsymbol{\delta}_t^{(h)} + \ln\big(\mathbf{s}_t^{\text{obs}}\big) - \ln\big(\mathbf{s}_t(\boldsymbol{\delta}_t^{(h)}, \boldsymbol{\theta}_2)\big)$
+        \item IV regression with BLP instruments: $\delta_{jt} = \boldsymbol{\beta}^\top \mathbf{x}_{jt} + \alpha p_{jt} + \xi_{jt}$ $\rightarrow$ Obtain $\beta, \alpha$ consistent with $\boldsymbol{\theta}_2$ 
+        \end{enumerate}
+        \pause
+        \item Obtain residuals: $\xi_{jt} = \delta_{jt} - \boldsymbol{\beta}^\top \mathbf{x}_{jt} - \alpha p_{jt}$.
+        \pause
+        \item Form the GMM objective:
+        \begin{equation*}
+            Q(\boldsymbol{\theta}_2) = \left(\sum_{j,t} \xi_{jt}(\boldsymbol{\theta}_2) \, \mathbf{z}_{jt}\right)^\top W \left(\sum_{j,t} \xi_{jt}(\boldsymbol{\theta}_2) \, \mathbf{z}_{jt}\right)
+        \end{equation*}
+        \pause
+        \item Update $\boldsymbol{\theta}_2$ to minimize $Q$. Iterate until convergence.
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Why BLP is Powerful}
+    \textbf{Realistic substitution patterns.} Inherits the flexibility of mixed logit — no IIA, substitution depends on product similarity. \\
+    \vspace{3mm}
+    \pause
+    \textbf{Works on aggregate data.} No need for individual-level transaction records — just market shares and product attributes. \\
+    \vspace{3mm}
+    \pause
+    \textbf{Handles endogenous prices.} GMM with instruments delivers consistent estimates of price sensitivity. \\
+    \vspace{3mm}
+    \pause
+    \textbf{Counterfactuals.} Estimated demand system $\Rightarrow$ simulate mergers, new product entry, tax changes, environmental policy.
+\end{frame}
+
+\begin{frame}{BLP - Caveats}
+    \begin{itemize}
+        \item \textbf{Instrument quality is critical.} Weak instruments $\rightarrow$ imprecise price coefficient $\rightarrow$ wrong markups and counterfactuals.
+        \vspace{2mm}
+        \pause
+        \item \textbf{Computationally intensive.} Nested loop over $\boldsymbol{\theta}_2$ and $\boldsymbol{\delta}_t$, with simulation inside. Tight numerical tolerances matter (Knittel \& Metaxoglou, 2014).
+        \vspace{2mm}
+        \pause
+        \item \textbf{Distributional assumptions.} Choice of $f(\boldsymbol{\beta}_n, \alpha_n)$ affects substitution patterns and counterfactuals.
+        \vspace{2mm}
+        \pause
+        \item \textbf{Supply side.} Often paired with a model of firm pricing (Bertrand-Nash) to recover marginal costs and conduct full equilibrium analysis.
+    \end{itemize}
+\end{frame}
+
+\end{document}
+

@@ -1,0 +1,793 @@
+\documentclass[9pt,aspectratio=169]{beamer}
+
+% --- Theme ---
+\usetheme{Singapore}
+\setbeamertemplate{navigation symbols}{}   % no icons
+\setbeamertemplate{mini frames}{}          % no dots in headline
+\setbeamercovered{transparent}
+
+% --- Grayscale colors ---
+\definecolor{PelloGrayDark}{RGB}{60,60,60}
+\definecolor{PelloGray}{RGB}{120,120,120}
+\definecolor{PelloGrayLight}{RGB}{235,235,235}
+\definecolor{PelloGrayUltraLight}{RGB}{248,248,248}
+
+\usecolortheme[named=PelloGrayDark]{structure}
+
+% --- Blocks ---
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamercolor{block title}{fg=white,bg=PelloGrayDark}
+\setbeamercolor{block body}{fg=black,bg=PelloGrayLight}
+\setbeamercolor{block title example}{fg=white,bg=PelloGrayDark}
+\setbeamercolor{block body example}{fg=black,bg=PelloGrayLight}
+\setbeamercolor{section in head/foot}{fg=PelloGray,bg=PelloGrayLight}
+\setbeamercolor{subsection in head/foot}{fg=PelloGray,bg=PelloGrayLight}
+\setbeamercolor{frametitle}{fg=black}
+
+% --- Itemize bullets (optional; keep if you like the style) ---
+\setbeamertemplate{itemize item}{\raisebox{0.2em}{\scalebox{.6}{$\bullet$}}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.2em}{\scalebox{1}{$-$}}}
+
+% --- Footer: frame numbers ---
+\makeatletter
+\setbeamertemplate{footline}{%
+  \hfill\usebeamerfont{footline}\insertframenumber/\inserttotalframenumber\hspace{1em}\vspace{2pt}
+}
+\makeatother
+
+% --- Minimal packages (add more only when needed) ---
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\graphicspath{{C:/Users/Aspuru Pello/Desktop/2025_EEEE_PA}}
+%\graphicspath{{/Users/pelloaspuru/Desktop/2025_EEEE_PA}}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{makecell} % for jumping lines within cells in tables.
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{comment}
+\linespread{1.7}   % 1.0 = normal, 1.2–1.5 common
+
+% --- Meta ---
+\title{Empirical Methods for Energy and Environmental Economics}
+\subtitle{Topic 4: Geography, Land Use and Local Impacts}
+\author{Pello Aspuru}
+%\institute{University of Vienna}
+\date{Spring Term, 2025/26}
+
+% --- Title page spacing + bottom-left author/date ---
+\setbeamertemplate{title page}{
+  \vspace{8em}
+  \begin{center}
+	{\usebeamerfont{title}\inserttitle\par}
+  	\vspace{1.5em} % <-- increase title–subtitle gap
+  {\usebeamerfont{subtitle}\insertsubtitle\par}
+  \end{center}
+  \vspace{4em}
+  \begin{flushleft}
+    {\usebeamerfont{author}\insertauthor\par}
+    {\usebeamerfont{date}\insertdate}
+  \end{flushleft}
+}
+
+\begin{document}
+
+% Title slide without headline/footer
+{
+  \setbeamertemplate{headline}{}
+  \setbeamertemplate{footline}{}
+  \begin{frame}
+    \titlepage
+  \end{frame}
+}
+
+\section{Intro}
+
+\begin{frame}{Global Greenhouse Gas Emissions by Sector and End Use, 2021}
+	\only<1>{
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.65\textwidth, trim=0.0cm 1.cm 0.0cm 3.cm, clip]{0_introduction/emissions_by_sector_1.png}
+	\end{figure}}
+	\only<2>{
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.65\textwidth, trim=0.0cm 1.cm 0.0cm 3.cm, clip]{0_introduction/emissions_by_sector_4.png}
+	\end{figure}}
+	\only<3>{
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.65\textwidth, trim=0.0cm 1.cm 0.0cm 3.cm, clip]{0_introduction/emissions_by_sector_5.png}
+	\end{figure}}
+\end{frame}
+
+\begin{frame}
+    \begin{figure}
+		\centering
+		\includegraphics[height=0.85\textheight, trim=0.0cm 4cm 0.0cm 0.0cm, clip]{./4_land/How-much-of-GHGs-come-from-food.png}
+        \caption{Source: 
+        \href{https://ourworldindata.org/land-use}{Our World in Data, 2026}}
+	\end{figure}
+\end{frame}
+
+\section{Deforestation}
+
+\begin{frame}
+    \begin{figure}
+		\centering
+		\includegraphics[height=0.8\textheight, trim=0.0cm 2cm 0.0cm 0.0cm, clip]{./4_land/Identifying-drivers-of-forest-loss.png}
+        \caption{Source: 
+        \href{https://ourworldindata.org/grapher/sea-level?time=1945-04-15..latest}{Our World in Data, 2026}}
+	\end{figure}
+\end{frame}
+
+\begin{frame}
+    \begin{figure}
+		\centering
+		\includegraphics[height=0.85\textheight, trim=0.0cm 7cm 0.0cm 0.0cm, clip]{./4_land/land-use-protein-poore.png}
+        \caption{Source: 
+        \href{https://ourworldindata.org/land-use}{Our World in Data, 2026}}
+	\end{figure}
+\end{frame}
+
+\begin{frame}
+    \begin{figure}
+		\centering
+		\includegraphics[height=0.85\textheight, trim=0.0cm 45cm 0.0cm 0.0cm, clip]{./4_land/food-emissions-supply-chain.png}
+        \caption{Source: 
+        \href{https://ourworldindata.org/land-use}{Our World in Data, 2026}}
+	\end{figure}
+\end{frame}
+
+\begin{frame}
+    \begin{figure}
+		\centering
+		\includegraphics[height=0.85\textheight, trim=0.0cm 10cm 0.0cm 0.0cm, clip]{./4_land/annual-deforestation.png}
+        \caption{Source: 
+        \href{https://ourworldindata.org/grapher/sea-level?time=1945-04-15..latest}{Our World in Data, 2026}}
+	\end{figure}
+\end{frame}
+
+\begin{frame}
+    \begin{figure}
+		\centering
+		\includegraphics[height=0.85\textheight, trim=0.0cm 3cm 0.0cm 0.0cm, clip]{./4_land/Forest-loss-by-driver.png}
+        \caption{Source: 
+        \href{https://ourworldindata.org/grapher/sea-level?time=1945-04-15..latest}{Our World in Data, 2026}}
+	\end{figure}
+\end{frame}
+
+\section{AIDS Model}
+
+\begin{frame}{Modelling Demand of Agricultural Products}
+  Agriculture offers a wide variety of crops.
+  \pause
+    \begin{itemize}
+      \item Differentiated $1, \ldots, j, \ldots, J$ products: corn, soy, wheat, etc.
+      \item Variety of use: human consumption, livestock feeding, biofuels, cosmetics, etc.
+      \item Product characteristics?
+      \item Discrete or continuous choice?
+    \end{itemize}
+    \pause
+    \medskip
+    \begin{center}
+    Characteristic-space demand models $\quad \rightarrow \quad$ Product-space demand models.
+    \end{center}
+\end{frame}
+
+\begin{frame}{Consumer Utility and Expenditure Functions}
+  Price-Independent Generalised Logarithmic \textbf{PIGLOG} preferences map utility \& prices to \emph{expenditure}:
+  \[
+    \ln e(\mathbf{p},\, u) \;=\; (1-u)\,\ln a(\mathbf{p}) \;+\; u\,\ln b(\mathbf{p})
+  \]
+  \vspace{-6mm}
+  \begin{itemize}
+    \item $u \in [0,1]$: a monotone index of utility (0 = subsistence, 1 = bliss).
+    \item $\mathbf{p}$: vector of prices, of dimension $J$.
+  \end{itemize} \pause
+  $\ln e(\mathbf{p},\, u)$ is the log of the expenditure needed to reach utility level $u$ at prices $\mathbf{p}$.
+  \begin{itemize}
+    \item $\ln a(\mathbf{p})$: log-expenditure needed to reach \emph{subsistence}
+    \item $\ln b(\mathbf{p})$: log-expenditure needed to reach \emph{bliss}
+  \end{itemize} \pause
+  Next step: define functional forms for $\ln a(\mathbf{p})$ and $\ln b(\mathbf{p})$ that are flexible enough to capture substitution patterns across goods, but simple enough to be tractable.
+\end{frame}
+
+\begin{frame}{PIGLOG Expenditure Function}
+  \(
+    \ln e(\mathbf{p},\, u) \;=\; (1-u)\,\ln a(\mathbf{p}) \;+\; u\,\ln b(\mathbf{p})
+  \)
+  \begin{itemize}
+    \item Log-expenditure for subsistence: $\ln a(\mathbf{p}) = \alpha_0 + \sum_j \alpha_j \ln p_j
+                       + \tfrac{1}{2}\sum_j\sum_k \gamma^*_{jk} \ln p_j \ln p_k$
+    \item Log-expenditure for bliss: $\ln b(\mathbf{p}) = \ln a(\mathbf{p}) + \beta_0 \prod_j p_j^{\,\beta_j}$
+  \end{itemize}
+  \pause
+  Define additional elements:
+  \begin{itemize}
+    \item Translog price index: $P = a(\mathbf{p})$
+    \item $x = \sum_j p_j q_j$: total nominal spending across all goods in the category.
+    \item $P = a(\mathbf{p})$ is the \textbf{translog price index}.
+    \item $x/P$: \emph{purchasing power} --- how much the consumer can effectively buy at current prices
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Inverting the Expenditure Function}
+  At the consumer's optimum, nominal expenditure equals the minimum cost of achieving utility $u$:
+  \[
+    x \;=\; e(\mathbf{p},\, u)
+    \;\rightarrow\;
+    \ln x \;=\; \ln a(\mathbf{p}) \;+\; u\,\bigl[\ln b(\mathbf{p}) - \ln a(\mathbf{p})\bigr]
+    \;\rightarrow\;
+    u \;=\; \frac{\ln x - \ln a(\mathbf{p})}{\ln b(\mathbf{p}) - \ln a(\mathbf{p})}
+  \]
+  \pause
+  \begin{block}{Steps for simplyfying denominator: $\ln b(\mathbf{p}) - \ln a(\mathbf{p}) = 1$}
+    \begin{enumerate}
+      \item From the PIGLOG definition, $\ln b(\mathbf{p}) - \ln a(\mathbf{p}) = \beta_0\prod_j p_j^{\,\beta_j}
+      = \exp\!\bigl(\sum_j \beta_j \ln p_j\bigr) 
+      = e^z
+      $.
+      \begin{itemize}
+        \item[$\rightarrow$] Where $z = \sum_j \beta_j \ln p_j$, and $\beta_0$ is normalized to $\beta_0 = 1$.
+      \end{itemize}
+      \item Taylor expansion for function $f(z)$ around $z=0$: $\quad f(z) \approx f(0) + f'(0) \cdot z$.
+      \begin{enumerate}
+        \item Set $f(z) = e^z \rightarrow f'(z) = e^z$. Evaluating at $z=0$ gives $e^z \approx 1 + z$ for small $z$.
+        \item Further assuming that $\beta_j$ are small,  $z = \sum_j \beta_j \ln p_j \approx 0$. 
+      \end{enumerate}
+    \end{enumerate}
+  \end{block}
+  \pause
+  \vspace{-6mm}
+  \[
+    u \;\approx\; \ln x - \ln a(\mathbf{p}) \;=\; \ln\!\left(\frac{x}{P}\right)
+  \]
+\end{frame}
+
+\begin{frame}{Approximating $u$ as Log Real Expenditure}
+  \begin{block}{}
+  Given the expenditure function $e(\mathbf{p}, u)$, \textbf{Shephard's Lemma} gives the Hicksian (compensated) demand:
+  \[
+    q_j^{hicks}(\mathbf{p}, u) = \frac{\partial e(\mathbf{p}, u)}{\partial p_j}
+  \]
+  Multiplying both sides by $p_j / e$ gives the \textbf{budget share}:
+  \[
+    w_j \;=\; \frac{p_j \, q_j^{hicks}}{e} \;=\; \frac{\partial \ln e}{\partial \ln p_j}
+  \]
+  \end{block}
+  \pause
+  Budget shares and price indexes yield an \textbf{Almost Ideal Demand System} (AIDS) of $J+1$ equations:
+  \begin{align*}
+    w_j &= \alpha_j + \sum_k \gamma_{jk} \ln p_k
+         + \beta_j \ln\!\left(\frac{x}{P}\right) \\[6pt]
+    \ln P &= \alpha_0 + \sum_j \alpha_j \ln p_j
+           + \tfrac{1}{2}\sum_j\sum_k \gamma^*_{jk} \ln p_j \ln p_k
+  \end{align*}
+\end{frame}
+
+
+\begin{frame}{Theoretical Restrictions in AIDS}
+  Utility-maximizing consumers always satisfy two key restrictions:
+  \begin{itemize}
+    \item Consumers exhaust their budget $\rightarrow$ budget shares must \textbf{add to one}.
+    \item \textbf{Homogeneity}: scaling prices and budget by $\lambda$ does not change consumed quantities.
+  \end{itemize}
+  Moreover, when consumer's expenditure function is twice continuously differentiable\dots
+  \begin{itemize}
+    \item Price responses between two goods are symmetric $\rightarrow$ \textbf{Slutsky symmetry}
+  \end{itemize}
+  \medskip
+  \pause
+  \begin{block}{Restrictions on the AIDS parameters}
+    \vspace{-4mm}
+    \[
+    \sum_j \alpha_j = 1
+    \quad \quad \quad 
+    \sum_j \gamma_{jk} = 0 \;\; \forall\, k
+    \quad \quad \quad 
+    \sum_j \beta_j = 0
+    \quad \quad \quad 
+    \sum_k \gamma_{jk} = 0 \;\; \forall\, j
+    \quad \quad \quad 
+    \gamma_{jk} \;=\; \gamma_{kj} \; \forall\; j \neq k
+    \]
+  \end{block}
+\end{frame}
+
+\begin{frame}{The AIDS Demand System: What Did We Just Derive?}
+  We obtained a system of budget share equations --- one per good $j$:
+  \[
+    w_j = \alpha_j + \sum_k \gamma_{jk} \ln p_k + \beta_j \ln\!\left(\frac{x}{P}\right)
+  \]
+  \medskip
+  Each parameter has a clear economic interpretation:
+  \begin{itemize}
+    \item $\alpha_j$: the ``baseline'' budget share of good $j$ --- what share a consumer devotes to $j$ when all prices and real expenditure are at their reference level.
+    \item $\gamma_{jk}$: how the share of $j$ responds to a change in the log-price of good $k$ --- substitution.
+    \item $\beta_j$: how the share of $j$ responds to a change in log real expenditure $\ln(x/P)$ --- the income effect.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Aggregating Heterogeneous Consumers}
+  In reality, we have many consumers $i = 1, \ldots, N$, each with their own income $x_i$ and budget shares $w_{ij}$ for good $j$. How do we aggregate across consumers to get an \textbf{aggregate demand system}?
+  \pause
+  A key virtue of the PIGLOG class is \textbf{exact aggregation} across heterogeneous consumers.
+  \medskip
+  \begin{itemize}
+    \item Individual budget shares are linear in $\ln(x_i/P)$, with a common slope $\beta_j$.
+    \item Summing across consumers with different incomes $x_i$:
+    \[
+      \bar{w}_j \;=\; \alpha_j + \sum_k \gamma_{jk} \ln p_k + \beta_j \ln\!\left(\frac{\bar{x}}{P}\right)
+    \]
+    where $\bar{x}$ is aggregate (per capita) expenditure.
+    \item The \emph{same} AIDS equation holds at the aggregate level --- no distributional correction terms appear.
+  \end{itemize}
+  \pause
+  \medskip
+  \begin{block}{}
+    AIDS can be \textbf{estimated} on aggregate time-series data without requiring individual-level transactions.
+  \end{block}
+\end{frame}
+
+\section{AIDS Estimation}
+
+\begin{frame}{How Does the Data Look?}
+  \begin{table}
+    \centering
+    \begin{tabular}{lcccc}
+      \toprule
+      Crop $j$ & Market $m$ & Year $t$ & Price $p_{jmt}$ & Quantity $q_{jmt}$ \\
+      \midrule
+      Corn  & USA     & 2019 & 10 & 100 \\
+      Wheat & USA     & 2019 & 8  & 150 \\
+      ...   & ...     & ...  & ... & ... \\
+      Corn  & Germany & 2020 & 6  & 200 \\
+      Wheat & Germany & 2020 & 4  & 350 \\
+      ...   & ...     & ...  & ... & ... \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+\begin{frame}{Estimating AIDS Demand Parameters}
+  The \textbf{empirical analogue} of the Almost Ideal Demand System of equations is:
+  \begin{align*}
+    w_{jmt} &\;=\; \alpha_j + \sum_k \gamma_{jk} \ln p_{kmt}
+    + \beta_j \ln\!\left(\frac{x_{mt}}{\textcolor{red}{P_{mt}}}\right)
+    + \textcolor{blue}{\varepsilon_{jmt}} \\[8pt]
+    \ln \textcolor{red}{P_{mt}} &\;=\; \alpha_0 + \sum_j \alpha_j \ln p_{jmt}
+    + \tfrac{1}{2}\sum_j\sum_k \gamma^*_{jk} \ln p_{jmt} \ln p_{kmt} \\[8pt]
+    \sum_j \alpha_j = 1
+    \qquad
+    \sum_j \gamma_{jk} &= 0 \;\; \forall\, k
+    \qquad
+    \sum_j \beta_j = 0 
+    \qquad
+    \sum_k \gamma_{jk} = 0 \;\; \forall\, j
+    \qquad
+    \gamma_{jk} = \gamma_{kj} \;\; \forall\; j \neq k
+  \end{align*} 
+  \pause
+  \vspace{-2mm}
+  \begin{block}{Estimation Challenges}
+    \begin{enumerate}
+    \item The price index $\textcolor{red}{P_{mt}}$ is \textbf{nonlinear} in parameters --- it contains $\gamma_{jk}$ terms.
+    \item Endogeneity, as the error $\textcolor{blue}{\varepsilon_{jmt}}$ may be correlated with prices and budget shares.
+  \end{enumerate}
+  \end{block}
+\end{frame}
+
+\begin{frame}{The Key Insight: Linearising Around a Guess}
+  \begin{block}{}
+    \textbf{Blundell \& Robin (1999)} propose an iterated linear estimator that solves
+    both problems simultaneously, recovering exact AIDS estimates without nonlinear optimisation.
+  \end{block}
+  Write the exact AIDS share equation as:
+  \[
+    w_{jmt} \;=\; \alpha_j + \sum_k \gamma_{jk} \ln p_{kmt}
+    + \beta_j \ln\!\left(\frac{x_{mt}}{P_{mt}}\right) + \varepsilon_{jmt}
+  \]
+  The nonlinearity enters only through $\ln P_{mt}$, which depends on $\gamma_{jk}$.
+  \pause
+  \medskip
+  \textbf{Blundell \& Robin's idea}: given a current guess $\hat{\boldsymbol{\gamma}}^{(s)}$
+  of the price interaction parameters, construct a \emph{linearised} dependent variable:
+  \[
+    \tilde{w}_{jmt}^{(s)} \;=\; w_{jmt} - \hat{\beta}_j^{(s)}
+    \left[\ln P_{mt}^{(s)} - \ln P^*_{mt}\right]
+  \]
+  where $\ln P_{mt}^{(s)}$ is evaluated at the current parameter guess. This absorbs the
+  nonlinear term and leaves a \textbf{linear} system at each iteration.
+\end{frame}
+
+\begin{frame}{Iterated Linear Least Squares (ILLS) Procedure of Blundell \& Robin (1999)}
+  $\boldsymbol{\theta} = \{\alpha_j,\, \gamma_{jk},\, \beta_j\}$ collects all parameters to be estimated.
+  \begin{enumerate}
+    \item \textbf{Initialise}: obtain starting values $\hat{\boldsymbol{\theta}}^{(0)}$
+      from LA-AIDS (Stone index approximation).
+    \medskip
+    \item \textbf{Update price index}: compute $\ln P_{mt}^{(s)}$ using current parameter
+      estimates $\hat{\boldsymbol{\theta}}^{(s)}$:
+      \[
+        \ln P_{mt}^{(s)} \;=\; \hat{\alpha}_0 + \sum_j \hat{\alpha}_j^{(s)} \ln p_{jmt}
+        + \tfrac{1}{2}\sum_j\sum_k \hat{\gamma}^{*(s)}_{jk} \ln p_{jmt} \ln p_{kmt}
+      \]
+    \medskip
+    \item \textbf{Construct linearised regressand}: form $\tilde{w}_{jmt}^{(s)}$ by
+      subtracting the nonlinear correction from observed shares.
+    \medskip
+    \item \textbf{Re-estimate}: run restricted SUR on the linearised system to obtain
+      $\hat{\boldsymbol{\theta}}^{(s+1)}$.
+    \medskip
+    \item \textbf{Iterate}: repeat steps 2--4 until convergence,
+      $\|\hat{\boldsymbol{\theta}}^{(s+1)} - \hat{\boldsymbol{\theta}}^{(s)}\| < \tau$.
+  \end{enumerate}
+\end{frame}
+
+\section{CBAM}
+
+\begin{frame}{Carbon Border Adjustment Mechanism (CBAM)}
+  %The EU emits less carbon partly because it regulates firms through the Emissions Trading System (ETS). But \textbf{carbon leakage} undermines this effort.
+  \pause
+  \begin{block}{Carbon Leakage}
+    When domestic firms face a carbon price but foreign competitors do not, production shifts abroad.
+  \end{block}
+  \pause
+  \medskip
+  CBAM is the EU's policy response, entering into force in 2023:
+  \begin{itemize}
+    \item Importers of carbon-intensive goods must purchase \textbf{CBAM certificates} covering the embedded emissions of their imports.
+    \item Certificate price tracks the EU ETS carbon price.
+    \item Creates a \emph{level playing field}: foreign producers face the same carbon cost as EU producers.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Why Does Carbon Leakage Happen?}
+  Consider a domestic firm competing with a foreign rival in the same product market.
+  \pause
+  \medskip
+  \begin{itemize}
+    \item Domestic firm pays carbon price $\tau$ per unit of embedded emissions $e_d$ $\rightarrow$ cost rises by $\tau e_d$.
+    \item Foreign firm faces no carbon cost $\rightarrow$ competitive advantage of $\tau e_d$ per unit.
+    \item Two leakage channels:
+    \begin{itemize}
+      \item \textbf{Output leakage}: domestic production contracts, foreign production expands.
+      \item \textbf{Capital leakage}: firms relocate production to low-regulation countries.
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{How CBAM Works: The Mechanism}
+  \begin{enumerate}
+    \item \textbf{Measurement}: importer (or their agent) reports the \emph{embedded emissions} $e_m$ in each consignment --- direct and, for some sectors, indirect (electricity).
+    \pause
+    \item \textbf{Certificate purchase}: importer buys CBAM certificates at the weekly average EU ETS auction price $\bar{\tau}$.
+    \pause
+    \item \textbf{Deduction for foreign carbon prices}: if the exporting country already prices carbon at rate $\tau^*$, the importer pays only the \emph{gap}: $(\bar{\tau} - \tau^*) \cdot e_m$.
+    \pause
+    \item \textbf{Annual surrender}: certificates are surrendered by 31 May of the following year; unused certificates are bought back by the EU at the original price.
+  \end{enumerate}
+  \pause
+  \medskip
+  \begin{block}{}
+    \[
+      \text{CBAM charge} \;=\; \max\!\bigl(\bar{\tau} - \tau^*,\; 0\bigr) \;\times\; e_m
+    \]
+  \end{block}
+\end{frame}
+
+\begin{frame}{CBAM Coverage and Phased Timeline}
+  \textbf{Sectors covered (initial scope):}
+  \begin{itemize}
+    \item Cement, Iron \& Steel, Aluminium, Fertilisers, Electricity, Hydrogen.
+    \item Chosen for high carbon intensity and high leakage risk.
+  \end{itemize}
+  \pause
+  \medskip
+  \textbf{Phased implementation:}
+  \begin{table}
+    \centering
+    \begin{tabular}{lll}
+      \toprule
+      Phase & Period & Key Obligation \\
+      \midrule
+      Transitional & Oct 2023 -- Dec 2025 & Reporting only, no financial charge \\
+      Full operation & Jan 2026 onward & Certificate purchase required \\
+      ETS free allowances phased out & 2026--2034 & CBAM replaces free allocation \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \pause
+  \medskip
+  Full phase-out of ETS free allowances by 2034 makes CBAM fully binding for importers.
+\end{frame}
+
+\begin{frame}{Economic Effects of CBAM}
+  \textbf{Intended effects:}
+  \begin{itemize}
+    \item Reduce carbon leakage $\rightarrow$ domestic abatement effort is not diluted.
+    \item Incentivise trading partners to adopt or strengthen their own carbon pricing.
+  \end{itemize}
+  \pause
+  \medskip
+  \textbf{Unintended effects and open questions:}
+  \begin{itemize}
+    \item \textbf{Trade diversion}: imports from high-carbon countries may shift to third markets.
+    \item \textbf{Distributional impacts}: developing economies (with carbon-intensive export sectors but limited fiscal capacity) bear a disproportionate burden.
+    %\item \textbf{WTO compatibility}: CBAM must not discriminate between ``like'' products from different origins.
+    \item \textbf{Emissions measurement}: verification of embedded emissions is costly and prone to gaming.
+  \end{itemize}
+  \pause
+  \medskip
+  \begin{block}{}
+    \centering
+    Empirical question: does CBAM reduce global emissions, or does it mainly reshape trade flows?
+  \end{block}
+\end{frame}
+
+\begin{frame}{Instructions to Read Hsiao 2026}
+  %\footnotesize
+  \begin{block}{}
+    \begin{center}
+      The effectiveness of CBAM to reduce carbon emissions and deforestation.
+    \end{center}
+  \end{block}
+  \textbf{What to emphasize:}
+  \begin{itemize}
+    \item Section 2: Background.
+    \item Section 4: Demand.
+    \begin{itemize}
+      \item Table IV: Demand Elasticities.
+    \end{itemize}
+    \item Section 5: Supply.
+    \begin{itemize}
+      \item Figure 3: Timeline.
+      \item Section 5.2: Estimation. Why no need to estimate continuation values?
+    \end{itemize}
+    \item Section 6.2 to 6.6: Policy Evaluation.
+  \end{itemize}
+  %\textbf{What to skim:}
+  %\begin{itemize}
+  %  \item Section 3.1: Setup and equilibrium definition
+  %\end{itemize}
+\end{frame}
+
+\section{Adaptation}
+
+\begin{frame}
+    \begin{figure}
+		\centering
+		\includegraphics[height=0.85\textheight, trim=0.0cm 7cm 0.0cm 0.0cm, clip]{./4_land/sea-level.png}
+        \caption{Source: 
+        \href{https://ourworldindata.org/grapher/sea-level?time=1945-04-15..latest}{Our World in Data, 2026}}
+	\end{figure}
+\end{frame}
+
+\begin{frame}{People Vote with Their Feet}
+  Climate change reshapes \textbf{space}:
+  \pause
+  \begin{itemize}
+    \item \textbf{Flood risk:} households and firms relocate away from low-elevation coastal zones..
+    \item \textbf{Heat stress:} workers move from increasingly hot regions toward cooler areas.
+    \item \textbf{Water scarcity:} agriculture and population shift away from water-stressed regions.
+  \end{itemize}
+  \pause
+  \medskip
+  Triggering large-scale reallocation of people and economic activity, with \textbf{equilibrium} consequences:
+  \begin{itemize}
+    \item \emph{Receiving areas:} rising land prices, wages, and congestion.
+    \item \emph{Sending areas:} declining tax bases, labor shortages, stranded infrastructure.
+    \item Trade and production networks disrupted as economic geography shifts.
+  \end{itemize}
+  \pause
+  \medskip
+  \begin{block}{Quantitative Spatial Model}
+    Jointly determine migration, trade, and prices --- enabling welfare measurement and counterfactuals.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Quantitative Spatial Model -- Setup}
+  The economy consists of locations $i, n \in N$ over discrete time periods $t = 0,1,2,\ldots$
+  \medskip
+  \begin{itemize}
+    \item $A_{n,t}$: \textbf{productivity} --- costs of production (natural or infrastructure-induced).
+    \item $B_{n,t}$: \textbf{amenity value} --- desirability as a place to live.
+    \item $H_{n,t}$: \textbf{land supply} --- immobile; shrinks as inundation proceeds.
+    \item $L_{n,0}$: \textbf{initial labor endowment} --- moves across locations over time.
+  \end{itemize}
+  \pause
+  \medskip
+  Between each pair of locations:
+  \begin{itemize}
+    \item Bilateral \textbf{iceberg trade costs} $d_{ni,t} \geq 1$ --- depend on the transport network.
+    \item Bilateral \textbf{migration costs} $\mu_{ni}$ --- time-invariant; create spatial persistence.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Consumer -- Static Problem}
+  For any location $n$, worker $i$
+  \begin{itemize}
+    \item Supplies one unit of labor $\rightarrow$ Obtain location specific wage $w_{n,t}$.
+    \item Workers spend their income on:
+    \begin{enumerate}
+      \item consumption $C_{n,t}$ (a CES composite of traded varieties, elasticity $\eta$) 
+      \item residential land $H_{n,t}$.
+    \end{enumerate}
+    \item Idiosyncratic preference shocks $b_{n,t}$ for each location follow a Gumbel$(-\gamma\nu,\,\nu)$ distribution
+  \end{itemize}
+  \pause
+  \medskip
+  \textbf{Per-period utility} --- Cobb-Douglas over goods and land:
+  \[
+    u(C_{n,t},\,H_{n,t}) \;=\; \alpha\ln C_{n,t} \;+\; (1-\alpha)\ln H_{n,t}
+  \]
+\end{frame}
+
+\begin{frame}{Consumer -- Dynamic Problem}
+   Workers are forward-looking and \textbf{choose} the location that maximises their expected lifetime utility:
+  \[
+    v_{n,t} = \underbrace{\alpha\ln\!\left(\frac{C_{n,t}}{\alpha}\right) + (1-\alpha)\ln\!\left(\frac{H_{n,t}}{1-\alpha}\right)}_{\text{per-period utility}}
+    + \max_{i \in N}\!\left\{\beta\,\mathbb{E}[v_{i,t+1}] - \mu_{in} + B_{i,t} + b_{i,t}\right\}
+  \]
+  \pause
+  \medskip
+  \begin{itemize}
+    \item Migration is costly: workers incur utility loss $\mu_{in}$ when moving.
+    \item Foresight matters: workers anticipate future wages, prices, and amenities.
+    \item Gumbel shocks deliver a tractable logit structure for migration shares.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Expected Lifetime Utility}
+  Taking expectations over Gumbel shocks, expected lifetime utility at location $n$ is:
+  \[
+    V_{n,t} = \alpha\ln\!\left(\frac{C_{n,t}}{\alpha}\right) + (1-\alpha)\ln\!\left(\frac{H_{n,t}}{1-\alpha}\right)
+    + \nu\ln\!\sum_{i \in N}\!\left(\exp\!\left\{\beta V_{i,t+1} - \mu_{in} + B_{i,t}\right\}\right)^{\!\frac{1}{\nu}}
+  \]
+  \pause
+  \medskip
+  The third term is the \textbf{option value} of the ability to migrate next period.
+  \begin{itemize}
+    \item Higher future utilities and amenities \emph{attract} workers to location $i$.
+    \item Higher migration costs $\mu_{in}$ \emph{deter} moves; $1/\nu$ is the migration elasticity (calibrated: 3).
+  \end{itemize}
+  \pause
+  \medskip
+  The Gumbel assumption yields logit migration shares --- fraction of workers in $n$ moving to $n'$:
+  \[
+    m_{n, n',t} = \frac{\displaystyle\left(\exp\!\left\{\beta V_{n',t+1} - \mu_{n,n'} + B_{n',t}\right\}\right)^{\!\frac{1}{\nu}}}{\displaystyle\sum_{n' \in N}\!\left(\exp\!\left\{\beta V_{n'',t+1} - \mu_{n,n'} + B_{n',t}\right\}\right)^{\!\frac{1}{\nu}}}
+  \]
+\end{frame}
+
+\begin{frame}{Production, Prices and Trade}
+  Firms produce $j$ differentiated varieties under \textbf{monopolistic competition} and \textbf{increasing returns to scale}. Labor requirement to produce $x_{n,t}(j)$ units in location $n$:
+  \[
+    l_{n,t}(j) = F + \frac{x_{n,t}(j)}{A_{n,t}}
+  \]
+  \pause
+  \medskip
+  Goods are traded subject to iceberg costs $d_{nn',t}$. This delivers the price index for the composite good:
+  \[
+    P_{n,t}^{1-\eta} = \sum_{n' \in N}\!\left(\frac{L_{n',t}}{\sigma F}\right)^{\!\frac{1-\eta}{1-\sigma}}\!\left[\left(\frac{\sigma}{\sigma-1}\right)\frac{d_{nn',t}\,w_{n',t}}{A_{n',t}}\right]^{\!1-\eta}
+  \]
+  \pause
+  \begin{block}{Agglomeration Externalities}
+  More workers in $n'$ $\rightarrow$ more varieties produced $\rightarrow$ lower $P_{n,t}$ for all locations $n$ that trade with $n'$.
+  %The externality is \emph{pecuniary}: it works through the price index, not through any direct technological spillover.
+  %Workers choosing to locate in $n'$ do not internalize the price-reducing benefit they confer on consumers elsewhere.
+  \end{block}
+\end{frame}
+
+\begin{frame}{General Equilibrium}
+  The sequential equilibrium solves for $\{L_{n,t},\,m_{n, n',t},\,w_{n,t},\,V_{n,t}\}$ satisfying:
+  \begin{enumerate}
+    \item \textbf{Goods market clearing} (income equals expenditure on local varieties).
+    \item \textbf{Mutual consistency} of market access, prices, and trade shares.
+    \item \textbf{Value functions} --- forward-looking Bellman equation for $V_{n,t}$.
+    \item \textbf{Migration shares} --- logit formula from Gumbel preference shocks.
+    \item \textbf{Population law of motion} --- $L_{n,t+1} = \sum_i m_{ni,t}L_{i,t}$.
+  \end{enumerate}
+  \pause
+  \medskip
+    Solved iteratively using the algorithm of Caliendo, Dvorkin \& Parro (2019)
+\end{frame}
+
+\begin{frame}{Instructions to Read Balboni 2025}
+  %\footnotesize
+  \begin{block}{}
+    \begin{center}
+      How to anticipate climate change damages when planning new infrastructure investments.
+    \end{center}
+  \end{block}
+  \textbf{What to emphasize:}
+  \begin{itemize}
+    \item Section II: Data.
+    \begin{itemize}
+      \item Figure 2: Population density and elevation.
+      \item Figure 3: Road Maps.
+    \end{itemize}
+    \item Section III: Model Parametrization.
+    \item Section V: Sea level Rise and Returns to Tranport Investment.
+    \begin{itemize}
+      \item Figure 7: Counterfactual road networks.
+      \item Figure 8: Welfare gains from counterfactual road investments.
+    \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\section{Critical Minerals}
+
+\begin{frame}{What Are Critical Minerals?}
+  A mineral is \textbf{critical} when two conditions hold simultaneously:
+  \pause
+  \medskip
+  \begin{itemize}
+    \item \textbf{Economic importance}: essential input for key industrial or strategic technologies (clean energy).
+    \item \textbf{Supply risk}: extraction or processing is geographically concentrated.
+  \end{itemize}
+  \pause
+  \medskip
+  \textbf{Examples:} lithium, cobalt, nickel, copper, manganese, rare earth elements
+  (neodymium, dysprosium).
+  \pause
+  \medskip
+  \begin{block}{}
+    A mineral becomes critical when demand growth outpaces diversification of supply.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Critical Minerals and the Energy Transition}
+  Decarbonisation demands \textbf{minerals}:
+  \pause
+  \medskip
+  \begin{itemize}
+    \item An electric vehicle uses $\approx 6\times$ more minerals than a
+      conventional car (IEA, 2021).
+    \item An wind farm uses $\approx 8\times$ more minerals per MW
+      than a gas-fired plant.
+    \item IEA projects a \textbf{sixfold} increase in total mineral demand for
+      clean energy by 2040 to reach net-zero.
+  \end{itemize}
+  \pause
+  \medskip
+  \textbf{Supply is highly concentrated:}
+  \begin{itemize}
+    \item Cobalt: ${\sim}70\%$ of global production from the DRC.
+    \item Lithium: ${\sim}75\%$ from Australia, Chile, and China combined.
+    \item Rare earth processing: ${\sim}85\%$ in China.
+  \end{itemize}
+  \pause
+  \medskip
+  \begin{block}{}
+    \centering
+    The green transition replaces \emph{fossil fuel} dependence with
+    \emph{critical minerals} dependence.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Instructions to Read Dominguez-Iino et al. 2026}
+  %\footnotesize
+  \begin{block}{}
+    \begin{center}
+      Market power and supply chain risks of critical minerals
+    \end{center}
+  \end{block}
+  \textbf{What to emphasize:}
+  \begin{itemize}
+    \item Section II: Background and Data.
+    \begin{itemize}
+      \item Table 1: World mineral demand.
+      \item Figure 1: Mineral concentration in world production.
+      \item Figure 3: Battery technologies.
+    \end{itemize}
+    \item Section 3: Theory.
+    \item Section 4: Demand
+    \item Section 7: Counterfactuals.
+  \end{itemize}
+\end{frame}
+
+\end{document}
+

@@ -1,0 +1,313 @@
+\documentclass{beamer}
+\usetheme{Madrid}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+\title{Pump it? Market Power and the Energy Transition in the Global Oil Market}
+\author{Based on De Canni\`ere (2025)}
+\date{}
+
+\begin{document}
+
+%------------------------------------------------
+\begin{frame}
+\titlepage
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Overview}
+\tableofcontents
+\end{frame}
+
+%------------------------------------------------
+\section{Motivation}
+
+\begin{frame}{Climate Goals and Oil Extraction}
+\begin{itemize}
+    \item Paris Agreement: large share of oil reserves must remain unextracted
+    \item McGlade \& Ekins (2015): >1/3 of oil reserves untapped for 2°C target
+    \item Yet OPEC exercises market power by withholding supply
+    \item How does climate policy interact with cartel behavior?
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Two Market Failures}
+\begin{itemize}
+    \item \textbf{Market Power}: OPEC restricts output $\rightarrow$ higher prices
+    \item \textbf{Environmental Externality}: Oil combustion emits CO$_2$
+    \item Climate policy interacts with industrial organization
+    \item Key question: How does carbon taxation affect cartel incentives?
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{The Green Paradox}
+\begin{itemize}
+    \item Anticipation of stricter climate policy
+    \item Resource owners accelerate extraction
+    \item Short-run emissions increase
+    \item Known as \textbf{Green Paradox} (Sinn, 2008)
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Main Contributions}
+\begin{itemize}
+    \item Dynamic structural model of global oil extraction
+    \item Field-level micro data (20,000+ oil fields)
+    \item Estimate cartel internalization parameter
+    \item Evaluate welfare effects of carbon taxes under imperfect competition
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\section{Data}
+
+\begin{frame}{Data Sources}
+\begin{itemize}
+    \item Rystad Energy: global field-level data (1990–2019)
+    \item 20,569 producing oil fields
+    \item Annual production, reserves, costs
+    \item Oil price: EIA
+    \item Global GDP: World Bank
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Reserves and Production}
+\begin{itemize}
+    \item 1990 total reserves: 1.25 trillion barrels
+    \item 2019 total reserves: 0.87 trillion barrels
+    \item OPEC holds ~45–50\% of global reserves
+    \item OPEC production share ≈ 40\%
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Cost Heterogeneity}
+\begin{itemize}
+    \item Large dispersion in extraction costs
+    \item 95th percentile cost ≈ 7x 5th percentile
+    \item OPEC marginal costs significantly lower
+    \item Cost heterogeneity key for productive inefficiencies
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Oil Price and Market Shares}
+\begin{itemize}
+    \item Oil price volatile (1990–2019)
+    \item OPEC market share stable (~40\%)
+    \item Saudi Arabia ≈ 15\%
+    \item US share increases post shale boom
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\section{Model}
+
+\begin{frame}{Model Overview}
+\begin{itemize}
+    \item Dynamic cartel-fringe framework (Salant, 1976)
+    \item Exhaustible resource extraction
+    \item OPEC: strategic quantity choice
+    \item Fringe: price-taking producers
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Cartel Optimization Problem}
+\[
+\max \sum_{t} \beta^{t-1}
+\left[ P_t Q_t^c - \sum_i c_{it} q_{it} \right]
+\]
+\begin{itemize}
+    \item Subject to reserve constraints
+    \item Capacity (flow) constraints
+    \item Recognizes impact on prices
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Fringe Optimization}
+\[
+P_t - c_{jt} = \beta E(P_{t+1} - c_{j,t+1})
+\]
+\begin{itemize}
+    \item Price-taking behavior
+    \item Standard Hotelling condition
+    \item Extract cheapest fields first
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Cartel First Order Condition}
+\[
+P_t + \theta_t \frac{\partial P_t}{\partial Q_t^c} Q_t^c - c_{it}
+= \beta E(\cdot)
+\]
+\begin{itemize}
+    \item $\theta_t$ = internalization parameter
+    \item $\theta=1$: full collusion
+    \item $\theta=0$: competitive behavior
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Welfare Components}
+\begin{itemize}
+    \item Productive inefficiency (misallocation)
+    \item Deadweight loss (reduced quantity)
+    \item Environmental damages
+    \item Net welfare ambiguous
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\section{Empirical Strategy}
+
+\begin{frame}{Step 1: Marginal Cost Estimation}
+\begin{itemize}
+    \item Field-level expenditure data
+    \item Leontief production function
+    \item Estimate:
+    \[
+    c_{ft} = c_f \mu_{st} e^{\epsilon_{ft}}
+    \]
+    \item Bootstrap standard errors
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Step 2: Demand Estimation}
+\begin{itemize}
+    \item Linear demand
+    \item Instrument: supply curve shifters
+    \item IV approach
+    \item Mean demand elasticity ≈ -0.16
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Step 3: Estimating Market Power}
+\begin{itemize}
+    \item Simulated Method of Moments (SMM)
+    \item Match observed production patterns
+    \item Recover $\theta_t$
+    \item Allow time variation
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\section{Results}
+
+\begin{frame}{Result 1: OPEC Has Market Power}
+\begin{itemize}
+    \item Cartel not fully effective
+    \item Could be 5x more effective
+    \item Yet substantial price impact
+    \item Collusion is pro-cyclical
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Implication of Inelastic Demand}
+\begin{itemize}
+    \item Elasticity ≈ -0.16
+    \item Small quantity changes → large price changes
+    \item Amplifies cartel impact
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Carbon Tax Counterfactual}
+\begin{itemize}
+    \item $50$/tCO$_2$ starting in 2020
+    \item Varying growth rates
+    \item Evaluate:
+    \begin{itemize}
+        \item Emissions
+        \item Allocation
+        \item Welfare
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Green Paradox Findings}
+\begin{itemize}
+    \item Rising carbon taxes accelerate extraction
+    \item Short-run emissions increase
+    \item Long-run emissions decline
+    \item Stronger effect under imperfect competition
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Reallocation Effects}
+\begin{itemize}
+    \item Carbon tax reduces cartel withholding
+    \item Shifts production to low-cost OPEC fields
+    \item Reduces productive inefficiencies by 30.5\%
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Optimal Carbon Tax}
+\begin{itemize}
+    \item Social cost of carbon: 190 USD/tCO$_2$
+    \item Optimal tax lower initially under cartel
+    \item Should rise faster (≈5.5\%)
+    \item Counteracts market power
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Distributional Effects}
+\begin{itemize}
+    \item Tax revenues lower under market power
+    \item Producer surplus higher
+    \item Welfare composition differs from first-best
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\section{Conclusions}
+
+\begin{frame}{Key Takeaways}
+\begin{itemize}
+    \item OPEC exerts imperfect but significant market power
+    \item Carbon taxes interact with cartel incentives
+    \item Well-designed carbon taxes reduce both distortions
+    \item Industrial organization matters for climate policy
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Policy Implications}
+\begin{itemize}
+    \item Carbon policy can erode cartel power
+    \item Anticipate “race to last barrel”
+    \item Consider market structure in climate design
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Future Research}
+\begin{itemize}
+    \item Exploration decisions
+    \item Endogenous OPEC membership
+    \item General equilibrium feedback
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\centering
+Thank you!
+\end{frame}
+
+%------------------------------------------------
+\end{document}
